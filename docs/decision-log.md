@@ -1,0 +1,15 @@
+# Decision log
+
+Important design decisions, the alternatives considered, and why we chose what we did.
+
+| # | Date | Decision | Alternatives | Reason |
+|---|---|---|---|---|
+| D1 | 2026-12-02 | Project: autonomous warehouse robot (pickup and delivery) | Autonomous driving; maze explorer; planetary rover | Covers all 12 grading criteria with less physics overhead than driving; a maze is hard for a memoryless PPO agent. |
+| D2 | 2026-12-02 | Unity 6 stack: Unity 6000.6.3f1 + ML-Agents 4.2.0 | Course stack (Unity 2022.3 + ML-Agents 2.0.1) | Unity 6 is already installed; same-release Unity and Python packages. |
+| D3 | 2026-12-02 | ML-Agents Python from `release/4.2.0` @ `82ce499` | PyPI `mlagents==1.1.0` | PyPI version cannot be installed on Apple Silicon without compiling grpcio (P1). Same release as the Unity package. |
+| D4 | 2026-12-02 | Our own `AreaGridSpawner` driven by `--num-areas` | ML-Agents `TrainingAreaReplicator` | Same verified `Academy.Instance.NumAreas` value, but a flat grid that works in Editor and builds (the replicator stacks areas vertically and runs only in builds by default). |
+| D5 | 2026-12-02 | E2 changes `batch_size` only; buffer size is a separate optional experiment | Change batch and buffer together | One variable per experiment, so effects can be attributed. |
+| D6 | 2026-12-02 | Distance-progress reward `k·(d_prev − d)`, honestly labelled as not potential-based for γ < 1, with exploit tests | Exact potential-based shaping `γΦ(s') − Φ(s)` | Simpler to explain; path-independent undiscounted total; terminal-state subtleties of the exact form avoided. |
+| D7 | 2026-12-02 | Ray sensor `MaxRayDegrees = 360·R/(2R+1)` (171.43° for R = 10) | 180° | 180° makes the first and last rays point the same way (wasted ray). |
+| D8 | 2026-12-07 | Pin `setuptools==81.0.0` | Upgrade TensorBoard (impossible: needs protobuf ≥ 6) | Keeps TensorBoard 2.20 working (P3). |
+| D9 | 2026-12-07 | Unity project uses the default (built-in) render pipeline for now | Universal Render Pipeline (URP) | Simplest, works headless. To be revisited before visual polish (Stage 12), before many materials exist. |

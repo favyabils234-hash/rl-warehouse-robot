@@ -1,0 +1,44 @@
+# Full environment (pip freeze) after Stage 0b. ML-Agents itself is installed from source:
+#   mlagents / mlagents_envs 1.2.0.dev0 from Unity-Technologies/ml-agents @ 82ce4998f18bbe05eb3de834cace09fc6564ba8e (release/4.2.0)
+# setuptools==81.0.0 is also required (pip freeze omits it).
+absl-py==2.5.1
+anyio==4.16.0
+attrs==26.1.0
+cattrs==1.5.0
+click==8.5.1
+cloudpickle==3.1.3
+exceptiongroup==1.3.2
+Farama-Notifications==0.0.6
+filelock==4.1.0
+fsspec==2026.9.0
+grpcio==1.53.2
+gymnasium==1.4.0
+h11==0.16.0
+h5py==3.16.0
+hf-xet==1.8.0
+httpcore2==2.14.0
+httpx2==2.14.0
+huggingface_hub==2.5.0
+idna==3.20
+Jinja2==3.1.6
+Markdown==3.10.3
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.4.2
+numpy==1.23.5
+onnx==1.15.0
+packaging @ file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_hc364b38_1795582404/work
+pettingzoo==1.27.0
+pillow==12.3.0
+protobuf==3.20.3
+PyYAML==6.0.4
+six==1.17.0
+sympy==1.14.0
+tensorboard==2.20.0
+tensorboard-data-server==0.7.2
+tomli==2.5.0
+torch==2.2.2
+tqdm==4.70.1
+truststore==0.10.5
+typing_extensions==4.16.0
+Werkzeug==3.1.9

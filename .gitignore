@@ -1,0 +1,46 @@
+# ---------- Unity (generated, rebuilt automatically) ----------
+unity/*/[Ll]ibrary/
+unity/*/[Tt]emp/
+unity/*/[Oo]bj/
+unity/*/[Ll]ogs/
+unity/*/[Uu]ser[Ss]ettings/
+unity/*/[Bb]uild/
+unity/*/[Bb]uilds/
+unity/*/MemoryCaptures/
+unity/*/Recordings/
+unity/*/.vs/
+unity/*/.idea/
+unity/*/.vscode/
+unity/*/*.csproj
+unity/*/*.sln
+unity/*/*.slnx
+unity/*/*.suo
+unity/*/*.user
+unity/*/*.pidb
+unity/*/*.booproj
+unity/*/*.unityproj
+unity/*/sysinfo.txt
+unity/*/crashlytics-build.properties
+# ML-Agents writes profiling timers into the project
+unity/*/Assets/ML-Agents/Timers/
+unity/*/Assets/ML-Agents/Timers.meta
+
+# ---------- Builds (large, reproducible from source) ----------
+builds/
+
+# ---------- Training output ----------
+# Keep: configuration.yaml, run_logs/, TensorBoard event files, the final <Behavior>.onnx
+# Ignore: PyTorch checkpoints and intermediate per-checkpoint models (large, regenerable)
+results/**/*.pt
+results/**/*-[0-9]*.onnx
+
+# ---------- Raw logs (large). Curated excerpts live in docs/evidence/ ----------
+logs/
+
+# ---------- Python / OS / editors ----------
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+*.secret

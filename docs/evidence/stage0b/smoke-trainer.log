@@ -1,0 +1,77 @@
+
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+        
+ Version information:
+  ml-agents: 1.2.0.dev0,
+  ml-agents-envs: 1.2.0.dev0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.2.2
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected new brain: Smoke?team=0
+[INFO] Hyperparameters for behavior name Smoke: 
+	trainer_type:	ppo
+	hyperparameters:	
+	  batch_size:	64
+	  buffer_size:	640
+	  learning_rate:	0.0003
+	  beta:	0.005
+	  epsilon:	0.2
+	  lambd:	0.95
+	  num_epoch:	3
+	  shared_critic:	False
+	  learning_rate_schedule:	linear
+	  beta_schedule:	linear
+	  epsilon_schedule:	linear
+	checkpoint_interval:	3000
+	network_settings:	
+	  normalize:	True
+	  hidden_units:	64
+	  num_layers:	2
+	  vis_encode_type:	simple
+	  memory:	None
+	  goal_conditioning_type:	hyper
+	  deterministic:	False
+	reward_signals:	
+	  extrinsic:	
+	    gamma:	0.99
+	    strength:	1.0
+	    network_settings:	
+	      normalize:	False
+	      hidden_units:	128
+	      num_layers:	2
+	      vis_encode_type:	simple
+	      memory:	None
+	      goal_conditioning_type:	hyper
+	      deterministic:	False
+	init_path:	None
+	keep_checkpoints:	5
+	even_checkpoints:	False
+	max_steps:	6000
+	time_horizon:	32
+	summary_freq:	1000
+	threaded:	False
+	self_play:	None
+	behavioral_cloning:	None
+[INFO] Smoke. Step: 1000. Time Elapsed: 6.612 s. Mean Reward: -0.897. Std of Reward: 0.653. Training.
+[INFO] Smoke. Step: 2000. Time Elapsed: 8.747 s. Mean Reward: -0.886. Std of Reward: 0.320. Training.
+[INFO] Smoke. Step: 3000. Time Elapsed: 10.773 s. Mean Reward: -0.891. Std of Reward: 0.314. Training.
+[INFO] Exported results/S0_smoke_connection/Smoke/Smoke-2980.onnx
+[INFO] Smoke. Step: 4000. Time Elapsed: 13.012 s. Mean Reward: -0.997. Std of Reward: 0.001. Training.
+[INFO] Smoke. Step: 5000. Time Elapsed: 15.141 s. Mean Reward: -0.575. Std of Reward: 0.690. Training.
+[INFO] Smoke. Step: 6000. Time Elapsed: 17.279 s. Mean Reward: -0.470. Std of Reward: 0.757. Training.
+[INFO] Exported results/S0_smoke_connection/Smoke/Smoke-5981.onnx
+[INFO] Exported results/S0_smoke_connection/Smoke/Smoke-6013.onnx
+[INFO] Copied results/S0_smoke_connection/Smoke/Smoke-6013.onnx to results/S0_smoke_connection/Smoke.onnx.

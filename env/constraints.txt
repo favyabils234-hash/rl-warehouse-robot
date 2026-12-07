@@ -1,0 +1,9 @@
+# Pinned versions verified in Stage 0b (macOS 26.3, Apple M2 Pro, Python 3.10.12 arm64).
+# See docs/setup.md for why each pin exists.
+torch==2.2.2
+grpcio==1.53.2
+protobuf==3.20.3
+tensorboard==2.20.0
+numpy==1.23.5
+onnx==1.15.0
+setuptools==81.0.0

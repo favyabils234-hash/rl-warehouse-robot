@@ -1,0 +1,47 @@
+{
+    "Smoke": {
+        "checkpoints": [
+            {
+                "steps": 2980,
+                "file_path": "results/S0_smoke_connection/Smoke/Smoke-2980.onnx",
+                "reward": -0.9970000702887774,
+                "creation_time": 1796634702.67647,
+                "auxillary_file_paths": [
+                    "results/S0_smoke_connection/Smoke/Smoke-2980.pt"
+                ]
+            },
+            {
+                "steps": 5981,
+                "file_path": "results/S0_smoke_connection/Smoke/Smoke-5981.onnx",
+                "reward": null,
+                "creation_time": 1796634709.147347,
+                "auxillary_file_paths": [
+                    "results/S0_smoke_connection/Smoke/Smoke-5981.pt"
+                ]
+            },
+            {
+                "steps": 6013,
+                "file_path": "results/S0_smoke_connection/Smoke/Smoke-6013.onnx",
+                "reward": null,
+                "creation_time": 1796634709.17869,
+                "auxillary_file_paths": [
+                    "results/S0_smoke_connection/Smoke/Smoke-6013.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 6013,
+            "file_path": "results/S0_smoke_connection/Smoke.onnx",
+            "reward": null,
+            "creation_time": 1796634709.17869,
+            "auxillary_file_paths": [
+                "results/S0_smoke_connection/Smoke/Smoke-6013.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2"
+    }
+}

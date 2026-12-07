@@ -1,0 +1,12 @@
+compile errors: 0
+    "com.unity.ai.inference": {
+      "version": "2.6.1",
+      "depth": 1,
+--
+    "com.unity.ml-agents": {
+      "version": "4.2.0",
+      "depth": 0,
+--
+        "com.unity.ai.inference": "2.6.1",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0",

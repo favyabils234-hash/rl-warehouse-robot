@@ -1,0 +1,2 @@
+[SmokeTestBuilder] Saved Assets/_Project/SmokeTest/SmokeTest.unity
+[SmokeTestBuilder] Build result=Succeeded errors=0 warnings=345 size=91MB time=00:01:14.6651750 path=~/Projects/rl-warehouse-robot/builds/smoke/SmokeTest.app

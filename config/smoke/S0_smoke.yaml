@@ -1,0 +1,22 @@
+# Stage 0b toolchain smoke test ONLY (not an experiment).
+# Tiny network and budget: we only check that training runs end to end.
+behaviors:
+  Smoke:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 64
+      buffer_size: 640
+      learning_rate: 3.0e-4
+      num_epoch: 3
+    network_settings:
+      normalize: true
+      hidden_units: 64
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    time_horizon: 32
+    max_steps: 6000
+    summary_freq: 1000
+    checkpoint_interval: 3000
