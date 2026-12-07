@@ -24,7 +24,7 @@ using Object = UnityEngine.Object;
 /// Command line (batch mode):
 ///   Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod PolicyEvaluation.RunBatch
 ///     -evalModel results/RUN/WarehouseRobot.onnx -evalName NAME -evalLevel 1 -evalEpisodes 200
-///     [-evalSeed 12345] [-evalAreas 8] [-evalStochastic]
+///     [-evalSeed 12345] [-evalAreas 8] [-evalStochastic] [-evalLayout 3]   (Stage 8: force a rack layout)
 /// Output: evaluation/NAME.csv (one row per episode) and evaluation/NAME-summary.txt; exit code 0 / 1.
 /// </summary>
 public static class PolicyEvaluation
@@ -40,7 +40,7 @@ public static class PolicyEvaluation
     class Settings
     {
         public string model, name;
-        public int level = 1, episodes = 200, seed = 12345, areas = 8;
+        public int level = 1, episodes = 200, seed = 12345, areas = 8, layout = -1;   // layout -1 = as the level draws it
         public bool stochastic;
     }
 
@@ -58,6 +58,7 @@ public static class PolicyEvaluation
                 case "-evalEpisodes": s.episodes = int.Parse(a[i + 1]); break;
                 case "-evalSeed": s.seed = int.Parse(a[i + 1]); break;
                 case "-evalAreas": s.areas = int.Parse(a[i + 1]); break;
+                case "-evalLayout": s.layout = int.Parse(a[i + 1]); break;   // Stage 8: e.g. 3 = held-back layout
             }
         }
         s.stochastic = a.Contains("-evalStochastic");
@@ -165,7 +166,7 @@ public static class PolicyEvaluation
             // The fixed evaluation set: same seed + level => same tasks, for every model.
             var saved = UnityEngine.Random.state;
             UnityEngine.Random.InitState(settings.seed);
-            tasks = Enumerable.Range(0, settings.episodes).Select(_ => agents[0].Area.SampleTask(settings.level)).ToArray();
+            tasks = Enumerable.Range(0, settings.episodes).Select(_ => agents[0].Area.SampleTask(settings.level, settings.layout)).ToArray();
             UnityEngine.Random.state = saved;
             results = new EpisodeSummary?[settings.episodes];
             currentTask = new Dictionary<string, int>();
@@ -197,7 +198,7 @@ public static class PolicyEvaluation
             // All evaluation tasks handed out: keep this robot busy with unrecorded filler tasks.
             currentTask[agent.Area.name] = -1;
             UnityEngine.Random.InitState(filler.Next());
-            return agent.Area.SampleTask(settings.level);
+            return agent.Area.SampleTask(settings.level, settings.layout);
         }
 
         static void OnEpisode(EpisodeSummary s)
@@ -213,14 +214,14 @@ public static class PolicyEvaluation
             Time.timeScale = 1f;
             var r = results.Select(x => x.Value).ToList();
             var ci = CultureInfo.InvariantCulture;
-            var csv = new StringBuilder("task,level,outcome,success,steps,seconds,return,pickups,wrong_station_visits,path_m,package_slot,station,start_x,start_z,start_yaw\n");
+            var csv = new StringBuilder("task,level,outcome,success,steps,seconds,return,pickups,wrong_station_visits,path_m,package_slot,station,start_x,start_z,start_yaw,layout,obstacles\n");
             for (int i = 0; i < r.Count; i++)
             {
                 var e = r[i];
                 csv.AppendLine(string.Join(",", i, e.level, e.outcome, e.Success ? 1 : 0, e.steps,
                     (e.steps * Time.fixedDeltaTime).ToString("F2", ci), e.episodeReturn.ToString("F4", ci), e.pickups,
                     e.wrongStationVisits, e.pathLength.ToString("F2", ci), e.packageSlot, e.station,
-                    e.startLocal.x.ToString("F2", ci), e.startLocal.z.ToString("F2", ci), e.startYaw.ToString("F1", ci)));
+                    e.startLocal.x.ToString("F2", ci), e.startLocal.z.ToString("F2", ci), e.startYaw.ToString("F1", ci), e.layout, e.obstacleCount));
             }
 
             int n = r.Count, ok = r.Count(e => e.Success);
@@ -233,6 +234,7 @@ public static class PolicyEvaluation
             sum.AppendLine($"Policy evaluation: {settings.name}");
             sum.AppendLine($"model            {settings.model}");
             sum.AppendLine($"level            {settings.level}");
+            sum.AppendLine($"layout           {(settings.layout >= 0 ? settings.layout + " (forced)" : "as drawn by the level")}; layouts used {string.Join(" ", Enumerable.Range(0, WarehouseLayouts.LayoutCount).Select(L => $"{L}:{r.Count(e => e.layout == L)}"))}");
             sum.AppendLine($"tasks            {n} (fixed set, seed {settings.seed}), run in {agents.Length} parallel areas");
             sum.AppendLine($"actions          {(settings.stochastic ? "stochastic (sampled)" : "deterministic (mean action)")}");
             sum.AppendLine($"success          {ok}/{n} = {100.0 * p:F1} % (95 % Wilson interval {100 * (centre - half):F1}-{100 * (centre + half):F1} %)");
@@ -246,6 +248,9 @@ public static class PolicyEvaluation
                 sum.AppendLine($"path (success)   mean {okEps.Average(e => e.pathLength):F2} m");
             }
             sum.AppendLine($"return           mean {r.Average(e => e.episodeReturn):F3}, min {r.Min(e => e.episodeReturn):F3}, max {r.Max(e => e.episodeReturn):F3}");
+            if (settings.level >= 2)
+                sum.AppendLine("success by pallet count " + string.Join(", ", Enumerable.Range(0, WarehouseLayouts.MaxObstacles + 1)
+                    .Where(k => r.Any(e => e.obstacleCount == k)).Select(k => $"{k}: {r.Count(e => e.obstacleCount == k && e.Success)}/{r.Count(e => e.obstacleCount == k)}")));
             sum.AppendLine($"wrong-station visits per episode {r.Average(e => e.wrongStationVisits):F3}");
             sum.AppendLine($"errors from project / ML-Agents code: {Errors.Count}");
             foreach (string e in Errors.Take(5)) sum.AppendLine("  " + e);

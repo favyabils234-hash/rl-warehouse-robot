@@ -129,6 +129,7 @@ public class WarehouseAgent : Agent
         current = new EpisodeSummary
         {
             areaName = area.name, level = task.level, packageSlot = task.packageSlot, station = task.station,
+            layout = task.layout, obstacleCount = task.obstacles?.Length ?? 0,
             startLocal = task.startLocal, startYaw = task.startYaw,
         };
     }

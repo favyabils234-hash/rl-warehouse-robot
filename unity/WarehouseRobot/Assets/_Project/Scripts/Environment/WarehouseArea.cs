@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -12,24 +13,35 @@ using UnityEngine;
 /// Levels (curriculum parameter "level", plan §9):
 ///   0  open room (racks hidden), collect the package only
 ///   1  open room, collect and deliver
-///   2  racks present, collect and deliver            (static obstacles added in Stage 8)
-///   3  random layouts + full randomisation           (Stage 8)
+///   2  racks (standard layout 0) + 0-6 static obstacles (pallets), collect and deliver
+///   3  a random training layout (0-2) + 0-6 pallets; layout 3 is held back for evaluation
+///   (layouts and obstacle rules: <see cref="WarehouseLayouts"/>)
 ///   4  + patrol robots                               (Stage 9)
 /// </summary>
 public class WarehouseArea : MonoBehaviour
 {
     /// <summary>The task of one episode. Tests and the evaluation runner can build one by hand.</summary>
     [System.Serializable]
-    public struct EpisodeTask
+    public struct EpisodeTask : System.IEquatable<EpisodeTask>
     {
         public int level;
         public Vector3 startLocal;   // robot position in this area's coordinates
         public float startYaw;       // degrees, 0 = facing the area's north (+z)
         public int packageSlot;      // index into packageSlots
         public int station;          // 0..2, or -1 at level 0 (no delivery)
+        public int layout;           // rack layout 0..3 (WarehouseLayouts); 0 below level 3
+        public Vector3[] obstacles;  // pallets as (x, z, quarter turns), area-local; null/empty = none
+
+        // Value equality including the pallet list (the default struct Equals compares arrays by reference).
+        public bool Equals(EpisodeTask o) =>
+            level == o.level && startLocal == o.startLocal && startYaw == o.startYaw && packageSlot == o.packageSlot
+            && station == o.station && layout == o.layout
+            && (obstacles ?? System.Array.Empty<Vector3>()).SequenceEqual(o.obstacles ?? System.Array.Empty<Vector3>());
+        public override bool Equals(object obj) => obj is EpisodeTask o && Equals(o);
+        public override int GetHashCode() => System.HashCode.Combine(level, startLocal, startYaw, packageSlot, station, layout);
     }
 
-    public const int HighestImplementedLevel = 2;
+    public const int HighestImplementedLevel = 3;
     /// <summary>Distance kept between the robot centre and the start-zone edge (robot sweeps a 0.5 m circle when turning).</summary>
     public const float StartMargin = 0.5f;
 
@@ -57,6 +69,9 @@ public class WarehouseArea : MonoBehaviour
     [Tooltip("The storage racks. Hidden at levels 0-1 (open room).")]
     public GameObject[] racks;
 
+    [Tooltip("Pool of pallet obstacles (tag Obstacle), inactive unless the task uses them (level 2+).")]
+    public Transform[] obstaclePool;
+
     [Tooltip("Centre of the robot start zone, in this area's local coordinates.")]
     public Vector3 startZoneCenter = new Vector3(0f, 0f, -7f);
 
@@ -72,6 +87,10 @@ public class WarehouseArea : MonoBehaviour
     public int AssignedStation => CurrentTask.station;
     public Transform AssignedStationTransform => AssignedStation >= 0 ? deliveryStations[AssignedStation] : null;
     public bool RacksActive { get; private set; } = true;
+    /// <summary>Rack layout currently applied (0 = standard).</summary>
+    public int CurrentLayout { get; private set; }
+    /// <summary>Obstacle draws needed for the last sampled task (1 = first draw accepted; test statistic).</summary>
+    public int LastObstacleAttempts { get; private set; }
 
     Collider[] packageColliders;    // solid box + pickup trigger
     Color[] padColors;
@@ -94,17 +113,36 @@ public class WarehouseArea : MonoBehaviour
     /// Robot: anywhere in the start zone (0.5 m from its edges), any heading. Package: one of the 12
     /// tested slots (all reachable, Stage 1). Station: A, B or C from level 1.
     /// </summary>
-    public EpisodeTask SampleTask(int level)
+    /// From level 2 (Stage 8): 0-6 pallets, placed so that the package and the station stay reachable.
+    /// From level 3: one of the training layouts 0-2. layoutOverride (evaluation only) forces a layout,
+    /// e.g. the held-back layout 3. The draws for levels 0-1 are the same as before Stage 8.
+    /// </summary>
+    public EpisodeTask SampleTask(int level, int layoutOverride = -1)
     {
         float hx = startZoneSize.x / 2f - StartMargin, hz = startZoneSize.y / 2f - StartMargin;
-        return new EpisodeTask
+        var task = new EpisodeTask
         {
             level = level,
             startLocal = startZoneCenter + new Vector3(Random.Range(-hx, hx), 0f, Random.Range(-hz, hz)),
             startYaw = Random.Range(0f, 360f),
             packageSlot = Random.Range(0, packageSlots.Length),
             station = level >= 1 ? Random.Range(0, deliveryStations.Length) : -1,
+            obstacles = new Vector3[0],
         };
+        LastObstacleAttempts = 0;
+        if (level >= 3) task.layout = Random.Range(0, WarehouseLayouts.TrainingLayoutCount);
+        if (layoutOverride >= 0) task.layout = layoutOverride;
+        if (level >= 2)
+        {
+            int count = Random.Range(0, WarehouseLayouts.MaxObstacles + 1);
+            Vector3 station = task.station >= 0 ? deliveryStations[task.station].localPosition : new Vector3(0f, float.NaN, 0f);
+            var stations = new Vector3[deliveryStations.Length];
+            for (int i = 0; i < stations.Length; i++) stations[i] = deliveryStations[i].localPosition;
+            task.obstacles = WarehouseLayouts.SampleObstacles(task.layout, count, task.startLocal, task.packageSlot, station,
+                stations, startZoneCenter, startZoneSize, interiorSize, out int attempts);
+            LastObstacleAttempts = attempts;
+        }
+        return task;
     }
 
     /// <summary>Sets up the area for a task: racks for the level, package back on its slot, station highlight.</summary>
@@ -112,8 +150,21 @@ public class WarehouseArea : MonoBehaviour
     {
         Init();
         CurrentTask = task;
+        ApplyLayout(task.layout);
         SetRacksActive(task.level >= 2);
         ResetPackage(task.packageSlot);
+        int n = task.obstacles?.Length ?? 0;
+        for (int i = 0; i < obstaclePool.Length; i++)
+        {
+            bool on = i < n;
+            if (on)
+            {
+                Vector3 o = task.obstacles[i];
+                obstaclePool[i].localPosition = new Vector3(o.x, 0f, o.y);
+                obstaclePool[i].localRotation = Quaternion.Euler(0f, o.z > 0.5f ? 90f : 0f, 0f);
+            }
+            if (obstaclePool[i].gameObject.activeSelf != on) obstaclePool[i].gameObject.SetActive(on);
+        }
         for (int i = 0; i < stationPads.Length; i++)
         {
             Color c = i == task.station ? padColors[i] : Color.Lerp(padColors[i], new Color(0.35f, 0.36f, 0.38f), 0.75f);
@@ -145,6 +196,20 @@ public class WarehouseArea : MonoBehaviour
         package.SetParent(packageHome, false);
         package.SetPositionAndRotation(packageSlots[slot].position + transform.up * packageLift, transform.rotation);
         foreach (var c in packageColliders) c.enabled = true;
+    }
+
+    /// <summary>Moves the racks and their package slots to a layout (the stations and start zone never move).</summary>
+    void ApplyLayout(int layout)
+    {
+        if (layout == CurrentLayout && racks[0].transform.localPosition.x == WarehouseLayouts.RackCentres[layout][0].x
+            && racks[0].transform.localPosition.z == WarehouseLayouts.RackCentres[layout][0].y) return;
+        for (int i = 0; i < racks.Length; i++)
+        {
+            Vector2 c = WarehouseLayouts.RackCentres[layout][i];
+            racks[i].transform.localPosition = new Vector3(c.x, 0f, c.y);
+        }
+        for (int s = 0; s < packageSlots.Length; s++) packageSlots[s].localPosition = WarehouseLayouts.SlotLocal(layout, s);
+        CurrentLayout = layout;
     }
 
     void SetRacksActive(bool active)

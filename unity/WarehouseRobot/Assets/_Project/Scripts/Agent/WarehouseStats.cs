@@ -28,6 +28,7 @@ public struct EpisodeSummary
     public int pickups, wrongStationVisits, duplicatePickupEvents;
     public float pathLength;          // metres driven
     public int packageSlot, station;
+    public int layout, obstacleCount;  // Stage 8: rack layout and number of pallets
     public Vector3 startLocal;
     public float startYaw;
 
@@ -60,6 +61,7 @@ public static class WarehouseStats
             r.Add("Warehouse/PathLength", s.pathLength);
             r.Add("Warehouse/ShapingReward", s.shapingReward);
             r.Add("Warehouse/Level", s.level, StatAggregationMethod.MostRecent);
+            r.Add("Warehouse/Obstacles", s.obstacleCount);   // mean number of pallets per episode (Stage 8)
             if (s.Success) r.Add("Warehouse/CompletionTime", s.steps * Time.fixedDeltaTime);   // seconds, successful episodes only
         }
         EpisodeFinished?.Invoke(s);

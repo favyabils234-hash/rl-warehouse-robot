@@ -1,0 +1,48 @@
+# E2_layers_3: baseline with ONE change: num_layers 2 -> 3 (the course's network, 10-Continuous/config.yaml; rubric 10's example: network size).
+# All values explained in docs/ppo-params.md. Course workflow (TrainingDocs.pdf), plus our parallel setting (D30):
+#   mlagents-learn config/experiments/E2_layers_3.yaml --env builds/warehouse/WarehouseTraining.app \
+#     --num-envs 6 --num-areas 8 --no-graphics --run-id E2_layers_3 --seed 1
+#   tensorboard --logdir results
+behaviors:
+  WarehouseRobot:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 1024            # samples per gradient step
+      buffer_size: 10240          # experience collected before each update (10 batches)
+      learning_rate: 3.0e-4
+      learning_rate_schedule: linear
+      beta: 5.0e-3                # entropy bonus (exploration)
+      epsilon: 0.2                # PPO clip range
+      lambd: 0.95                 # GAE lambda
+      num_epoch: 3                # passes over each buffer
+    network_settings:
+      normalize: true             # running mean/variance normalisation of the vector observations
+      hidden_units: 256
+      num_layers: 3                 # E2: the only change
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    time_horizon: 128
+    max_steps: 10000000           # 10M steps ≈ 85 min at ≈ 2 000 steps/s (D36)
+    summary_freq: 20000
+    checkpoint_interval: 250000
+    keep_checkpoints: 5
+environment_parameters:
+  # Curriculum by training PROGRESS (fraction of max_steps): every experiment gets exactly the
+  # same difficulty schedule, so differences come from the hyperparameter alone.
+  # Thresholds from the pilots: L0 needs ~0.4M steps, L1 ~0.1M after L0 (Stage 7);
+  # L2 (racks + pallets) needs several million steps (Stage 8); L3 gets the rest.
+  level:
+    curriculum:
+      - name: L0_reach_package
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.05}   # 0.5M
+        value: 0.0
+      - name: L1_deliver_open_room
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.08}   # +0.3M
+        value: 1.0
+      - name: L2_racks_and_pallets
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.55}   # +4.7M
+        value: 2.0
+      - name: L3_random_layouts
+        value: 3.0                                                                            # last 4.5M

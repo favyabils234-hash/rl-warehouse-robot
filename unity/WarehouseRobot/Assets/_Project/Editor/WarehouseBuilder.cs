@@ -361,7 +361,8 @@ public static class WarehouseBuilder
                 rack.name = $"Rack_{rackIndex++}";
                 rack.transform.localPosition = new Vector3(x, 0f, z);
                 rackObjects.Add(rack);
-                AddSafetyOutline(area.transform, new Vector3(x, 0f, z), RackLength + 0.6f, RackDepth + 0.6f, SafetyYellow);
+                // Floor outline as a child of the rack, so it moves with the rack in other layouts (Stage 8).
+                AddSafetyOutline(rack.transform, Vector3.zero, RackLength + 0.6f, RackDepth + 0.6f, SafetyYellow);
             }
 
         // Package slots: one in front of each long face of each rack (12 total), all in open aisles.
@@ -388,6 +389,18 @@ public static class WarehouseBuilder
         areaComponent.packageHome = area.transform;
         SetZoneArea(package.GetComponentInChildren<TaskZone>(), areaComponent);
 
+        // Static obstacles (Stage 8): a pool of pallets, inactive until a task at level 2+ places them.
+        var obstaclesRoot = new GameObject("Obstacles").transform;
+        obstaclesRoot.SetParent(area.transform, false);
+        var pallets = new List<Transform>();
+        for (int i = 0; i < WarehouseLayouts.MaxObstacles; i++)
+        {
+            Transform pallet = BuildPallet(obstaclesRoot, i);
+            pallet.gameObject.SetActive(false);
+            pallets.Add(pallet);
+        }
+        areaComponent.obstaclePool = pallets.ToArray();
+
         // Delivery stations A, B, C along the north wall.
         var stationsRoot = new GameObject("DeliveryStations").transform;
         stationsRoot.SetParent(area.transform, false);
@@ -412,6 +425,37 @@ public static class WarehouseBuilder
         FloorLabel(area.transform, "START", StartZoneCenter + new Vector3(0f, 0f, -0.2f), MarkingWhite, 0.25f);
 
         return area;
+    }
+
+    /// <summary>
+    /// A loaded pallet (Stage 8 static obstacle): 1.2 x 1.0 m footprint, 1.1 m high, one box collider, tag Obstacle,
+    /// so the ray sensor sees it as an obstacle and touching it ends the episode as a collision.
+    /// </summary>
+    static Transform BuildPallet(Transform parent, int index)
+    {
+        Vector2 f = WarehouseLayouts.PalletSize;
+        const float height = 1.1f, baseHeight = 0.14f;
+        var pallet = new GameObject($"Pallet_{index}") { tag = "Obstacle" };
+        pallet.transform.SetParent(parent, false);
+        var col = pallet.AddComponent<BoxCollider>();
+        col.center = new Vector3(0f, height / 2f, 0f);
+        col.size = new Vector3(f.x, height, f.y);
+
+        Material wood = GetMaterial("PalletWood", new Color(0.55f, 0.40f, 0.24f), 0f, 0.2f);
+        Material card = GetMaterial("Cardboard", Cardboard, 0f, 0.1f);
+        Material wrap = GetMaterial("StretchWrap", new Color(0.85f, 0.88f, 0.92f), 0f, 0.7f);
+        Visual(PrimitiveType.Cube, "Base", pallet.transform, new Vector3(0f, baseHeight / 2f, 0f), new Vector3(f.x, baseHeight, f.y), wood);
+        float boxH = (height - baseHeight) / 2f;
+        for (int layer = 0; layer < 2; layer++)
+            for (int ix = 0; ix < 2; ix++)
+                for (int iz = 0; iz < 2; iz++)
+                    Visual(PrimitiveType.Cube, "Box", pallet.transform,
+                           new Vector3((ix - 0.5f) * f.x / 2f, baseHeight + boxH * (layer + 0.5f), (iz - 0.5f) * f.y / 2f),
+                           new Vector3(f.x / 2f - 0.04f, boxH - 0.03f, f.y / 2f - 0.04f), card);
+        // Thin wrap band around the load, so pallets look different from the racks' loose boxes.
+        Visual(PrimitiveType.Cube, "Wrap", pallet.transform, new Vector3(0f, baseHeight + boxH, 0f),
+               new Vector3(f.x + 0.01f, 0.25f, f.y + 0.01f), wrap);
+        return pallet.transform;
     }
 
     static void BuildFloorAndWalls(Transform area)

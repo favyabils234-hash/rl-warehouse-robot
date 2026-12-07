@@ -15,7 +15,7 @@ Results are appended to a CSV file; the trainer output goes to a log file.
 
 Example:
   python tools/benchmark_parallel.py --label A8 --num-areas 8 --num-envs 1 \
-      --config config/stage6/S6_benchmark.yaml --env builds/warehouse/WarehouseTraining.app \
+      --config config/archive/stage6/S6_benchmark.yaml --env builds/warehouse/WarehouseTraining.app \
       --out-csv docs/evidence/stage6/benchmark.csv --log-dir logs/stage6
 """
 import argparse

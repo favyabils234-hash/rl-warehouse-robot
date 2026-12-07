@@ -9,7 +9,7 @@
 |---|---|
 | `tools/benchmark_parallel.py` (new) | Runs `mlagents-learn` once with a given `--num-envs` × `--num-areas` and measures steps per second, CPU cores in use, memory and swap. Appends one row to a CSV file. Python standard library and macOS `ps` only. |
 | `tools/summarize_benchmark.py` (new) | Turns the CSV files into the Markdown tables below (mean and min–max over repeated runs). |
-| `config/stage6/S6_benchmark.yaml` (new) | The one config used by every benchmark run: the planned E0 draft network and update settings (batch 1024, buffer 10 240, 256 × 2 units, normalisation, time horizon 128), so PPO update costs match the real experiments; 60 000 steps (≈ 5 PPO updates). |
+| `config/archive/stage6/S6_benchmark.yaml` (new) | The one config used by every benchmark run: the planned E0 draft network and update settings (batch 1024, buffer 10 240, 256 × 2 units, normalisation, time horizon 128), so PPO update costs match the real experiments; 60 000 steps (≈ 5 PPO updates). |
 | `Editor/ParallelAreasTest.cs` (new) | Play-mode test: 12 areas with a different random policy each; checks that the areas reset independently and never interfere. |
 | `Editor/ReplicatorCheckBuilder.cs` (new) | Builds a copy of the Training scene that uses ML-Agents' `TrainingAreaReplicator` instead of `AreaGridSpawner` (`Scenes/ReplicatorCheck.unity`, player `builds/replicator/ReplicatorCheck.app`). The Training scene is unchanged. |
 | `Scripts/Core/AreaCensus.cs` (new) | Used only in the replicator check scene: logs how many areas and agents exist, whether each agent sits in its own area, and the area positions. |
@@ -166,7 +166,7 @@ The step count is **provisional until Stage 7**. Stage 7 trains levels 0–1 and
 conda activate mlagents
 # one benchmark run (appends a row to the CSV)
 python tools/benchmark_parallel.py --label E6xA8_s1 --num-envs 6 --num-areas 8 --seed 1 \
-  --config config/stage6/S6_benchmark.yaml --env builds/warehouse/WarehouseTraining.app \
+  --config config/archive/stage6/S6_benchmark.yaml --env builds/warehouse/WarehouseTraining.app \
   --out-csv logs/stage6/bench-envs.csv
 # tables
 python tools/summarize_benchmark.py --window main docs/evidence/stage6/benchmark-areas.csv docs/evidence/stage6/benchmark-envs.csv

@@ -364,9 +364,13 @@ public static class TaskRewardTests
 
         // ------------------------------------------------------------- 2. scenarios
 
+        static WarehouseArea.EpisodeTask NoPallets(WarehouseArea.EpisodeTask t) { t.obstacles = null; return t; }
+
         static void BuildScenarios()
         {
-            Func<int, Func<WarehouseAgent, int, WarehouseArea.EpisodeTask>> random = lvl => (ag, i) => ag.Area.SampleTask(lvl);
+            // Stage 8: level 2 now adds pallets. These scripted policies follow fixed routes around the standard racks,
+            // so the scenario tasks drop the pallets (= the Stage 5 level-2 room). Pallets are tested in Stage8LayoutTests.
+            Func<int, Func<WarehouseAgent, int, WarehouseArea.EpisodeTask>> random = lvl => (ag, i) => NoPallets(ag.Area.SampleTask(lvl));
             scenarios = new List<Scenario>
             {
                 new Scenario { name = "honest delivery, racks (level 2)", episodesPerArea = 5, task = random(2), policy = Honest,
@@ -393,7 +397,7 @@ public static class TaskRewardTests
                                expectation = "pickup reward exactly +1.0 once, even with repeated zone events" },
                 // Station B lies on the way: package in the west with station C assigned, or east with A assigned.
                 new Scenario { name = "visit the wrong station", episodesPerArea = 3, policy = WrongStation,
-                               task = (ag, i) => { var t = ag.Area.SampleTask(2); bool west = i % 2 == 0;
+                               task = (ag, i) => { var t = NoPallets(ag.Area.SampleTask(2)); bool west = i % 2 == 0;
                                                    int[] slots = Enumerable.Range(0, ag.Area.packageSlots.Length)
                                                        .Where(k => (ag.Area.transform.InverseTransformPoint(ag.Area.packageSlots[k].position).x < -5f) == west
                                                                 && Mathf.Abs(ag.Area.transform.InverseTransformPoint(ag.Area.packageSlots[k].position).x) > 5f).ToArray();

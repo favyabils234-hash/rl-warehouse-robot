@@ -1,0 +1,85 @@
+Stage 8 layout and obstacle test, area 'WarehouseArea', interior 24 x 18 m
+PASS  layout 0 package slots = the slots built in Stage 1 (12 of 12)
+PASS  layout 0 rack positions = the racks built in Stage 1 (6 of 6)
+PASS  area has 6 pooled pallets, each tagged Obstacle with one box collider
+
+== 1. Rack layouts without pallets (physics capsule grid, robot radius 0.5 m) ==
+PASS  layout 0 (standard): all rack colliders inside the room
+PASS  layout 0 (standard): every free cell reachable from the start (4552/4552, no enclosed pockets)
+PASS  layout 0 (standard): package slots reachable 12/12
+PASS  layout 0 (standard): stations reachable 3/3
+PASS  layout 0 (standard): the sampler's own grid model agrees (slot 0, station A reachable)
+PASS  layout 0 (standard): every package slot is >= 0.4 m from rack colliders
+PASS  layout 1 (staggered): all rack colliders inside the room
+PASS  layout 1 (staggered): every free cell reachable from the start (4552/4552, no enclosed pockets)
+PASS  layout 1 (staggered): package slots reachable 12/12
+PASS  layout 1 (staggered): stations reachable 3/3
+PASS  layout 1 (staggered): the sampler's own grid model agrees (slot 0, station A reachable)
+PASS  layout 1 (staggered): every package slot is >= 0.4 m from rack colliders
+PASS  layout 2 (wide-middle): all rack colliders inside the room
+PASS  layout 2 (wide-middle): every free cell reachable from the start (4552/4552, no enclosed pockets)
+PASS  layout 2 (wide-middle): package slots reachable 12/12
+PASS  layout 2 (wide-middle): stations reachable 3/3
+PASS  layout 2 (wide-middle): the sampler's own grid model agrees (slot 0, station A reachable)
+PASS  layout 2 (wide-middle): every package slot is >= 0.4 m from rack colliders
+PASS  layout 3 (held-back offset, held back): all rack colliders inside the room
+PASS  layout 3 (held-back offset, held back): every free cell reachable from the start (4596/4596, no enclosed pockets)
+PASS  layout 3 (held-back offset, held back): package slots reachable 12/12
+PASS  layout 3 (held-back offset, held back): stations reachable 3/3
+PASS  layout 3 (held-back offset, held back): the sampler's own grid model agrees (slot 0, station A reachable)
+PASS  layout 3 (held-back offset, held back): every package slot is >= 0.4 m from rack colliders
+
+== 2. Sampled tasks with pallets ==
+PASS  levels 0-1 (400 draws): standard layout, never pallets
+INFO  level 2 (standard racks + pallets): 3000 tasks, pallet counts 0..6 = 424 457 415 437 431 429 407, mean 2.97 (requested mean 3.00)
+INFO  level 2 (standard racks + pallets): layouts 0..3 = 3000 0 0 0; sampler attempts mean 0.86, max 1; fell back to fewer pallets in 0; 2972 us per task
+PASS  level 2 (standard racks + pallets): every pallet count 0-6 occurs
+PASS  level 2 (standard racks + pallets): mean pallet count 2.97 close to the requested 3.0 (> 2.7)
+PASS  level 2 (standard racks + pallets): every pallet obeys the placement rules (0 bad)
+PASS  level 2 (standard racks + pallets): every task solvable in the sampler's grid model (0 bad)
+PASS  level 2 (standard racks + pallets): always the standard layout
+PASS  level 2 (standard racks + pallets): sampling < 20 ms per reset
+INFO  level 2 (standard racks + pallets): physics check of 200 applied tasks with 580 pallets
+PASS  level 2 (standard racks + pallets): exactly the task's pallets are active (0 bad)
+PASS  level 2 (standard racks + pallets): no pallet collider overlaps a rack, wall or another pallet (0 bad)
+PASS  level 2 (standard racks + pallets): no pallet on a delivery station or in the start zone (0 bad)
+PASS  level 2 (standard racks + pallets): every pallet is solid for a robot-sized capsule (0 bad)
+PASS  level 2 (standard racks + pallets): package reachable from the robot start with real colliders (0 of 200 not)
+PASS  level 2 (standard racks + pallets): assigned station reachable with real colliders (0 of 200 not)
+INFO  level 3 (random training layout + pallets): 3000 tasks, pallet counts 0..6 = 391 429 435 439 444 428 434, mean 3.05 (requested mean 3.00)
+INFO  level 3 (random training layout + pallets): layouts 0..3 = 978 1052 970 0; sampler attempts mean 0.87, max 1; fell back to fewer pallets in 0; 3019 us per task
+PASS  level 3 (random training layout + pallets): every pallet count 0-6 occurs
+PASS  level 3 (random training layout + pallets): mean pallet count 3.05 close to the requested 3.0 (> 2.7)
+PASS  level 3 (random training layout + pallets): every pallet obeys the placement rules (0 bad)
+PASS  level 3 (random training layout + pallets): every task solvable in the sampler's grid model (0 bad)
+PASS  level 3 (random training layout + pallets): training layouts 0-2 used about equally, held-back layout 3 never
+PASS  level 3 (random training layout + pallets): sampling < 20 ms per reset
+INFO  level 3 (random training layout + pallets): physics check of 200 applied tasks with 600 pallets
+PASS  level 3 (random training layout + pallets): exactly the task's pallets are active (0 bad)
+PASS  level 3 (random training layout + pallets): no pallet collider overlaps a rack, wall or another pallet (0 bad)
+PASS  level 3 (random training layout + pallets): no pallet on a delivery station or in the start zone (0 bad)
+PASS  level 3 (random training layout + pallets): every pallet is solid for a robot-sized capsule (0 bad)
+PASS  level 3 (random training layout + pallets): package reachable from the robot start with real colliders (0 of 200 not)
+PASS  level 3 (random training layout + pallets): assigned station reachable with real colliders (0 of 200 not)
+INFO  held-back layout 3 + pallets (evaluation): 1000 tasks, pallet counts 0..6 = 157 139 138 121 151 163 131, mean 2.98 (requested mean 3.00)
+INFO  held-back layout 3 + pallets (evaluation): layouts 0..3 = 0 0 0 1000; sampler attempts mean 0.85, max 2; fell back to fewer pallets in 0; 2973 us per task
+PASS  held-back layout 3 + pallets (evaluation): every pallet count 0-6 occurs
+PASS  held-back layout 3 + pallets (evaluation): mean pallet count 2.98 close to the requested 3.0 (> 2.7)
+PASS  held-back layout 3 + pallets (evaluation): every pallet obeys the placement rules (0 bad)
+PASS  held-back layout 3 + pallets (evaluation): every task solvable in the sampler's grid model (0 bad)
+PASS  held-back layout 3 + pallets (evaluation): all tasks use layout 3
+PASS  held-back layout 3 + pallets (evaluation): sampling < 20 ms per reset
+INFO  held-back layout 3 + pallets (evaluation): physics check of 150 applied tasks with 421 pallets
+PASS  held-back layout 3 + pallets (evaluation): exactly the task's pallets are active (0 bad)
+PASS  held-back layout 3 + pallets (evaluation): no pallet collider overlaps a rack, wall or another pallet (0 bad)
+PASS  held-back layout 3 + pallets (evaluation): no pallet on a delivery station or in the start zone (0 bad)
+PASS  held-back layout 3 + pallets (evaluation): every pallet is solid for a robot-sized capsule (0 bad)
+PASS  held-back layout 3 + pallets (evaluation): package reachable from the robot start with real colliders (0 of 150 not)
+PASS  held-back layout 3 + pallets (evaluation): assigned station reachable with real colliders (0 of 150 not)
+PASS  the same seed reproduces the same 30 level-3 tasks, pallets included
+PASS  a different seed gives different tasks
+INFO  screenshot layout 0: 6 pallets, package slot 0, station C
+INFO  screenshot layout 1: 6 pallets, package slot 0, station B
+INFO  screenshot layout 2: 6 pallets, package slot 0, station A
+INFO  screenshot layout 3: 6 pallets, package slot 4, station B
+RESULT: ALL CHECKS PASSED
