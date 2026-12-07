@@ -1,0 +1,4 @@
+WarehouseRobot.onnx in this folder is a copy of the checkpoint WarehouseRobot/WarehouseRobot-999996.onnx.
+The run was stopped deliberately at 1.02M of its 4M max_steps (reward flat at 3.18-3.19 from 0.2M steps on;
+see docs/stages/stage-07-first-training.md). A stopped run exports no final model, so the last checkpoint
+is the model that was evaluated (evaluation/S7_L1model_on_*).

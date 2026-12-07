@@ -45,3 +45,7 @@ __pycache__/
 .env
 *.secret
 unity/*/Assets/ML-Agents.meta
+
+# Model copied in by PolicyEvaluation (the source .onnx lives in results/)
+unity/*/Assets/_Project/Models/
+unity/*/Assets/_Project/Models.meta

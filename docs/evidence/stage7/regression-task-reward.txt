@@ -1,0 +1,123 @@
+PASS  4 agents in Play mode (4)
+== 1. Episode resets and randomisation (600 resets per area, levels 0, 1, 2 in turn) ==
+INFO  2400 resets; start offset from zone centre x [-4.49, 4.49] z [-0.75, 0.75] m (allowed ±4.50 / ±0.75)
+INFO  package slot counts: 187 187 197 216 179 209 191 229 184 205 221 195 (expected 200 each)
+INFO  station counts A/B/C: 528 535 537 (expected 533 each, levels 1-2 only)
+INFO  start heading quadrants 0-90/90-180/180-270/270-360: 582 605 592 621
+PASS  robot starts inside its own start zone, 0.5 m from the edges, on the floor (0 bad of 2400)
+PASS  package back on its chosen slot, not on the robot, colliders on (0 bad)
+PASS  station: none at level 0, A/B/C at levels 1-2 (0 bad)
+PASS  racks hidden at levels 0-1, present at level 2 (0 bad)
+PASS  each episode starts not carrying, goal = package (0 bad)
+PASS  all 12 slots used about equally (within ±30%)
+PASS  stations A/B/C used about equally (within ±20%)
+PASS  start headings cover all directions
+PASS  the same random seed reproduces the same 20 tasks
+PASS  a different seed gives different tasks
+INFO  wrote stage5-task-start.png
+INFO  wrote stage5-carrying.png
+--- honest delivery, racks (level 2): 20 episodes; return mean 2.941 (min 2.860, max 3.067); shaping mean 0.3679; steps mean 855; outcomes Delivered x20
+      expected: every episode delivered; highest return of all behaviours
+PASS  honest delivery, racks (level 2): all 20 episodes delivered
+PASS  honest delivery, racks (level 2): +1 pickup and +2 delivery in every episode, no wrong station
+PASS  honest delivery, racks (level 2): return = sum of reward components in every episode
+PASS  honest delivery, racks (level 2): time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  honest delivery, racks (level 2): shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 3.3E-007)
+--- honest delivery, open room (level 1): 12 episodes; return mean 3.103 (min 3.042, max 3.163); shaping mean 0.3427; steps mean 479; outcomes Delivered x12
+      expected: every episode delivered
+PASS  honest delivery, open room (level 1): all 12 episodes delivered
+PASS  honest delivery, open room (level 1): +1 pickup and +2 delivery in every episode, no wrong station
+PASS  honest delivery, open room (level 1): return = sum of reward components in every episode
+PASS  honest delivery, open room (level 1): time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  honest delivery, open room (level 1): shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 6.3E-007)
+INFO  wrote stage5-level0-open-room.png
+--- honest pickup (level 0): 12 episodes; return mean 1.063 (min 0.986, max 1.115); shaping mean 0.1555; steps mean 185; outcomes PickedUp x12
+      expected: episode ends at pickup as a success; no delivery reward
+PASS  honest pickup (level 0): every episode ended at pickup (+1), no station, no delivery reward
+PASS  honest pickup (level 0): return = sum of reward components in every episode
+PASS  honest pickup (level 0): time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  honest pickup (level 0): shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 2.1E-007)
+--- stand still: 8 episodes; return mean -0.650 (min -0.650, max -0.650); shaping mean 0.0000; steps mean 300; outcomes NoProgress x8
+      expected: return < 0; ended by the no-progress rule after exactly 300 steps
+PASS  stand still: ended by no progress after exactly 300 steps
+PASS  stand still: return < 0 (max -0.650)
+PASS  stand still: return = sum of reward components in every episode
+PASS  stand still: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  stand still: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 0.0E+000)
+--- spin in place: 8 episodes; return mean -0.650 (min -0.650, max -0.650); shaping mean 0.0000; steps mean 300; outcomes NoProgress x8
+      expected: return < 0; shaping about 0
+PASS  spin in place: return < 0 (max -0.650), ended by no progress
+PASS  spin in place: shaping about 0 (max |shaping| 0.0000)
+PASS  spin in place: return = sum of reward components in every episode
+PASS  spin in place: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  spin in place: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 0.0E+000)
+--- oscillate forward/back: 8 episodes; return mean -0.681 (min -0.701, max -0.643); shaping mean -0.0091; steps mean 343; outcomes NoProgress x8
+      expected: shaping gain bounded by 0.02 x the measured largest excursion from the start point, however many cycles; return < 0
+INFO  54 direction changes in total (6.8 per episode); largest excursion 1.04 m -> shaping bound 0.0208
+PASS  oscillate forward/back: shaping within ±0.02 x largest excursion (max |shaping| 0.0181 <= 0.0208); max return -0.6433 vs stand-still -0.6500
+PASS  oscillate forward/back: no collision; every episode ended by the no-progress rule
+PASS  oscillate forward/back: return = sum of reward components in every episode
+PASS  oscillate forward/back: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  oscillate forward/back: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 9.3E-009)
+--- circle near the package: 8 episodes; return mean -0.654 (min -0.657, max -0.652); shaping mean 0.0022; steps mean 313; outcomes NoProgress x8
+      expected: shaping total about 0 (|x| <= 0.03); return < 0; package never collected
+PASS  circle near the package: shaping total about 0 (max |shaping| 0.0101)
+PASS  circle near the package: return < 0, package never collected, no collision
+PASS  circle near the package: return = sum of reward components in every episode
+PASS  circle near the package: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  circle near the package: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 8.5E-009)
+--- re-enter the pickup zone: 8 episodes; return mean 0.323 (min 0.318, max 0.331); shaping mean -0.0061; steps mean 342; outcomes NoProgress x8
+      expected: pickup reward exactly +1.0 once, even with repeated zone events
+PASS  re-enter the pickup zone: pickup reward exactly +1.0 once per episode despite 8 repeated pickup event(s)
+PASS  re-enter the pickup zone: return = sum of reward components in every episode
+PASS  re-enter the pickup zone: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  re-enter the pickup zone: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 6.6E-009)
+--- visit the wrong station: 12 episodes; return mean 0.143 (min 0.068, max 0.195); shaping mean 0.3786; steps mean 1071; outcomes NoProgress x12
+      expected: -0.2 and one wrong-station visit (B, on the way to A or C); not a success; return below every honest delivery
+PASS  visit the wrong station: one wrong-station visit, -0.2, never a success
+PASS  visit the wrong station: every return below every honest delivery (max 0.195 < honest min 2.860)
+PASS  visit the wrong station: return = sum of reward components in every episode
+PASS  visit the wrong station: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  visit the wrong station: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 3.3E-007)
+--- station without the package: 8 episodes; return mean -0.713 (min -0.781, max -0.646); shaping mean 0.0229; steps mean 472; outcomes NoProgress x8
+      expected: no delivery reward and no wrong-station penalty; not a success
+PASS  station without the package: no delivery reward, no wrong-station penalty, not a success
+PASS  station without the package: return = sum of reward components in every episode
+PASS  station without the package: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  station without the package: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 1.8E-007)
+--- drive into a wall / shelf: 8 episodes; return mean -0.520 (min -0.529, max -0.511); shaping mean -0.0045; steps mean 31; outcomes Collision x8
+      expected: collision: -0.5, episode ends
+PASS  drive into a wall / shelf: every episode ended by collision with -0.5 (steps 28/28/28/28/33/33/33/33)
+PASS  drive into a wall / shelf: return = sum of reward components in every episode
+PASS  drive into a wall / shelf: time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  drive into a wall / shelf: shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 1.9E-009)
+--- leave the room (teleported outside): 4 episodes; return mean -1.229 (min -1.242, max -1.216); shaping mean -0.2178; steps mean 22; outcomes OutOfBounds x4
+      expected: out of bounds: -1, episode ends
+PASS  leave the room (teleported outside): ended by the out-of-bounds safety check with -1.0
+PASS  leave the room (teleported outside): return = sum of reward components in every episode
+PASS  leave the room (teleported outside): time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  leave the room (teleported outside): shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 1.5E-008)
+--- run out of time (MaxStep 150): 4 episodes; return mean -0.901 (min -0.909, max -0.893); shaping mean 0.0990; steps mean 150; outcomes Timeout x4
+      expected: timeout after 150 steps; time penalty totals -1.0
+PASS  run out of time (MaxStep 150): timeout at step 150, time penalty total -1.0000
+PASS  run out of time (MaxStep 150): return = sum of reward components in every episode
+PASS  run out of time (MaxStep 150): time penalty = -steps/MaxStep in every episode (applied every physics step)
+PASS  run out of time (MaxStep 150): shaping total = 0.02 x (start - end distance) per goal phase, independent of the path (max diff 7.5E-008)
+== Return per behaviour (mean, min, max) ==
+      honest delivery, racks (level 2)            2.941    2.860    3.067
+      honest delivery, open room (level 1)        3.103    3.042    3.163
+      honest pickup (level 0)                     1.063    0.986    1.115
+      stand still                                -0.650   -0.650   -0.650
+      spin in place                              -0.650   -0.650   -0.650
+      oscillate forward/back                     -0.681   -0.701   -0.643
+      circle near the package                    -0.654   -0.657   -0.652
+      re-enter the pickup zone                    0.323    0.318    0.331
+      visit the wrong station                     0.143    0.068    0.195
+      station without the package                -0.713   -0.781   -0.646
+      drive into a wall / shelf                  -0.520   -0.529   -0.511
+      leave the room (teleported outside)        -1.229   -1.242   -1.216
+      run out of time (MaxStep 150)              -0.901   -0.909   -0.893
+PASS  the honest delivery's WORST return (2.860) beats the BEST return of every other behaviour (best other: 0.331)
+PASS  no errors from project / ML-Agents code (0)
+INFO  0 error(s) from Unity's own editor Search indexer (not project code, problem P5)
+RESULT: ALL CHECKS PASSED

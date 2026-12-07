@@ -1,0 +1,188 @@
+
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+        
+ Version information:
+  ml-agents: 1.2.0.dev0,
+  ml-agents-envs: 1.2.0.dev0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.2.2
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Hyperparameters for behavior name WarehouseRobot: 
+	trainer_type:	ppo
+	hyperparameters:	
+	  batch_size:	1024
+	  buffer_size:	10240
+	  learning_rate:	0.0003
+	  beta:	0.005
+	  epsilon:	0.2
+	  lambd:	0.95
+	  num_epoch:	3
+	  shared_critic:	False
+	  learning_rate_schedule:	linear
+	  beta_schedule:	linear
+	  epsilon_schedule:	linear
+	checkpoint_interval:	250000
+	network_settings:	
+	  normalize:	True
+	  hidden_units:	256
+	  num_layers:	2
+	  vis_encode_type:	simple
+	  memory:	None
+	  goal_conditioning_type:	hyper
+	  deterministic:	False
+	reward_signals:	
+	  extrinsic:	
+	    gamma:	0.99
+	    strength:	1.0
+	    network_settings:	
+	      normalize:	False
+	      hidden_units:	128
+	      num_layers:	2
+	      vis_encode_type:	simple
+	      memory:	None
+	      goal_conditioning_type:	hyper
+	      deterministic:	False
+	init_path:	None
+	keep_checkpoints:	5
+	even_checkpoints:	False
+	max_steps:	2000000
+	time_horizon:	128
+	summary_freq:	20000
+	threaded:	False
+	self_play:	None
+	behavioral_cloning:	None
+[INFO] Parameter 'level' is in lesson 'level' and has value 'Float: value=0.0'.
+[INFO] WarehouseRobot. Step: 20000. Time Elapsed: 13.893 s. Mean Reward: -0.670. Std of Reward: 0.108. Training.
+[INFO] WarehouseRobot. Step: 40000. Time Elapsed: 23.543 s. Mean Reward: -0.678. Std of Reward: 0.198. Training.
+[INFO] WarehouseRobot. Step: 60000. Time Elapsed: 33.333 s. Mean Reward: -0.699. Std of Reward: 0.318. Training.
+[INFO] WarehouseRobot. Step: 80000. Time Elapsed: 42.470 s. Mean Reward: -0.677. Std of Reward: 0.569. Training.
+[INFO] WarehouseRobot. Step: 100000. Time Elapsed: 52.025 s. Mean Reward: -0.518. Std of Reward: 0.711. Training.
+[INFO] WarehouseRobot. Step: 120000. Time Elapsed: 61.475 s. Mean Reward: -0.458. Std of Reward: 0.728. Training.
+[INFO] WarehouseRobot. Step: 140000. Time Elapsed: 70.852 s. Mean Reward: -0.285. Std of Reward: 0.791. Training.
+[INFO] WarehouseRobot. Step: 160000. Time Elapsed: 80.415 s. Mean Reward: -0.227. Std of Reward: 0.810. Training.
+[INFO] WarehouseRobot. Step: 180000. Time Elapsed: 89.990 s. Mean Reward: 0.090. Std of Reward: 0.780. Training.
+[INFO] WarehouseRobot. Step: 200000. Time Elapsed: 99.388 s. Mean Reward: 0.112. Std of Reward: 0.767. Training.
+[INFO] WarehouseRobot. Step: 220000. Time Elapsed: 109.001 s. Mean Reward: 0.510. Std of Reward: 0.646. Training.
+[INFO] WarehouseRobot. Step: 240000. Time Elapsed: 118.351 s. Mean Reward: 0.665. Std of Reward: 0.486. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-249987.onnx
+[INFO] WarehouseRobot. Step: 260000. Time Elapsed: 128.024 s. Mean Reward: 0.689. Std of Reward: 0.520. Training.
+[INFO] WarehouseRobot. Step: 280000. Time Elapsed: 137.723 s. Mean Reward: 0.863. Std of Reward: 0.307. Training.
+[INFO] WarehouseRobot. Step: 300000. Time Elapsed: 148.911 s. Mean Reward: 0.933. Std of Reward: 0.134. Training.
+[INFO] WarehouseRobot. Step: 320000. Time Elapsed: 161.108 s. Mean Reward: 0.944. Std of Reward: 0.193. Training.
+[INFO] WarehouseRobot. Step: 340000. Time Elapsed: 173.196 s. Mean Reward: 0.991. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 360000. Time Elapsed: 185.152 s. Mean Reward: 0.998. Std of Reward: 0.106. Training.
+[INFO] WarehouseRobot. Step: 380000. Time Elapsed: 195.057 s. Mean Reward: 1.024. Std of Reward: 0.032. Training.
+[INFO] WarehouseRobot. Step: 400000. Time Elapsed: 204.472 s. Mean Reward: 1.032. Std of Reward: 0.026. Training.
+[INFO] WarehouseRobot. Step: 420000. Time Elapsed: 213.870 s. Mean Reward: 1.041. Std of Reward: 0.026. Training.
+[INFO] WarehouseRobot. Step: 440000. Time Elapsed: 223.510 s. Mean Reward: 1.047. Std of Reward: 0.025. Training.
+[INFO] WarehouseRobot. Step: 460000. Time Elapsed: 233.139 s. Mean Reward: 1.055. Std of Reward: 0.027. Training.
+[INFO] WarehouseRobot. Step: 480000. Time Elapsed: 242.655 s. Mean Reward: 1.059. Std of Reward: 0.028. Training.
+[INFO] WarehouseRobot. Step: 500000. Time Elapsed: 252.092 s. Mean Reward: 1.062. Std of Reward: 0.029. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-499963.onnx
+[INFO] WarehouseRobot. Step: 520000. Time Elapsed: 261.852 s. Mean Reward: 1.065. Std of Reward: 0.030. Training.
+[INFO] WarehouseRobot. Step: 540000. Time Elapsed: 271.606 s. Mean Reward: 1.064. Std of Reward: 0.030. Training.
+[INFO] WarehouseRobot. Step: 560000. Time Elapsed: 281.138 s. Mean Reward: 1.066. Std of Reward: 0.029. Training.
+[INFO] WarehouseRobot. Step: 580000. Time Elapsed: 290.582 s. Mean Reward: 1.070. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 600000. Time Elapsed: 300.167 s. Mean Reward: 1.073. Std of Reward: 0.032. Training.
+[INFO] WarehouseRobot. Step: 620000. Time Elapsed: 309.695 s. Mean Reward: 1.074. Std of Reward: 0.031. Training.
+[INFO] WarehouseRobot. Step: 640000. Time Elapsed: 319.229 s. Mean Reward: 1.076. Std of Reward: 0.031. Training.
+[INFO] WarehouseRobot. Step: 660000. Time Elapsed: 328.730 s. Mean Reward: 1.075. Std of Reward: 0.032. Training.
+[INFO] WarehouseRobot. Step: 680000. Time Elapsed: 338.309 s. Mean Reward: 1.075. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 700000. Time Elapsed: 347.889 s. Mean Reward: 1.074. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 720000. Time Elapsed: 357.479 s. Mean Reward: 1.079. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 740000. Time Elapsed: 367.018 s. Mean Reward: 1.081. Std of Reward: 0.032. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-749977.onnx
+[INFO] WarehouseRobot. Step: 760000. Time Elapsed: 375.550 s. Mean Reward: 1.080. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 780000. Time Elapsed: 385.096 s. Mean Reward: 1.079. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 800000. Time Elapsed: 394.693 s. Mean Reward: 1.079. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 820000. Time Elapsed: 404.363 s. Mean Reward: 1.079. Std of Reward: 0.032. Training.
+[INFO] WarehouseRobot. Step: 840000. Time Elapsed: 414.092 s. Mean Reward: 1.079. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 860000. Time Elapsed: 423.453 s. Mean Reward: 1.080. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 880000. Time Elapsed: 432.845 s. Mean Reward: 1.082. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 900000. Time Elapsed: 442.492 s. Mean Reward: 1.080. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 920000. Time Elapsed: 451.886 s. Mean Reward: 1.082. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 940000. Time Elapsed: 461.219 s. Mean Reward: 1.082. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 960000. Time Elapsed: 470.692 s. Mean Reward: 1.084. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 980000. Time Elapsed: 480.027 s. Mean Reward: 1.082. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1000000. Time Elapsed: 489.503 s. Mean Reward: 1.083. Std of Reward: 0.035. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-999958.onnx
+[INFO] WarehouseRobot. Step: 1020000. Time Elapsed: 498.980 s. Mean Reward: 1.085. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1040000. Time Elapsed: 508.468 s. Mean Reward: 1.084. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 1060000. Time Elapsed: 517.846 s. Mean Reward: 1.084. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1080000. Time Elapsed: 527.220 s. Mean Reward: 1.082. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1100000. Time Elapsed: 536.648 s. Mean Reward: 1.088. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1120000. Time Elapsed: 546.314 s. Mean Reward: 1.084. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1140000. Time Elapsed: 554.929 s. Mean Reward: 1.084. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1160000. Time Elapsed: 564.442 s. Mean Reward: 1.084. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1180000. Time Elapsed: 573.982 s. Mean Reward: 1.086. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1200000. Time Elapsed: 583.347 s. Mean Reward: 1.084. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1220000. Time Elapsed: 592.807 s. Mean Reward: 1.086. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1240000. Time Elapsed: 602.296 s. Mean Reward: 1.086. Std of Reward: 0.035. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1249976.onnx
+[INFO] WarehouseRobot. Step: 1260000. Time Elapsed: 611.791 s. Mean Reward: 1.086. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1280000. Time Elapsed: 621.171 s. Mean Reward: 1.086. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1300000. Time Elapsed: 630.633 s. Mean Reward: 1.085. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1320000. Time Elapsed: 640.057 s. Mean Reward: 1.087. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 1340000. Time Elapsed: 649.491 s. Mean Reward: 1.086. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1360000. Time Elapsed: 658.885 s. Mean Reward: 1.088. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1380000. Time Elapsed: 668.302 s. Mean Reward: 1.085. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1400000. Time Elapsed: 677.767 s. Mean Reward: 1.088. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 1420000. Time Elapsed: 687.159 s. Mean Reward: 1.087. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1440000. Time Elapsed: 696.608 s. Mean Reward: 1.086. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1460000. Time Elapsed: 706.028 s. Mean Reward: 1.087. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1480000. Time Elapsed: 715.484 s. Mean Reward: 1.086. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1500000. Time Elapsed: 724.902 s. Mean Reward: 1.089. Std of Reward: 0.036. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1499992.onnx
+[INFO] WarehouseRobot. Step: 1520000. Time Elapsed: 734.443 s. Mean Reward: 1.087. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1540000. Time Elapsed: 742.666 s. Mean Reward: 1.087. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1560000. Time Elapsed: 752.207 s. Mean Reward: 1.089. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1580000. Time Elapsed: 761.633 s. Mean Reward: 1.089. Std of Reward: 0.033. Training.
+[INFO] WarehouseRobot. Step: 1600000. Time Elapsed: 771.042 s. Mean Reward: 1.088. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1620000. Time Elapsed: 780.426 s. Mean Reward: 1.085. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 1640000. Time Elapsed: 789.859 s. Mean Reward: 1.086. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1660000. Time Elapsed: 799.412 s. Mean Reward: 1.088. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1680000. Time Elapsed: 808.754 s. Mean Reward: 1.089. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1700000. Time Elapsed: 818.255 s. Mean Reward: 1.088. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1720000. Time Elapsed: 827.748 s. Mean Reward: 1.086. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1740000. Time Elapsed: 837.190 s. Mean Reward: 1.087. Std of Reward: 0.036. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1749983.onnx
+[INFO] WarehouseRobot. Step: 1760000. Time Elapsed: 846.675 s. Mean Reward: 1.090. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1780000. Time Elapsed: 856.166 s. Mean Reward: 1.087. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 1800000. Time Elapsed: 865.762 s. Mean Reward: 1.087. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1820000. Time Elapsed: 877.256 s. Mean Reward: 1.087. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1840000. Time Elapsed: 887.026 s. Mean Reward: 1.089. Std of Reward: 0.034. Training.
+[INFO] WarehouseRobot. Step: 1860000. Time Elapsed: 896.898 s. Mean Reward: 1.088. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 1880000. Time Elapsed: 906.765 s. Mean Reward: 1.088. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1900000. Time Elapsed: 916.243 s. Mean Reward: 1.089. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1920000. Time Elapsed: 924.557 s. Mean Reward: 1.090. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1940000. Time Elapsed: 934.017 s. Mean Reward: 1.088. Std of Reward: 0.035. Training.
+[INFO] WarehouseRobot. Step: 1960000. Time Elapsed: 943.727 s. Mean Reward: 1.089. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 1980000. Time Elapsed: 954.434 s. Mean Reward: 1.083. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 2000000. Time Elapsed: 964.653 s. Mean Reward: 1.084. Std of Reward: 0.036. Training.
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1999973.onnx
+[INFO] Exported results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-2000014.onnx
+[INFO] Copied results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-2000014.onnx to results/S7_pilot_L0/WarehouseRobot.onnx.

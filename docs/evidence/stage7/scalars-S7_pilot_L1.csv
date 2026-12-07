@@ -1,0 +1,1124 @@
+tag,step,value
+Areas/Count,20000,8
+Environment/Cumulative Reward,20000,3.13341
+Environment/Cumulative Reward,40000,3.13168
+Environment/Cumulative Reward,60000,3.15419
+Environment/Cumulative Reward,80000,3.13735
+Environment/Cumulative Reward,100000,3.16354
+Environment/Cumulative Reward,120000,3.17211
+Environment/Cumulative Reward,140000,3.17804
+Environment/Cumulative Reward,160000,3.16944
+Environment/Cumulative Reward,180000,3.17964
+Environment/Cumulative Reward,200000,3.18065
+Environment/Cumulative Reward,220000,3.18158
+Environment/Cumulative Reward,240000,3.18719
+Environment/Cumulative Reward,260000,3.1852
+Environment/Cumulative Reward,280000,3.1852
+Environment/Cumulative Reward,300000,3.18346
+Environment/Cumulative Reward,320000,3.1837
+Environment/Cumulative Reward,340000,3.18372
+Environment/Cumulative Reward,360000,3.18351
+Environment/Cumulative Reward,380000,3.18092
+Environment/Cumulative Reward,400000,3.18365
+Environment/Cumulative Reward,420000,3.18624
+Environment/Cumulative Reward,440000,3.18348
+Environment/Cumulative Reward,460000,3.18718
+Environment/Cumulative Reward,480000,3.18592
+Environment/Cumulative Reward,500000,3.18105
+Environment/Cumulative Reward,520000,3.18453
+Environment/Cumulative Reward,540000,3.18235
+Environment/Cumulative Reward,560000,3.18496
+Environment/Cumulative Reward,580000,3.18518
+Environment/Cumulative Reward,600000,3.18152
+Environment/Cumulative Reward,620000,3.18358
+Environment/Cumulative Reward,640000,3.18252
+Environment/Cumulative Reward,660000,3.17804
+Environment/Cumulative Reward,680000,3.18198
+Environment/Cumulative Reward,700000,3.18445
+Environment/Cumulative Reward,720000,3.18897
+Environment/Cumulative Reward,740000,3.19167
+Environment/Cumulative Reward,760000,3.18604
+Environment/Cumulative Reward,780000,3.18731
+Environment/Cumulative Reward,800000,3.18595
+Environment/Cumulative Reward,820000,3.18214
+Environment/Cumulative Reward,840000,3.18355
+Environment/Cumulative Reward,860000,3.18724
+Environment/Cumulative Reward,880000,3.187
+Environment/Cumulative Reward,900000,3.18411
+Environment/Cumulative Reward,920000,3.18376
+Environment/Cumulative Reward,940000,3.18382
+Environment/Cumulative Reward,960000,3.18951
+Environment/Cumulative Reward,980000,3.18303
+Environment/Cumulative Reward,1000000,3.19152
+Environment/Cumulative Reward,1020000,3.18501
+Environment/Episode Length,20000,75.2091
+Environment/Episode Length,40000,75.3588
+Environment/Episode Length,60000,74.0187
+Environment/Episode Length,80000,79.0161
+Environment/Episode Length,100000,75.6667
+Environment/Episode Length,120000,73.1667
+Environment/Episode Length,140000,73.9476
+Environment/Episode Length,160000,71.9489
+Environment/Episode Length,180000,73.29
+Environment/Episode Length,200000,72.2161
+Environment/Episode Length,220000,73.1519
+Environment/Episode Length,240000,73.8839
+Environment/Episode Length,260000,74.3008
+Environment/Episode Length,280000,74.1391
+Environment/Episode Length,300000,74.6151
+Environment/Episode Length,320000,72.1099
+Environment/Episode Length,340000,72.937
+Environment/Episode Length,360000,73.2185
+Environment/Episode Length,380000,71.9236
+Environment/Episode Length,400000,73.1561
+Environment/Episode Length,420000,73.6716
+Environment/Episode Length,440000,72.7528
+Environment/Episode Length,460000,74.7197
+Environment/Episode Length,480000,74.0262
+Environment/Episode Length,500000,71.7455
+Environment/Episode Length,520000,72.9519
+Environment/Episode Length,540000,72.1758
+Environment/Episode Length,560000,73.6097
+Environment/Episode Length,580000,73.3234
+Environment/Episode Length,600000,72.1209
+Environment/Episode Length,620000,73.063
+Environment/Episode Length,640000,72.2234
+Environment/Episode Length,660000,69.9187
+Environment/Episode Length,680000,72.5166
+Environment/Episode Length,700000,73.5933
+Environment/Episode Length,720000,74.4566
+Environment/Episode Length,740000,75.1217
+Environment/Episode Length,760000,72.9446
+Environment/Episode Length,780000,72.8852
+Environment/Episode Length,800000,72.5147
+Environment/Episode Length,820000,71.7572
+Environment/Episode Length,840000,72.1905
+Environment/Episode Length,860000,72.9741
+Environment/Episode Length,880000,72.6397
+Environment/Episode Length,900000,72.6458
+Environment/Episode Length,920000,73.2185
+Environment/Episode Length,940000,71.3478
+Environment/Episode Length,960000,73.6045
+Environment/Episode Length,980000,70.8345
+Environment/Episode Length,1000000,75.0265
+Environment/Episode Length,1020000,72.0109
+Environment/Lesson Number/level,20000,0
+Environment/Lesson Number/level,40000,0
+Environment/Lesson Number/level,60000,0
+Environment/Lesson Number/level,80000,0
+Environment/Lesson Number/level,100000,0
+Environment/Lesson Number/level,120000,0
+Environment/Lesson Number/level,140000,0
+Environment/Lesson Number/level,160000,0
+Environment/Lesson Number/level,180000,0
+Environment/Lesson Number/level,200000,0
+Environment/Lesson Number/level,220000,0
+Environment/Lesson Number/level,240000,0
+Environment/Lesson Number/level,260000,0
+Environment/Lesson Number/level,280000,0
+Environment/Lesson Number/level,300000,0
+Environment/Lesson Number/level,320000,0
+Environment/Lesson Number/level,340000,0
+Environment/Lesson Number/level,360000,0
+Environment/Lesson Number/level,380000,0
+Environment/Lesson Number/level,400000,0
+Environment/Lesson Number/level,420000,0
+Environment/Lesson Number/level,440000,0
+Environment/Lesson Number/level,460000,0
+Environment/Lesson Number/level,480000,0
+Environment/Lesson Number/level,500000,0
+Environment/Lesson Number/level,520000,0
+Environment/Lesson Number/level,540000,0
+Environment/Lesson Number/level,560000,0
+Environment/Lesson Number/level,580000,0
+Environment/Lesson Number/level,600000,0
+Environment/Lesson Number/level,620000,0
+Environment/Lesson Number/level,640000,0
+Environment/Lesson Number/level,660000,0
+Environment/Lesson Number/level,680000,0
+Environment/Lesson Number/level,700000,0
+Environment/Lesson Number/level,720000,0
+Environment/Lesson Number/level,740000,0
+Environment/Lesson Number/level,760000,0
+Environment/Lesson Number/level,780000,0
+Environment/Lesson Number/level,800000,0
+Environment/Lesson Number/level,820000,0
+Environment/Lesson Number/level,840000,0
+Environment/Lesson Number/level,860000,0
+Environment/Lesson Number/level,880000,0
+Environment/Lesson Number/level,900000,0
+Environment/Lesson Number/level,920000,0
+Environment/Lesson Number/level,940000,0
+Environment/Lesson Number/level,960000,0
+Environment/Lesson Number/level,980000,0
+Environment/Lesson Number/level,1000000,0
+Environment/Lesson Number/level,1020000,0
+Losses/Policy Loss,20000,0.0232257
+Losses/Policy Loss,40000,0.025518
+Losses/Policy Loss,60000,0.0252615
+Losses/Policy Loss,80000,0.0206649
+Losses/Policy Loss,100000,0.0226389
+Losses/Policy Loss,120000,0.0277057
+Losses/Policy Loss,140000,0.022453
+Losses/Policy Loss,160000,0.0236973
+Losses/Policy Loss,180000,0.0219912
+Losses/Policy Loss,200000,0.0239926
+Losses/Policy Loss,220000,0.0259519
+Losses/Policy Loss,240000,0.0252605
+Losses/Policy Loss,260000,0.0223424
+Losses/Policy Loss,280000,0.0257061
+Losses/Policy Loss,300000,0.0254198
+Losses/Policy Loss,320000,0.0224529
+Losses/Policy Loss,340000,0.027649
+Losses/Policy Loss,360000,0.0248701
+Losses/Policy Loss,380000,0.0179041
+Losses/Policy Loss,400000,0.0251172
+Losses/Policy Loss,420000,0.0260529
+Losses/Policy Loss,440000,0.0290947
+Losses/Policy Loss,460000,0.0228049
+Losses/Policy Loss,480000,0.0216509
+Losses/Policy Loss,500000,0.0284548
+Losses/Policy Loss,520000,0.0264345
+Losses/Policy Loss,540000,0.0209623
+Losses/Policy Loss,560000,0.0255197
+Losses/Policy Loss,580000,0.0218645
+Losses/Policy Loss,600000,0.0256343
+Losses/Policy Loss,620000,0.0196165
+Losses/Policy Loss,640000,0.019587
+Losses/Policy Loss,660000,0.0225764
+Losses/Policy Loss,680000,0.0230355
+Losses/Policy Loss,700000,0.024779
+Losses/Policy Loss,720000,0.0221812
+Losses/Policy Loss,740000,0.019728
+Losses/Policy Loss,760000,0.0264575
+Losses/Policy Loss,780000,0.0226476
+Losses/Policy Loss,800000,0.0224143
+Losses/Policy Loss,820000,0.0228913
+Losses/Policy Loss,840000,0.0217456
+Losses/Policy Loss,860000,0.0262205
+Losses/Policy Loss,880000,0.0253266
+Losses/Policy Loss,900000,0.0231691
+Losses/Policy Loss,920000,0.0250759
+Losses/Policy Loss,940000,0.0251424
+Losses/Policy Loss,960000,0.0265258
+Losses/Policy Loss,980000,0.0213118
+Losses/Policy Loss,1000000,0.0231202
+Losses/Policy Loss,1020000,0.0244395
+Losses/Value Loss,20000,0.108884
+Losses/Value Loss,40000,0.0379195
+Losses/Value Loss,60000,0.0168003
+Losses/Value Loss,80000,0.0144015
+Losses/Value Loss,100000,0.0112826
+Losses/Value Loss,120000,0.00515216
+Losses/Value Loss,140000,0.00467199
+Losses/Value Loss,160000,0.00479392
+Losses/Value Loss,180000,0.00639564
+Losses/Value Loss,200000,0.00415126
+Losses/Value Loss,220000,0.00437329
+Losses/Value Loss,240000,0.0039703
+Losses/Value Loss,260000,0.0037631
+Losses/Value Loss,280000,0.00355949
+Losses/Value Loss,300000,0.00400687
+Losses/Value Loss,320000,0.00385722
+Losses/Value Loss,340000,0.00379342
+Losses/Value Loss,360000,0.00376709
+Losses/Value Loss,380000,0.00298387
+Losses/Value Loss,400000,0.0040694
+Losses/Value Loss,420000,0.0038219
+Losses/Value Loss,440000,0.00334049
+Losses/Value Loss,460000,0.00361844
+Losses/Value Loss,480000,0.00382503
+Losses/Value Loss,500000,0.00410108
+Losses/Value Loss,520000,0.0036324
+Losses/Value Loss,540000,0.00375413
+Losses/Value Loss,560000,0.00366285
+Losses/Value Loss,580000,0.00383605
+Losses/Value Loss,600000,0.00332259
+Losses/Value Loss,620000,0.00355485
+Losses/Value Loss,640000,0.00348081
+Losses/Value Loss,660000,0.0035724
+Losses/Value Loss,680000,0.00325465
+Losses/Value Loss,700000,0.00353193
+Losses/Value Loss,720000,0.00384626
+Losses/Value Loss,740000,0.00333964
+Losses/Value Loss,760000,0.0033142
+Losses/Value Loss,780000,0.00379887
+Losses/Value Loss,800000,0.00317233
+Losses/Value Loss,820000,0.00300002
+Losses/Value Loss,840000,0.00339627
+Losses/Value Loss,860000,0.00314266
+Losses/Value Loss,880000,0.00321764
+Losses/Value Loss,900000,0.00323206
+Losses/Value Loss,920000,0.0036219
+Losses/Value Loss,940000,0.00374821
+Losses/Value Loss,960000,0.00356303
+Losses/Value Loss,980000,0.00373311
+Losses/Value Loss,1000000,0.00342081
+Losses/Value Loss,1020000,0.00335134
+Policy/Beta,20000,0.00498719
+Policy/Beta,40000,0.00496797
+Policy/Beta,60000,0.00494226
+Policy/Beta,80000,0.00491656
+Policy/Beta,100000,0.0048909
+Policy/Beta,120000,0.00486515
+Policy/Beta,140000,0.00483948
+Policy/Beta,160000,0.00481386
+Policy/Beta,180000,0.00478826
+Policy/Beta,200000,0.00476265
+Policy/Beta,220000,0.00473699
+Policy/Beta,240000,0.00471133
+Policy/Beta,260000,0.00468564
+Policy/Beta,280000,0.00465996
+Policy/Beta,300000,0.00463436
+Policy/Beta,320000,0.00460877
+Policy/Beta,340000,0.00458317
+Policy/Beta,360000,0.00455753
+Policy/Beta,380000,0.00453835
+Policy/Beta,400000,0.00451907
+Policy/Beta,420000,0.00449342
+Policy/Beta,440000,0.00446768
+Policy/Beta,460000,0.00444205
+Policy/Beta,480000,0.00441643
+Policy/Beta,500000,0.00439074
+Policy/Beta,520000,0.00436509
+Policy/Beta,540000,0.00433949
+Policy/Beta,560000,0.00431389
+Policy/Beta,580000,0.00428826
+Policy/Beta,600000,0.00426262
+Policy/Beta,620000,0.00423697
+Policy/Beta,640000,0.00421135
+Policy/Beta,660000,0.00418569
+Policy/Beta,680000,0.0041601
+Policy/Beta,700000,0.00413443
+Policy/Beta,720000,0.00410872
+Policy/Beta,740000,0.00408946
+Policy/Beta,760000,0.00407022
+Policy/Beta,780000,0.00404457
+Policy/Beta,800000,0.00401894
+Policy/Beta,820000,0.00399334
+Policy/Beta,840000,0.00396776
+Policy/Beta,860000,0.00394214
+Policy/Beta,880000,0.00391642
+Policy/Beta,900000,0.00389076
+Policy/Beta,920000,0.003865
+Policy/Beta,940000,0.00383935
+Policy/Beta,960000,0.00381375
+Policy/Beta,980000,0.00378817
+Policy/Beta,1000000,0.00376254
+Policy/Beta,1020000,0.00373684
+Policy/Entropy,20000,1.09384
+Policy/Entropy,40000,1.09133
+Policy/Entropy,60000,1.08943
+Policy/Entropy,80000,1.08955
+Policy/Entropy,100000,1.09184
+Policy/Entropy,120000,1.09163
+Policy/Entropy,140000,1.09173
+Policy/Entropy,160000,1.0909
+Policy/Entropy,180000,1.08912
+Policy/Entropy,200000,1.08804
+Policy/Entropy,220000,1.08573
+Policy/Entropy,240000,1.08418
+Policy/Entropy,260000,1.08393
+Policy/Entropy,280000,1.08367
+Policy/Entropy,300000,1.0808
+Policy/Entropy,320000,1.07754
+Policy/Entropy,340000,1.073
+Policy/Entropy,360000,1.07123
+Policy/Entropy,380000,1.06706
+Policy/Entropy,400000,1.06578
+Policy/Entropy,420000,1.0627
+Policy/Entropy,440000,1.06101
+Policy/Entropy,460000,1.05919
+Policy/Entropy,480000,1.059
+Policy/Entropy,500000,1.05623
+Policy/Entropy,520000,1.05543
+Policy/Entropy,540000,1.05299
+Policy/Entropy,560000,1.05042
+Policy/Entropy,580000,1.04935
+Policy/Entropy,600000,1.0488
+Policy/Entropy,620000,1.04839
+Policy/Entropy,640000,1.0448
+Policy/Entropy,660000,1.04253
+Policy/Entropy,680000,1.04137
+Policy/Entropy,700000,1.03984
+Policy/Entropy,720000,1.03751
+Policy/Entropy,740000,1.0357
+Policy/Entropy,760000,1.03349
+Policy/Entropy,780000,1.02993
+Policy/Entropy,800000,1.02623
+Policy/Entropy,820000,1.02398
+Policy/Entropy,840000,1.0224
+Policy/Entropy,860000,1.02228
+Policy/Entropy,880000,1.02112
+Policy/Entropy,900000,1.01852
+Policy/Entropy,920000,1.01789
+Policy/Entropy,940000,1.01804
+Policy/Entropy,960000,1.01595
+Policy/Entropy,980000,1.01423
+Policy/Entropy,1000000,1.01096
+Policy/Entropy,1020000,1.00796
+Policy/Epsilon,20000,0.199743
+Policy/Epsilon,40000,0.199358
+Policy/Epsilon,60000,0.198843
+Policy/Epsilon,80000,0.198328
+Policy/Epsilon,100000,0.197814
+Policy/Epsilon,120000,0.197298
+Policy/Epsilon,140000,0.196783
+Policy/Epsilon,160000,0.19627
+Policy/Epsilon,180000,0.195757
+Policy/Epsilon,200000,0.195244
+Policy/Epsilon,220000,0.194729
+Policy/Epsilon,240000,0.194215
+Policy/Epsilon,260000,0.1937
+Policy/Epsilon,280000,0.193186
+Policy/Epsilon,300000,0.192673
+Policy/Epsilon,320000,0.19216
+Policy/Epsilon,340000,0.191647
+Policy/Epsilon,360000,0.191133
+Policy/Epsilon,380000,0.190748
+Policy/Epsilon,400000,0.190362
+Policy/Epsilon,420000,0.189848
+Policy/Epsilon,440000,0.189332
+Policy/Epsilon,460000,0.188819
+Policy/Epsilon,480000,0.188305
+Policy/Epsilon,500000,0.18779
+Policy/Epsilon,520000,0.187276
+Policy/Epsilon,540000,0.186763
+Policy/Epsilon,560000,0.18625
+Policy/Epsilon,580000,0.185737
+Policy/Epsilon,600000,0.185223
+Policy/Epsilon,620000,0.184709
+Policy/Epsilon,640000,0.184195
+Policy/Epsilon,660000,0.183681
+Policy/Epsilon,680000,0.183168
+Policy/Epsilon,700000,0.182654
+Policy/Epsilon,720000,0.182139
+Policy/Epsilon,740000,0.181753
+Policy/Epsilon,760000,0.181367
+Policy/Epsilon,780000,0.180853
+Policy/Epsilon,800000,0.180339
+Policy/Epsilon,820000,0.179827
+Policy/Epsilon,840000,0.179314
+Policy/Epsilon,860000,0.1788
+Policy/Epsilon,880000,0.178285
+Policy/Epsilon,900000,0.177771
+Policy/Epsilon,920000,0.177255
+Policy/Epsilon,940000,0.17674
+Policy/Epsilon,960000,0.176228
+Policy/Epsilon,980000,0.175715
+Policy/Epsilon,1000000,0.175201
+Policy/Epsilon,1020000,0.174686
+Policy/Extrinsic Reward,20000,3.13341
+Policy/Extrinsic Reward,40000,3.13168
+Policy/Extrinsic Reward,60000,3.15419
+Policy/Extrinsic Reward,80000,3.13735
+Policy/Extrinsic Reward,100000,3.16354
+Policy/Extrinsic Reward,120000,3.17211
+Policy/Extrinsic Reward,140000,3.17804
+Policy/Extrinsic Reward,160000,3.16944
+Policy/Extrinsic Reward,180000,3.17964
+Policy/Extrinsic Reward,200000,3.18065
+Policy/Extrinsic Reward,220000,3.18158
+Policy/Extrinsic Reward,240000,3.18719
+Policy/Extrinsic Reward,260000,3.1852
+Policy/Extrinsic Reward,280000,3.1852
+Policy/Extrinsic Reward,300000,3.18346
+Policy/Extrinsic Reward,320000,3.1837
+Policy/Extrinsic Reward,340000,3.18372
+Policy/Extrinsic Reward,360000,3.18351
+Policy/Extrinsic Reward,380000,3.18092
+Policy/Extrinsic Reward,400000,3.18365
+Policy/Extrinsic Reward,420000,3.18624
+Policy/Extrinsic Reward,440000,3.18348
+Policy/Extrinsic Reward,460000,3.18718
+Policy/Extrinsic Reward,480000,3.18592
+Policy/Extrinsic Reward,500000,3.18105
+Policy/Extrinsic Reward,520000,3.18453
+Policy/Extrinsic Reward,540000,3.18235
+Policy/Extrinsic Reward,560000,3.18496
+Policy/Extrinsic Reward,580000,3.18518
+Policy/Extrinsic Reward,600000,3.18152
+Policy/Extrinsic Reward,620000,3.18358
+Policy/Extrinsic Reward,640000,3.18252
+Policy/Extrinsic Reward,660000,3.17804
+Policy/Extrinsic Reward,680000,3.18198
+Policy/Extrinsic Reward,700000,3.18445
+Policy/Extrinsic Reward,720000,3.18897
+Policy/Extrinsic Reward,740000,3.19167
+Policy/Extrinsic Reward,760000,3.18604
+Policy/Extrinsic Reward,780000,3.18731
+Policy/Extrinsic Reward,800000,3.18595
+Policy/Extrinsic Reward,820000,3.18214
+Policy/Extrinsic Reward,840000,3.18355
+Policy/Extrinsic Reward,860000,3.18724
+Policy/Extrinsic Reward,880000,3.187
+Policy/Extrinsic Reward,900000,3.18411
+Policy/Extrinsic Reward,920000,3.18376
+Policy/Extrinsic Reward,940000,3.18382
+Policy/Extrinsic Reward,960000,3.18951
+Policy/Extrinsic Reward,980000,3.18303
+Policy/Extrinsic Reward,1000000,3.19152
+Policy/Extrinsic Reward,1020000,3.18501
+Policy/Extrinsic Value Estimate,20000,1.0691
+Policy/Extrinsic Value Estimate,40000,1.43828
+Policy/Extrinsic Value Estimate,60000,1.69113
+Policy/Extrinsic Value Estimate,80000,1.75702
+Policy/Extrinsic Value Estimate,100000,1.81005
+Policy/Extrinsic Value Estimate,120000,1.85171
+Policy/Extrinsic Value Estimate,140000,1.85974
+Policy/Extrinsic Value Estimate,160000,1.88712
+Policy/Extrinsic Value Estimate,180000,1.8616
+Policy/Extrinsic Value Estimate,200000,1.87664
+Policy/Extrinsic Value Estimate,220000,1.87997
+Policy/Extrinsic Value Estimate,240000,1.88813
+Policy/Extrinsic Value Estimate,260000,1.88015
+Policy/Extrinsic Value Estimate,280000,1.86809
+Policy/Extrinsic Value Estimate,300000,1.87844
+Policy/Extrinsic Value Estimate,320000,1.88138
+Policy/Extrinsic Value Estimate,340000,1.88769
+Policy/Extrinsic Value Estimate,360000,1.8681
+Policy/Extrinsic Value Estimate,380000,1.88223
+Policy/Extrinsic Value Estimate,400000,1.87748
+Policy/Extrinsic Value Estimate,420000,1.88538
+Policy/Extrinsic Value Estimate,440000,1.8844
+Policy/Extrinsic Value Estimate,460000,1.87451
+Policy/Extrinsic Value Estimate,480000,1.86662
+Policy/Extrinsic Value Estimate,500000,1.88083
+Policy/Extrinsic Value Estimate,520000,1.88003
+Policy/Extrinsic Value Estimate,540000,1.88874
+Policy/Extrinsic Value Estimate,560000,1.87699
+Policy/Extrinsic Value Estimate,580000,1.88648
+Policy/Extrinsic Value Estimate,600000,1.88173
+Policy/Extrinsic Value Estimate,620000,1.87534
+Policy/Extrinsic Value Estimate,640000,1.8759
+Policy/Extrinsic Value Estimate,660000,1.89731
+Policy/Extrinsic Value Estimate,680000,1.89662
+Policy/Extrinsic Value Estimate,700000,1.88338
+Policy/Extrinsic Value Estimate,720000,1.8861
+Policy/Extrinsic Value Estimate,740000,1.87698
+Policy/Extrinsic Value Estimate,760000,1.8816
+Policy/Extrinsic Value Estimate,780000,1.88583
+Policy/Extrinsic Value Estimate,800000,1.88561
+Policy/Extrinsic Value Estimate,820000,1.89654
+Policy/Extrinsic Value Estimate,840000,1.89352
+Policy/Extrinsic Value Estimate,860000,1.8833
+Policy/Extrinsic Value Estimate,880000,1.88359
+Policy/Extrinsic Value Estimate,900000,1.88254
+Policy/Extrinsic Value Estimate,920000,1.89623
+Policy/Extrinsic Value Estimate,940000,1.89355
+Policy/Extrinsic Value Estimate,960000,1.89215
+Policy/Extrinsic Value Estimate,980000,1.89198
+Policy/Extrinsic Value Estimate,1000000,1.88743
+Policy/Extrinsic Value Estimate,1020000,1.89269
+Policy/Learning Rate,20000,0.00029923
+Policy/Learning Rate,40000,0.000298074
+Policy/Learning Rate,60000,0.000296529
+Policy/Learning Rate,80000,0.000294983
+Policy/Learning Rate,100000,0.000293441
+Policy/Learning Rate,120000,0.000291893
+Policy/Learning Rate,140000,0.000290349
+Policy/Learning Rate,160000,0.000288809
+Policy/Learning Rate,180000,0.00028727
+Policy/Learning Rate,200000,0.000285731
+Policy/Learning Rate,220000,0.000284188
+Policy/Learning Rate,240000,0.000282645
+Policy/Learning Rate,260000,0.0002811
+Policy/Learning Rate,280000,0.000279557
+Policy/Learning Rate,300000,0.000278018
+Policy/Learning Rate,320000,0.000276479
+Policy/Learning Rate,340000,0.00027494
+Policy/Learning Rate,360000,0.000273399
+Policy/Learning Rate,380000,0.000272245
+Policy/Learning Rate,400000,0.000271086
+Policy/Learning Rate,420000,0.000269544
+Policy/Learning Rate,440000,0.000267997
+Policy/Learning Rate,460000,0.000266456
+Policy/Learning Rate,480000,0.000264915
+Policy/Learning Rate,500000,0.000263371
+Policy/Learning Rate,520000,0.000261829
+Policy/Learning Rate,540000,0.00026029
+Policy/Learning Rate,560000,0.000258751
+Policy/Learning Rate,580000,0.00025721
+Policy/Learning Rate,600000,0.000255669
+Policy/Learning Rate,620000,0.000254126
+Policy/Learning Rate,640000,0.000252586
+Policy/Learning Rate,660000,0.000251043
+Policy/Learning Rate,680000,0.000249505
+Policy/Learning Rate,700000,0.000247962
+Policy/Learning Rate,720000,0.000246416
+Policy/Learning Rate,740000,0.000245258
+Policy/Learning Rate,760000,0.000244102
+Policy/Learning Rate,780000,0.00024256
+Policy/Learning Rate,800000,0.000241018
+Policy/Learning Rate,820000,0.00023948
+Policy/Learning Rate,840000,0.000237942
+Policy/Learning Rate,860000,0.000236401
+Policy/Learning Rate,880000,0.000234855
+Policy/Learning Rate,900000,0.000233313
+Policy/Learning Rate,920000,0.000231764
+Policy/Learning Rate,940000,0.000230222
+Policy/Learning Rate,960000,0.000228683
+Policy/Learning Rate,980000,0.000227145
+Policy/Learning Rate,1000000,0.000225603
+Policy/Learning Rate,1020000,0.000224059
+Warehouse/Collision,20000,0.0152091
+Warehouse/Collision,40000,0.0152672
+Warehouse/Collision,60000,0.00749064
+Warehouse/Collision,80000,0.0160643
+Warehouse/Collision,100000,0.00383142
+Warehouse/Collision,120000,0
+Warehouse/Collision,140000,0
+Warehouse/Collision,160000,0.00364964
+Warehouse/Collision,180000,0
+Warehouse/Collision,200000,0
+Warehouse/Collision,220000,0
+Warehouse/Collision,240000,0
+Warehouse/Collision,260000,0
+Warehouse/Collision,280000,0
+Warehouse/Collision,300000,0
+Warehouse/Collision,320000,0
+Warehouse/Collision,340000,0
+Warehouse/Collision,360000,0
+Warehouse/Collision,380000,0
+Warehouse/Collision,400000,0
+Warehouse/Collision,420000,0
+Warehouse/Collision,440000,0
+Warehouse/Collision,460000,0
+Warehouse/Collision,480000,0
+Warehouse/Collision,500000,0
+Warehouse/Collision,520000,0
+Warehouse/Collision,540000,0
+Warehouse/Collision,560000,0
+Warehouse/Collision,580000,0
+Warehouse/Collision,600000,0
+Warehouse/Collision,620000,0
+Warehouse/Collision,640000,0
+Warehouse/Collision,660000,0
+Warehouse/Collision,680000,0
+Warehouse/Collision,700000,0
+Warehouse/Collision,720000,0
+Warehouse/Collision,740000,0
+Warehouse/Collision,760000,0
+Warehouse/Collision,780000,0
+Warehouse/Collision,800000,0
+Warehouse/Collision,820000,0
+Warehouse/Collision,840000,0
+Warehouse/Collision,860000,0
+Warehouse/Collision,880000,0
+Warehouse/Collision,900000,0
+Warehouse/Collision,920000,0
+Warehouse/Collision,940000,0
+Warehouse/Collision,960000,0
+Warehouse/Collision,980000,0
+Warehouse/Collision,1000000,0
+Warehouse/Collision,1020000,0
+Warehouse/CompletionTime,20000,7.59266
+Warehouse/CompletionTime,40000,7.61449
+Warehouse/CompletionTime,60000,7.48936
+Warehouse/CompletionTime,80000,7.97992
+Warehouse/CompletionTime,100000,7.6663
+Warehouse/CompletionTime,120000,7.41637
+Warehouse/CompletionTime,140000,7.49558
+Warehouse/CompletionTime,160000,7.2915
+Warehouse/CompletionTime,180000,7.42699
+Warehouse/CompletionTime,200000,7.32205
+Warehouse/CompletionTime,220000,7.41652
+Warehouse/CompletionTime,240000,7.48869
+Warehouse/CompletionTime,260000,7.52842
+Warehouse/CompletionTime,280000,7.51406
+Warehouse/CompletionTime,300000,7.56226
+Warehouse/CompletionTime,320000,7.31201
+Warehouse/CompletionTime,340000,7.39303
+Warehouse/CompletionTime,360000,7.42289
+Warehouse/CompletionTime,380000,7.29098
+Warehouse/CompletionTime,400000,7.41643
+Warehouse/CompletionTime,420000,7.46544
+Warehouse/CompletionTime,440000,7.37542
+Warehouse/CompletionTime,460000,7.57356
+Warehouse/CompletionTime,480000,7.50142
+Warehouse/CompletionTime,500000,7.27454
+Warehouse/CompletionTime,520000,7.39526
+Warehouse/CompletionTime,540000,7.31714
+Warehouse/CompletionTime,560000,7.46074
+Warehouse/CompletionTime,580000,7.43316
+Warehouse/CompletionTime,600000,7.31223
+Warehouse/CompletionTime,620000,7.40629
+Warehouse/CompletionTime,640000,7.32263
+Warehouse/CompletionTime,660000,7.09166
+Warehouse/CompletionTime,680000,7.35121
+Warehouse/CompletionTime,700000,7.4594
+Warehouse/CompletionTime,720000,7.54596
+Warehouse/CompletionTime,740000,7.6111
+Warehouse/CompletionTime,760000,7.39498
+Warehouse/CompletionTime,780000,7.38844
+Warehouse/CompletionTime,800000,7.35279
+Warehouse/CompletionTime,820000,7.27355
+Warehouse/CompletionTime,840000,7.32051
+Warehouse/CompletionTime,860000,7.39622
+Warehouse/CompletionTime,880000,7.36367
+Warehouse/CompletionTime,900000,7.36597
+Warehouse/CompletionTime,920000,7.42163
+Warehouse/CompletionTime,940000,7.23485
+Warehouse/CompletionTime,960000,7.46201
+Warehouse/CompletionTime,980000,7.18259
+Warehouse/CompletionTime,1000000,7.60272
+Warehouse/CompletionTime,1020000,7.30065
+Warehouse/Level,20000,1
+Warehouse/Level,40000,1
+Warehouse/Level,60000,1
+Warehouse/Level,80000,1
+Warehouse/Level,100000,1
+Warehouse/Level,120000,1
+Warehouse/Level,140000,1
+Warehouse/Level,160000,1
+Warehouse/Level,180000,1
+Warehouse/Level,200000,1
+Warehouse/Level,220000,1
+Warehouse/Level,240000,1
+Warehouse/Level,260000,1
+Warehouse/Level,280000,1
+Warehouse/Level,300000,1
+Warehouse/Level,320000,1
+Warehouse/Level,340000,1
+Warehouse/Level,360000,1
+Warehouse/Level,380000,1
+Warehouse/Level,400000,1
+Warehouse/Level,420000,1
+Warehouse/Level,440000,1
+Warehouse/Level,460000,1
+Warehouse/Level,480000,1
+Warehouse/Level,500000,1
+Warehouse/Level,520000,1
+Warehouse/Level,540000,1
+Warehouse/Level,560000,1
+Warehouse/Level,580000,1
+Warehouse/Level,600000,1
+Warehouse/Level,620000,1
+Warehouse/Level,640000,1
+Warehouse/Level,660000,1
+Warehouse/Level,680000,1
+Warehouse/Level,700000,1
+Warehouse/Level,720000,1
+Warehouse/Level,740000,1
+Warehouse/Level,760000,1
+Warehouse/Level,780000,1
+Warehouse/Level,800000,1
+Warehouse/Level,820000,1
+Warehouse/Level,840000,1
+Warehouse/Level,860000,1
+Warehouse/Level,880000,1
+Warehouse/Level,900000,1
+Warehouse/Level,920000,1
+Warehouse/Level,940000,1
+Warehouse/Level,960000,1
+Warehouse/Level,980000,1
+Warehouse/Level,1000000,1
+Warehouse/Level,1020000,1
+Warehouse/NoProgress,20000,0
+Warehouse/NoProgress,40000,0
+Warehouse/NoProgress,60000,0
+Warehouse/NoProgress,80000,0
+Warehouse/NoProgress,100000,0
+Warehouse/NoProgress,120000,0
+Warehouse/NoProgress,140000,0
+Warehouse/NoProgress,160000,0
+Warehouse/NoProgress,180000,0
+Warehouse/NoProgress,200000,0
+Warehouse/NoProgress,220000,0
+Warehouse/NoProgress,240000,0
+Warehouse/NoProgress,260000,0
+Warehouse/NoProgress,280000,0
+Warehouse/NoProgress,300000,0
+Warehouse/NoProgress,320000,0
+Warehouse/NoProgress,340000,0
+Warehouse/NoProgress,360000,0
+Warehouse/NoProgress,380000,0
+Warehouse/NoProgress,400000,0
+Warehouse/NoProgress,420000,0
+Warehouse/NoProgress,440000,0
+Warehouse/NoProgress,460000,0
+Warehouse/NoProgress,480000,0
+Warehouse/NoProgress,500000,0
+Warehouse/NoProgress,520000,0
+Warehouse/NoProgress,540000,0
+Warehouse/NoProgress,560000,0
+Warehouse/NoProgress,580000,0
+Warehouse/NoProgress,600000,0
+Warehouse/NoProgress,620000,0
+Warehouse/NoProgress,640000,0
+Warehouse/NoProgress,660000,0
+Warehouse/NoProgress,680000,0
+Warehouse/NoProgress,700000,0
+Warehouse/NoProgress,720000,0
+Warehouse/NoProgress,740000,0
+Warehouse/NoProgress,760000,0
+Warehouse/NoProgress,780000,0
+Warehouse/NoProgress,800000,0
+Warehouse/NoProgress,820000,0
+Warehouse/NoProgress,840000,0
+Warehouse/NoProgress,860000,0
+Warehouse/NoProgress,880000,0
+Warehouse/NoProgress,900000,0
+Warehouse/NoProgress,920000,0
+Warehouse/NoProgress,940000,0
+Warehouse/NoProgress,960000,0
+Warehouse/NoProgress,980000,0
+Warehouse/NoProgress,1000000,0
+Warehouse/NoProgress,1020000,0
+Warehouse/OutOfBounds,20000,0
+Warehouse/OutOfBounds,40000,0
+Warehouse/OutOfBounds,60000,0
+Warehouse/OutOfBounds,80000,0
+Warehouse/OutOfBounds,100000,0
+Warehouse/OutOfBounds,120000,0
+Warehouse/OutOfBounds,140000,0
+Warehouse/OutOfBounds,160000,0
+Warehouse/OutOfBounds,180000,0
+Warehouse/OutOfBounds,200000,0
+Warehouse/OutOfBounds,220000,0
+Warehouse/OutOfBounds,240000,0
+Warehouse/OutOfBounds,260000,0
+Warehouse/OutOfBounds,280000,0
+Warehouse/OutOfBounds,300000,0
+Warehouse/OutOfBounds,320000,0
+Warehouse/OutOfBounds,340000,0
+Warehouse/OutOfBounds,360000,0
+Warehouse/OutOfBounds,380000,0
+Warehouse/OutOfBounds,400000,0
+Warehouse/OutOfBounds,420000,0
+Warehouse/OutOfBounds,440000,0
+Warehouse/OutOfBounds,460000,0
+Warehouse/OutOfBounds,480000,0
+Warehouse/OutOfBounds,500000,0
+Warehouse/OutOfBounds,520000,0
+Warehouse/OutOfBounds,540000,0
+Warehouse/OutOfBounds,560000,0
+Warehouse/OutOfBounds,580000,0
+Warehouse/OutOfBounds,600000,0
+Warehouse/OutOfBounds,620000,0
+Warehouse/OutOfBounds,640000,0
+Warehouse/OutOfBounds,660000,0
+Warehouse/OutOfBounds,680000,0
+Warehouse/OutOfBounds,700000,0
+Warehouse/OutOfBounds,720000,0
+Warehouse/OutOfBounds,740000,0
+Warehouse/OutOfBounds,760000,0
+Warehouse/OutOfBounds,780000,0
+Warehouse/OutOfBounds,800000,0
+Warehouse/OutOfBounds,820000,0
+Warehouse/OutOfBounds,840000,0
+Warehouse/OutOfBounds,860000,0
+Warehouse/OutOfBounds,880000,0
+Warehouse/OutOfBounds,900000,0
+Warehouse/OutOfBounds,920000,0
+Warehouse/OutOfBounds,940000,0
+Warehouse/OutOfBounds,960000,0
+Warehouse/OutOfBounds,980000,0
+Warehouse/OutOfBounds,1000000,0
+Warehouse/OutOfBounds,1020000,0
+Warehouse/PathLength,20000,19.8223
+Warehouse/PathLength,40000,19.9347
+Warehouse/PathLength,60000,19.636
+Warehouse/PathLength,80000,20.7788
+Warehouse/PathLength,100000,19.9727
+Warehouse/PathLength,120000,19.3827
+Warehouse/PathLength,140000,19.5831
+Warehouse/PathLength,160000,19.1848
+Warehouse/PathLength,180000,19.3623
+Warehouse/PathLength,200000,19.1469
+Warehouse/PathLength,220000,19.3833
+Warehouse/PathLength,240000,19.6476
+Warehouse/PathLength,260000,19.7286
+Warehouse/PathLength,280000,19.6364
+Warehouse/PathLength,300000,19.7418
+Warehouse/PathLength,320000,19.2001
+Warehouse/PathLength,340000,19.4095
+Warehouse/PathLength,360000,19.4692
+Warehouse/PathLength,380000,19.0849
+Warehouse/PathLength,400000,19.388
+Warehouse/PathLength,420000,19.5796
+Warehouse/PathLength,440000,19.313
+Warehouse/PathLength,460000,19.8328
+Warehouse/PathLength,480000,19.6374
+Warehouse/PathLength,500000,19.0291
+Warehouse/PathLength,520000,19.3477
+Warehouse/PathLength,540000,19.1674
+Warehouse/PathLength,560000,19.4715
+Warehouse/PathLength,580000,19.4747
+Warehouse/PathLength,600000,19.1714
+Warehouse/PathLength,620000,19.3928
+Warehouse/PathLength,640000,19.1799
+Warehouse/PathLength,660000,18.5928
+Warehouse/PathLength,680000,19.2973
+Warehouse/PathLength,700000,19.6141
+Warehouse/PathLength,720000,19.8535
+Warehouse/PathLength,740000,19.9881
+Warehouse/PathLength,760000,19.4843
+Warehouse/PathLength,780000,19.4811
+Warehouse/PathLength,800000,19.3914
+Warehouse/PathLength,820000,19.1435
+Warehouse/PathLength,840000,19.2229
+Warehouse/PathLength,860000,19.4829
+Warehouse/PathLength,880000,19.4142
+Warehouse/PathLength,900000,19.4499
+Warehouse/PathLength,920000,19.6082
+Warehouse/PathLength,940000,19.1478
+Warehouse/PathLength,960000,19.7609
+Warehouse/PathLength,980000,19.0165
+Warehouse/PathLength,1000000,20.1192
+Warehouse/PathLength,1020000,19.2812
+Warehouse/Pickup,20000,1
+Warehouse/Pickup,40000,1
+Warehouse/Pickup,60000,1
+Warehouse/Pickup,80000,1
+Warehouse/Pickup,100000,1
+Warehouse/Pickup,120000,1
+Warehouse/Pickup,140000,1
+Warehouse/Pickup,160000,1
+Warehouse/Pickup,180000,1
+Warehouse/Pickup,200000,1
+Warehouse/Pickup,220000,1
+Warehouse/Pickup,240000,1
+Warehouse/Pickup,260000,1
+Warehouse/Pickup,280000,1
+Warehouse/Pickup,300000,1
+Warehouse/Pickup,320000,1
+Warehouse/Pickup,340000,1
+Warehouse/Pickup,360000,1
+Warehouse/Pickup,380000,1
+Warehouse/Pickup,400000,1
+Warehouse/Pickup,420000,1
+Warehouse/Pickup,440000,1
+Warehouse/Pickup,460000,1
+Warehouse/Pickup,480000,1
+Warehouse/Pickup,500000,1
+Warehouse/Pickup,520000,1
+Warehouse/Pickup,540000,1
+Warehouse/Pickup,560000,1
+Warehouse/Pickup,580000,1
+Warehouse/Pickup,600000,1
+Warehouse/Pickup,620000,1
+Warehouse/Pickup,640000,1
+Warehouse/Pickup,660000,1
+Warehouse/Pickup,680000,1
+Warehouse/Pickup,700000,1
+Warehouse/Pickup,720000,1
+Warehouse/Pickup,740000,1
+Warehouse/Pickup,760000,1
+Warehouse/Pickup,780000,1
+Warehouse/Pickup,800000,1
+Warehouse/Pickup,820000,1
+Warehouse/Pickup,840000,1
+Warehouse/Pickup,860000,1
+Warehouse/Pickup,880000,1
+Warehouse/Pickup,900000,1
+Warehouse/Pickup,920000,1
+Warehouse/Pickup,940000,1
+Warehouse/Pickup,960000,1
+Warehouse/Pickup,980000,1
+Warehouse/Pickup,1000000,1
+Warehouse/Pickup,1020000,1
+Warehouse/ShapingReward,20000,0.369434
+Warehouse/ShapingReward,40000,0.371458
+Warehouse/ShapingReward,60000,0.36852
+Warehouse/ShapingReward,80000,0.386655
+Warehouse/ShapingReward,100000,0.373618
+Warehouse/ShapingReward,120000,0.364909
+Warehouse/ShapingReward,140000,0.36964
+Warehouse/ShapingReward,160000,0.363406
+Warehouse/ShapingReward,180000,0.365759
+Warehouse/ShapingReward,200000,0.363562
+Warehouse/ShapingReward,220000,0.367347
+Warehouse/ShapingReward,240000,0.373349
+Warehouse/ShapingReward,260000,0.374065
+Warehouse/ShapingReward,280000,0.372069
+Warehouse/ShapingReward,300000,0.374764
+Warehouse/ShapingReward,320000,0.365124
+Warehouse/ShapingReward,340000,0.368334
+Warehouse/ShapingReward,360000,0.369565
+Warehouse/ShapingReward,380000,0.362682
+Warehouse/ShapingReward,400000,0.367851
+Warehouse/ShapingReward,420000,0.371916
+Warehouse/ShapingReward,440000,0.366944
+Warehouse/ShapingReward,460000,0.375338
+Warehouse/ShapingReward,480000,0.372396
+Warehouse/ShapingReward,500000,0.362175
+Warehouse/ShapingReward,520000,0.368166
+Warehouse/ShapingReward,540000,0.364392
+Warehouse/ShapingReward,560000,0.370616
+Warehouse/ShapingReward,580000,0.370688
+Warehouse/ShapingReward,600000,0.364948
+Warehouse/ShapingReward,620000,0.369171
+Warehouse/ShapingReward,640000,0.365247
+Warehouse/ShapingReward,660000,0.355245
+Warehouse/ShapingReward,680000,0.367618
+Warehouse/ShapingReward,700000,0.373425
+Warehouse/ShapingReward,720000,0.378803
+Warehouse/ShapingReward,740000,0.380779
+Warehouse/ShapingReward,760000,0.370879
+Warehouse/ShapingReward,780000,0.371587
+Warehouse/ShapingReward,800000,0.369187
+Warehouse/ShapingReward,820000,0.364601
+Warehouse/ShapingReward,840000,0.365896
+Warehouse/ShapingReward,860000,0.371205
+Warehouse/ShapingReward,880000,0.370254
+Warehouse/ShapingReward,900000,0.370614
+Warehouse/ShapingReward,920000,0.372878
+Warehouse/ShapingReward,940000,0.365077
+Warehouse/ShapingReward,960000,0.376431
+Warehouse/ShapingReward,980000,0.362339
+Warehouse/ShapingReward,1000000,0.382986
+Warehouse/ShapingReward,1020000,0.367439
+Warehouse/Success,20000,0.984791
+Warehouse/Success,40000,0.984733
+Warehouse/Success,60000,0.992509
+Warehouse/Success,80000,0.983936
+Warehouse/Success,100000,0.996169
+Warehouse/Success,120000,1
+Warehouse/Success,140000,1
+Warehouse/Success,160000,0.99635
+Warehouse/Success,180000,1
+Warehouse/Success,200000,1
+Warehouse/Success,220000,1
+Warehouse/Success,240000,1
+Warehouse/Success,260000,1
+Warehouse/Success,280000,1
+Warehouse/Success,300000,1
+Warehouse/Success,320000,1
+Warehouse/Success,340000,1
+Warehouse/Success,360000,1
+Warehouse/Success,380000,1
+Warehouse/Success,400000,1
+Warehouse/Success,420000,1
+Warehouse/Success,440000,1
+Warehouse/Success,460000,1
+Warehouse/Success,480000,1
+Warehouse/Success,500000,1
+Warehouse/Success,520000,1
+Warehouse/Success,540000,1
+Warehouse/Success,560000,1
+Warehouse/Success,580000,1
+Warehouse/Success,600000,1
+Warehouse/Success,620000,1
+Warehouse/Success,640000,1
+Warehouse/Success,660000,1
+Warehouse/Success,680000,1
+Warehouse/Success,700000,1
+Warehouse/Success,720000,1
+Warehouse/Success,740000,1
+Warehouse/Success,760000,1
+Warehouse/Success,780000,1
+Warehouse/Success,800000,1
+Warehouse/Success,820000,1
+Warehouse/Success,840000,1
+Warehouse/Success,860000,1
+Warehouse/Success,880000,1
+Warehouse/Success,900000,1
+Warehouse/Success,920000,1
+Warehouse/Success,940000,1
+Warehouse/Success,960000,1
+Warehouse/Success,980000,1
+Warehouse/Success,1000000,1
+Warehouse/Success,1020000,1
+Warehouse/Timeout,20000,0
+Warehouse/Timeout,40000,0
+Warehouse/Timeout,60000,0
+Warehouse/Timeout,80000,0
+Warehouse/Timeout,100000,0
+Warehouse/Timeout,120000,0
+Warehouse/Timeout,140000,0
+Warehouse/Timeout,160000,0
+Warehouse/Timeout,180000,0
+Warehouse/Timeout,200000,0
+Warehouse/Timeout,220000,0
+Warehouse/Timeout,240000,0
+Warehouse/Timeout,260000,0
+Warehouse/Timeout,280000,0
+Warehouse/Timeout,300000,0
+Warehouse/Timeout,320000,0
+Warehouse/Timeout,340000,0
+Warehouse/Timeout,360000,0
+Warehouse/Timeout,380000,0
+Warehouse/Timeout,400000,0
+Warehouse/Timeout,420000,0
+Warehouse/Timeout,440000,0
+Warehouse/Timeout,460000,0
+Warehouse/Timeout,480000,0
+Warehouse/Timeout,500000,0
+Warehouse/Timeout,520000,0
+Warehouse/Timeout,540000,0
+Warehouse/Timeout,560000,0
+Warehouse/Timeout,580000,0
+Warehouse/Timeout,600000,0
+Warehouse/Timeout,620000,0
+Warehouse/Timeout,640000,0
+Warehouse/Timeout,660000,0
+Warehouse/Timeout,680000,0
+Warehouse/Timeout,700000,0
+Warehouse/Timeout,720000,0
+Warehouse/Timeout,740000,0
+Warehouse/Timeout,760000,0
+Warehouse/Timeout,780000,0
+Warehouse/Timeout,800000,0
+Warehouse/Timeout,820000,0
+Warehouse/Timeout,840000,0
+Warehouse/Timeout,860000,0
+Warehouse/Timeout,880000,0
+Warehouse/Timeout,900000,0
+Warehouse/Timeout,920000,0
+Warehouse/Timeout,940000,0
+Warehouse/Timeout,960000,0
+Warehouse/Timeout,980000,0
+Warehouse/Timeout,1000000,0
+Warehouse/Timeout,1020000,0
+Warehouse/WrongStationVisits,20000,0.0418251
+Warehouse/WrongStationVisits,40000,0.0572519
+Warehouse/WrongStationVisits,60000,0.0449438
+Warehouse/WrongStationVisits,80000,0.0522088
+Warehouse/WrongStationVisits,100000,0.0498084
+Warehouse/WrongStationVisits,120000,0.0407407
+Warehouse/WrongStationVisits,140000,0.0262172
+Warehouse/WrongStationVisits,160000,0.0182482
+Warehouse/WrongStationVisits,180000,0.00743494
+Warehouse/WrongStationVisits,200000,0.003663
+Warehouse/WrongStationVisits,220000,0.00740741
+Warehouse/WrongStationVisits,240000,0
+Warehouse/WrongStationVisits,260000,0.0075188
+Warehouse/WrongStationVisits,280000,0
+Warehouse/WrongStationVisits,300000,0.0150943
+Warehouse/WrongStationVisits,320000,0
+Warehouse/WrongStationVisits,340000,0.0037037
+Warehouse/WrongStationVisits,360000,0.00740741
+Warehouse/WrongStationVisits,380000,0
+Warehouse/WrongStationVisits,400000,0
+Warehouse/WrongStationVisits,420000,0
+Warehouse/WrongStationVisits,440000,0
+Warehouse/WrongStationVisits,460000,0
+Warehouse/WrongStationVisits,480000,0
+Warehouse/WrongStationVisits,500000,0
+Warehouse/WrongStationVisits,520000,0
+Warehouse/WrongStationVisits,540000,0
+Warehouse/WrongStationVisits,560000,0
+Warehouse/WrongStationVisits,580000,0.00371747
+Warehouse/WrongStationVisits,600000,0.00732601
+Warehouse/WrongStationVisits,620000,0.00740741
+Warehouse/WrongStationVisits,640000,0.003663
+Warehouse/WrongStationVisits,660000,0.00353357
+Warehouse/WrongStationVisits,680000,0.0147601
+Warehouse/WrongStationVisits,700000,0.0186567
+Warehouse/WrongStationVisits,720000,0.0113208
+Warehouse/WrongStationVisits,740000,0
+Warehouse/WrongStationVisits,760000,0.00369004
+Warehouse/WrongStationVisits,780000,0.0037037
+Warehouse/WrongStationVisits,800000,0
+Warehouse/WrongStationVisits,820000,0.00724638
+Warehouse/WrongStationVisits,840000,0.003663
+Warehouse/WrongStationVisits,860000,0
+Warehouse/WrongStationVisits,880000,0
+Warehouse/WrongStationVisits,900000,0.0184502
+Warehouse/WrongStationVisits,920000,0.0222222
+Warehouse/WrongStationVisits,940000,0.00724638
+Warehouse/WrongStationVisits,960000,0.00746269
+Warehouse/WrongStationVisits,980000,0.00359712
+Warehouse/WrongStationVisits,1000000,0.0113636
+Warehouse/WrongStationVisits,1020000,0.00364964

@@ -1,0 +1,383 @@
+
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+        
+ Version information:
+  ml-agents: 1.2.0.dev0,
+  ml-agents-envs: 1.2.0.dev0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.2.2
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Hyperparameters for behavior name WarehouseRobot: 
+	trainer_type:	ppo
+	hyperparameters:	
+	  batch_size:	1024
+	  buffer_size:	10240
+	  learning_rate:	0.0003
+	  beta:	0.005
+	  epsilon:	0.2
+	  lambd:	0.95
+	  num_epoch:	3
+	  shared_critic:	False
+	  learning_rate_schedule:	linear
+	  beta_schedule:	linear
+	  epsilon_schedule:	linear
+	checkpoint_interval:	250000
+	network_settings:	
+	  normalize:	True
+	  hidden_units:	256
+	  num_layers:	2
+	  vis_encode_type:	simple
+	  memory:	None
+	  goal_conditioning_type:	hyper
+	  deterministic:	False
+	reward_signals:	
+	  extrinsic:	
+	    gamma:	0.99
+	    strength:	1.0
+	    network_settings:	
+	      normalize:	False
+	      hidden_units:	128
+	      num_layers:	2
+	      vis_encode_type:	simple
+	      memory:	None
+	      goal_conditioning_type:	hyper
+	      deterministic:	False
+	init_path:	results/S7_pilot_L0/WarehouseRobot/checkpoint.pt
+	keep_checkpoints:	5
+	even_checkpoints:	False
+	max_steps:	4000000
+	time_horizon:	128
+	summary_freq:	20000
+	threaded:	False
+	self_play:	None
+	behavioral_cloning:	None
+[INFO] Initializing from results/S7_pilot_L0/WarehouseRobot/checkpoint.pt.
+[INFO] Starting training from step 0 and saving to results/S7_pilot_L1/WarehouseRobot.
+[INFO] Parameter 'level' is in lesson 'level' and has value 'Float: value=1.0'.
+[INFO] WarehouseRobot. Step: 20000. Time Elapsed: 20.194 s. Mean Reward: 3.133. Std of Reward: 0.315. Training.
+[INFO] WarehouseRobot. Step: 40000. Time Elapsed: 33.431 s. Mean Reward: 3.132. Std of Reward: 0.310. Training.
+[INFO] WarehouseRobot. Step: 60000. Time Elapsed: 46.752 s. Mean Reward: 3.154. Std of Reward: 0.221. Training.
+[INFO] WarehouseRobot. Step: 80000. Time Elapsed: 63.564 s. Mean Reward: 3.137. Std of Reward: 0.324. Training.
+[INFO] WarehouseRobot. Step: 100000. Time Elapsed: 78.320 s. Mean Reward: 3.164. Std of Reward: 0.163. Training.
+[INFO] WarehouseRobot. Step: 120000. Time Elapsed: 90.204 s. Mean Reward: 3.172. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 140000. Time Elapsed: 102.139 s. Mean Reward: 3.178. Std of Reward: 0.041. Training.
+[INFO] WarehouseRobot. Step: 160000. Time Elapsed: 111.800 s. Mean Reward: 3.169. Std of Reward: 0.157. Training.
+[INFO] WarehouseRobot. Step: 180000. Time Elapsed: 121.382 s. Mean Reward: 3.180. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 200000. Time Elapsed: 131.246 s. Mean Reward: 3.181. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 220000. Time Elapsed: 141.167 s. Mean Reward: 3.182. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 240000. Time Elapsed: 150.885 s. Mean Reward: 3.187. Std of Reward: 0.036. Training.
+[INFO] Exported results/S7_pilot_L1/WarehouseRobot/WarehouseRobot-249970.onnx
+[INFO] WarehouseRobot. Step: 260000. Time Elapsed: 161.159 s. Mean Reward: 3.185. Std of Reward: 0.041. Training.
+[INFO] WarehouseRobot. Step: 280000. Time Elapsed: 170.744 s. Mean Reward: 3.185. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 300000. Time Elapsed: 180.534 s. Mean Reward: 3.183. Std of Reward: 0.041. Training.
+[INFO] WarehouseRobot. Step: 320000. Time Elapsed: 190.554 s. Mean Reward: 3.184. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 340000. Time Elapsed: 200.355 s. Mean Reward: 3.184. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 360000. Time Elapsed: 210.341 s. Mean Reward: 3.184. Std of Reward: 0.042. Training.
+[INFO] WarehouseRobot. Step: 380000. Time Elapsed: 219.085 s. Mean Reward: 3.181. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 400000. Time Elapsed: 229.179 s. Mean Reward: 3.184. Std of Reward: 0.038. Training.
+[INFO] WarehouseRobot. Step: 420000. Time Elapsed: 238.997 s. Mean Reward: 3.186. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 440000. Time Elapsed: 248.669 s. Mean Reward: 3.183. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 460000. Time Elapsed: 258.628 s. Mean Reward: 3.187. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 480000. Time Elapsed: 268.546 s. Mean Reward: 3.186. Std of Reward: 0.038. Training.
+[INFO] WarehouseRobot. Step: 500000. Time Elapsed: 278.226 s. Mean Reward: 3.181. Std of Reward: 0.037. Training.
+[INFO] Exported results/S7_pilot_L1/WarehouseRobot/WarehouseRobot-499982.onnx
+[INFO] WarehouseRobot. Step: 520000. Time Elapsed: 287.867 s. Mean Reward: 3.185. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 540000. Time Elapsed: 297.455 s. Mean Reward: 3.182. Std of Reward: 0.038. Training.
+[INFO] WarehouseRobot. Step: 560000. Time Elapsed: 307.298 s. Mean Reward: 3.185. Std of Reward: 0.037. Training.
+[INFO] WarehouseRobot. Step: 580000. Time Elapsed: 318.063 s. Mean Reward: 3.185. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 600000. Time Elapsed: 327.681 s. Mean Reward: 3.182. Std of Reward: 0.041. Training.
+[INFO] WarehouseRobot. Step: 620000. Time Elapsed: 337.705 s. Mean Reward: 3.184. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 640000. Time Elapsed: 347.471 s. Mean Reward: 3.183. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 660000. Time Elapsed: 357.219 s. Mean Reward: 3.178. Std of Reward: 0.036. Training.
+[INFO] WarehouseRobot. Step: 680000. Time Elapsed: 366.950 s. Mean Reward: 3.182. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 700000. Time Elapsed: 377.310 s. Mean Reward: 3.184. Std of Reward: 0.043. Training.
+[INFO] WarehouseRobot. Step: 720000. Time Elapsed: 387.483 s. Mean Reward: 3.189. Std of Reward: 0.045. Training.
+[INFO] WarehouseRobot. Step: 740000. Time Elapsed: 395.983 s. Mean Reward: 3.192. Std of Reward: 0.043. Training.
+[INFO] Exported results/S7_pilot_L1/WarehouseRobot/WarehouseRobot-749948.onnx
+[INFO] WarehouseRobot. Step: 760000. Time Elapsed: 405.574 s. Mean Reward: 3.186. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 780000. Time Elapsed: 415.831 s. Mean Reward: 3.187. Std of Reward: 0.041. Training.
+[INFO] WarehouseRobot. Step: 800000. Time Elapsed: 425.716 s. Mean Reward: 3.186. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 820000. Time Elapsed: 435.465 s. Mean Reward: 3.182. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 840000. Time Elapsed: 445.321 s. Mean Reward: 3.184. Std of Reward: 0.041. Training.
+[INFO] WarehouseRobot. Step: 860000. Time Elapsed: 455.035 s. Mean Reward: 3.187. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 880000. Time Elapsed: 465.499 s. Mean Reward: 3.187. Std of Reward: 0.042. Training.
+[INFO] WarehouseRobot. Step: 900000. Time Elapsed: 475.805 s. Mean Reward: 3.184. Std of Reward: 0.042. Training.
+[INFO] WarehouseRobot. Step: 920000. Time Elapsed: 485.812 s. Mean Reward: 3.184. Std of Reward: 0.042. Training.
+[INFO] WarehouseRobot. Step: 940000. Time Elapsed: 495.936 s. Mean Reward: 3.184. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 960000. Time Elapsed: 507.345 s. Mean Reward: 3.190. Std of Reward: 0.040. Training.
+[INFO] WarehouseRobot. Step: 980000. Time Elapsed: 517.684 s. Mean Reward: 3.183. Std of Reward: 0.039. Training.
+[INFO] WarehouseRobot. Step: 1000000. Time Elapsed: 527.833 s. Mean Reward: 3.192. Std of Reward: 0.043. Training.
+[INFO] Exported results/S7_pilot_L1/WarehouseRobot/WarehouseRobot-999996.onnx
+[INFO] WarehouseRobot. Step: 1020000. Time Elapsed: 538.216 s. Mean Reward: 3.185. Std of Reward: 0.039. Training.
+[ERROR] UnityEnvironment worker 0: environment raised an unexpected exception.
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+[ERROR] UnityEnvironment worker 1: environment raised an unexpected exception.
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+[ERROR] UnityEnvironment worker 4: environment raised an unexpected exception.
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+[ERROR] UnityEnvironment worker 2: environment raised an unexpected exception.
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+[ERROR] UnityEnvironment worker 3: environment raised an unexpected exception.
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+[ERROR] UnityEnvironment worker 5: environment raised an unexpected exception.
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+Process Process-5:
+Traceback (most recent call last):
+Process Process-6:
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 235, in worker
+    _send_response(EnvironmentCommand.ENV_EXITED, ex)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 150, in _send_response
+    parent_conn.send(EnvironmentResponse(cmd_name, worker_id, payload))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 235, in worker
+    _send_response(EnvironmentCommand.ENV_EXITED, ex)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 150, in _send_response
+    parent_conn.send(EnvironmentResponse(cmd_name, worker_id, payload))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process Process-2:
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 235, in worker
+    _send_response(EnvironmentCommand.ENV_EXITED, ex)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 150, in _send_response
+    parent_conn.send(EnvironmentResponse(cmd_name, worker_id, payload))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process Process-3:
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 235, in worker
+    _send_response(EnvironmentCommand.ENV_EXITED, ex)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 150, in _send_response
+    parent_conn.send(EnvironmentResponse(cmd_name, worker_id, payload))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process Process-1:
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 235, in worker
+    _send_response(EnvironmentCommand.ENV_EXITED, ex)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 150, in _send_response
+    parent_conn.send(EnvironmentResponse(cmd_name, worker_id, payload))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process Process-4:
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 175, in worker
+    req: EnvironmentRequest = parent_conn.recv()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 235, in worker
+    _send_response(EnvironmentCommand.ENV_EXITED, ex)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/site-packages/mlagents/trainers/subprocess_env_manager.py", line 150, in _send_response
+    parent_conn.send(EnvironmentResponse(cmd_name, worker_id, payload))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 411, in _send_bytes
+    self._send(header + buf)
+  File "~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/connection.py", line 368, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+~/miniforge3/envs/mlagents/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

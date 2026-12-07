@@ -1,0 +1,12 @@
+Policy evaluation: test_L0_ckpt250k
+model            logs/stage7/L0_ckpt250k.onnx
+level            0
+tasks            100 (fixed set, seed 12345), run in 8 parallel areas
+actions          deterministic (mean action)
+success          92/100 = 92.0 % (95 % Wilson interval 85.0-95.9 %)
+outcomes         delivered 0.0 %, picked up (level 0) 92.0 %, collision 0.0 %, no progress 8.0 %, timeout 0.0 %, out of bounds 0.0 %
+time to success  mean 12.85 s, median 13.08 s, max 30.24 s (simulated)
+path (success)   mean 10.01 m
+return           mean 0.720, min -0.993, max 1.002
+wrong-station visits per episode 0.000
+errors from project / ML-Agents code: 0

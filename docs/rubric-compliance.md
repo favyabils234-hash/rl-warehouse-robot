@@ -2,7 +2,7 @@
 
 Status: **P** planned · **I** implemented · **T** tested · **E** evidence collected. Updated at the end of every stage.
 
-Last update: Stage 6 (2026-12-07).
+Last update: Stage 7 (2026-12-07).
 
 | # | Criterion | Implementation | Test | Evidence | P | I | T | E |
 |---|---|---|---|---|---|---|---|---|
@@ -13,8 +13,8 @@ Last update: Stage 6 (2026-12-07).
 | 5 | Sensors | 21-ray 360° `RayPerceptionSensor3D`, 5 tags, 2 stacked frames | Coverage test, observation size check | Ray screenshots, coverage table | ✅ | ✅ | ✅ | ✅ |
 | 6 | Continuous actions | 3 continuous / 0 discrete | Behaviour Parameters, logged actions | Inspector screenshot | ✅ | ✅ | ✅ | ◐ |
 | 7 | 3+ action dimensions | Forward, strafe, rotate → Rigidbody | Keyboard test isolating each action | Clip, notes | ✅ | ✅ | ✅ | ◐ |
-| 8 | TensorBoard | Standard graphs + `Warehouse/*` custom statistics | Custom statistics visible | Screenshots, CSV exports | ✅ | ◐ | ◐ | ◐ |
-| 9 | Own YAML | `config/E0_baseline.yaml` with documented reasoning | Training runs; `configuration.yaml` matches | Configs, `ppo-params.md` | ✅ | ☐ | ☐ | ☐ |
+| 8 | TensorBoard | Standard graphs + `Warehouse/*` custom statistics | Custom statistics visible | Screenshots, CSV exports | ✅ | ✅ | ✅ | ◐ |
+| 9 | Own YAML | `config/E0_baseline.yaml` with documented reasoning | Training runs; `configuration.yaml` matches | Configs, `ppo-params.md` | ✅ | ◐ | ◐ | ◐ |
 | 10 | Hyperparameter experiments | E0–E3 (+E4/E5), one change each, multiple seeds where affordable | Same evaluation set for all | Comparison table, TensorBoard overlays | ✅ | ☐ | ☐ | ☐ |
 | 11 | Individual work | Small modular scripts, understanding checks | Your answers, quiz | Git history, notes | ✅ | ☐ | ☐ | ☐ |
 | 12 | GitHub | Commit every stage; README | `git log` | Repo (published only with your approval) | ✅ | ◐ | ◐ | ◐ |
@@ -37,3 +37,5 @@ Last update: Stage 6 (2026-12-07).
 - **4 (Stage 5):** random start position and heading, package slot and station every episode; 2400-reset test: 0 bad resets, even spread, seed-reproducible. Obstacles, layouts and patrol robots still to come (Stages 8–9).
 - **8 (Stage 5):** 11 custom `Warehouse/*` statistics (success, pickup, collision, no-progress, timeout, out-of-bounds rates, wrong-station visits, path length, shaping reward, level, completion time) confirmed in TensorBoard event files of two trainer runs (`docs/evidence/stage5/tensorboard-*.txt`).
 - **3 (Stage 6):** parallel benchmark (36 trainer runs): one process levels off at ≈ 760 steps/s (Python message decoding, P9); several processes scale to 2 727 steps/s with 6 processes × 8 areas = 48 robots (7.2× one area, ≈ 6 of 12 cores, ≈ 2.5 GB), chosen for all training (D30). Independence test with 12 areas (12/12 PASS: different episode ends, tasks and lengths per area; no robot leaves its area); process snapshot of 6 Unity players; trainer log with 6 connections into one shared policy; official `TrainingAreaReplicator` compared (same speed; stacks areas vertically). Evidence in `docs/evidence/stage6/`.
+- **8 (Stage 7):** first real training runs. TensorBoard serves 23 graphs per run (standard PPO graphs, lesson number, 11 `Warehouse/*`); screenshots and CSV/SVG exports (`tools/export_tensorboard.py`) in `docs/evidence/stage7/`. Still to come: experiment comparison overlays (Stage 11).
+- **9 (Stage 7):** own YAML `config/E0_baseline_draft.yaml` with every value explained in `docs/ppo-params.md` (defaults checked in the source); validated with ML-Agents' settings parser; used for two pilot runs (level 0: 100 % evaluation success; level 1: 100 %). Frozen as E0 in Stage 10.

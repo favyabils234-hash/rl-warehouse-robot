@@ -1,0 +1,11 @@
+Policy evaluation: S7_L1model_on_L2
+model            results/S7_pilot_L1/WarehouseRobot/WarehouseRobot-999996.onnx
+level            2
+tasks            200 (fixed set, seed 12345), run in 8 parallel areas
+actions          deterministic (mean action)
+success          0/200 = 0.0 % (95 % Wilson interval 0.0-1.9 %)
+package collected 21.5 %
+outcomes         delivered 0.0 %, picked up (level 0) 0.0 %, collision 100.0 %, no progress 0.0 %, timeout 0.0 %, out of bounds 0.0 %
+return           mean -0.247, min -0.501, max 0.601
+wrong-station visits per episode 0.000
+errors from project / ML-Agents code: 0

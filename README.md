@@ -4,7 +4,7 @@ University of Debrecen, Introduction to Reinforcement Learning. Individual proje
 
 A robot in a 3D Unity warehouse learns, through reinforcement learning (PPO, Unity ML-Agents), to find an assigned package, collect it and deliver it to the assigned station while avoiding shelves, static obstacles and moving robots.
 
-> **Status: Stage 6 complete (parallel training: benchmark of areas per process and Unity processes; chosen setting 6 processes × 8 areas = 48 robots at ≈ 2 700 steps/s; independence test of 12 areas; training budget set).** Stage 5 added the task and rewards. Nothing has been trained yet: training starts in Stage 7. This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
+> **Status: Stage 7 complete (first training: own PPO configuration with every value explained; the robot learned level 0 from scratch in ≈ 0.3 M steps and delivers in 200/200 fixed open-room evaluation tasks; with racks it still fails, which is Stage 8).** Stage 6 set the parallel setting (6 processes × 8 areas). This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
 
 ![Warehouse area](docs/evidence/stage1/stage1-overview.png)
 
@@ -24,7 +24,7 @@ A robot in a 3D Unity warehouse learns, through reinforcement learning (PPO, Uni
 | `evaluation/` | Evaluation results (CSV) |
 | `docs/` | Setup, decisions, problems, rubric compliance, evidence |
 | `env/` | Pinned Python versions |
-| `tools/` | Helper scripts (Stage 6: `benchmark_parallel.py`, `summarize_benchmark.py`) |
+| `tools/` | Helper scripts: `benchmark_parallel.py`, `summarize_benchmark.py` (Stage 6), `export_tensorboard.py` (Stage 7) |
 
 ## Parallel training (Stage 6)
 Every training run uses 6 headless Unity processes with 8 warehouse areas each (48 robots, one shared policy). Measured: 2 727 steps/s, 7.2× a single area ([benchmark](docs/stages/stage-06-parallel-benchmark.md)).

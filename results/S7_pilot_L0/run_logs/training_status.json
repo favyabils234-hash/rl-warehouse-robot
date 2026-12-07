@@ -1,0 +1,68 @@
+{
+    "level": {
+        "lesson_num": 0
+    },
+    "WarehouseRobot": {
+        "checkpoints": [
+            {
+                "steps": 1249976,
+                "file_path": "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1249976.onnx",
+                "reward": 1.0861185876334585,
+                "creation_time": 1796662449.814028,
+                "auxillary_file_paths": [
+                    "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1249976.pt"
+                ]
+            },
+            {
+                "steps": 1499992,
+                "file_path": "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1499992.onnx",
+                "reward": 1.099505345026652,
+                "creation_time": 1796662567.7015948,
+                "auxillary_file_paths": [
+                    "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1499992.pt"
+                ]
+            },
+            {
+                "steps": 1749983,
+                "file_path": "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1749983.onnx",
+                "reward": 1.0887962179258466,
+                "creation_time": 1796662684.722837,
+                "auxillary_file_paths": [
+                    "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1749983.pt"
+                ]
+            },
+            {
+                "steps": 1999973,
+                "file_path": "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1999973.onnx",
+                "reward": 1.0837535235563271,
+                "creation_time": 1796662807.452082,
+                "auxillary_file_paths": [
+                    "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-1999973.pt"
+                ]
+            },
+            {
+                "steps": 2000014,
+                "file_path": "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-2000014.onnx",
+                "reward": 1.083890285222761,
+                "creation_time": 1796662807.4978828,
+                "auxillary_file_paths": [
+                    "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-2000014.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2000014,
+            "file_path": "results/S7_pilot_L0/WarehouseRobot.onnx",
+            "reward": 1.083890285222761,
+            "creation_time": 1796662807.4978828,
+            "auxillary_file_paths": [
+                "results/S7_pilot_L0/WarehouseRobot/WarehouseRobot-2000014.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2"
+    }
+}
