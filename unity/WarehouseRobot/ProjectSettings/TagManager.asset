@@ -10,6 +10,7 @@ TagManager:
   - PatrolRobot
   - Package
   - Robot
+  - Station
   layers:
   - Default
   - TransparentFX

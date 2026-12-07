@@ -1,0 +1,4 @@
+task,level,outcome,success,steps,seconds,return,pickups,wrong_station_visits,path_m,package_slot,station,start_x,start_z,start_yaw,layout,obstacles
+0,2,Delivered,1,634,12.68,2.9714,1,1,30.88,10,0,-0.78,-7.60,168.3,0,4
+1,2,Delivered,1,555,11.10,3.0944,1,0,24.88,2,2,0.21,-7.68,118.9,0,2
+2,2,Collision,0,294,5.88,-0.4436,0,0,11.55,0,1,0.66,-6.75,254.9,0,4

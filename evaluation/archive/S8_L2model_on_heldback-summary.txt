@@ -1,0 +1,15 @@
+Policy evaluation: S8_L2model_on_heldback
+model            results/S8_pilot_L2/WarehouseRobot.onnx
+level            3
+layout           3 (forced); layouts used 0:0 1:0 2:0 3:200
+tasks            200 (fixed set, seed 12345), run in 8 parallel areas
+actions          deterministic (mean action)
+success          91/200 = 45.5 % (95 % Wilson interval 38.7-52.4 %)
+package collected 70.5 %
+outcomes         delivered 45.5 %, picked up (level 0) 0.0 %, collision 31.0 %, no progress 23.5 %, timeout 0.0 %, out of bounds 0.0 %
+time to success  mean 11.75 s, median 11.32 s, max 21.04 s (simulated)
+path (success)   mean 25.63 m
+return           mean 1.336, min -0.786, max 3.222
+success by pallet count 0: 18/25, 1: 18/33, 2: 17/34, 3: 12/24, 4: 12/29, 5: 9/28, 6: 5/27
+wrong-station visits per episode 0.010
+errors from project / ML-Agents code: 0

@@ -1,22 +1,19 @@
-# E1_lr_1e-4: baseline with ONE change: learning_rate 3e-4 -> 1e-4 (the course's value, 10-Continuous/config.yaml).
-# All values explained in docs/ppo-params.md. Course workflow (TrainingDocs.pdf), plus our parallel setting (D30):
-#   mlagents-learn config/experiments/E1_lr_1e-4.yaml --env builds/warehouse/WarehouseTraining.app \
-#     --num-envs 6 --num-areas 8 --no-graphics --run-id E1_lr_1e-4 --seed 1
-#   tensorboard --logdir results
+# E1_lr_1e-4: same as E0_baseline, ONE change: learning_rate 1.0e-4 (the value in the course config).
+# Train: mlagents-learn config/experiments/E1_lr_1e-4.yaml --env builds/warehouse/WarehouseTraining.app --run-id E1_lr_1e-4 --num-envs 6 --no-graphics --seed 1
 behaviors:
   WarehouseRobot:
     trainer_type: ppo
     hyperparameters:
-      batch_size: 1024            # samples per gradient step
-      buffer_size: 10240          # experience collected before each update (10 batches)
-      learning_rate: 1.0e-4          # E1: the only change
+      batch_size: 1024          # samples per gradient step
+      buffer_size: 10240        # experience collected before each update (10 batches)
+      learning_rate: 1.0e-4     # CHANGED (E0: 3.0e-4)
       learning_rate_schedule: linear
-      beta: 5.0e-3                # entropy bonus (exploration)
-      epsilon: 0.2                # PPO clip range
-      lambd: 0.95                 # GAE lambda
-      num_epoch: 3                # passes over each buffer
+      beta: 5.0e-3              # entropy bonus (exploration)
+      epsilon: 0.2              # PPO clip range
+      lambd: 0.95               # GAE lambda
+      num_epoch: 3              # passes over each buffer
     network_settings:
-      normalize: true             # running mean/variance normalisation of the vector observations
+      normalize: true           # normalise the vector observations
       hidden_units: 256
       num_layers: 2
     reward_signals:
@@ -24,25 +21,20 @@ behaviors:
         gamma: 0.99
         strength: 1.0
     time_horizon: 128
-    max_steps: 10000000           # 10M steps ≈ 85 min at ≈ 2 000 steps/s (D36)
+    max_steps: 5000000          # course note: "DO NOT go beyond 5M in most cases"
     summary_freq: 20000
-    checkpoint_interval: 250000
-    keep_checkpoints: 5
+    checkpoint_interval: 500000
+    keep_checkpoints: 10
 environment_parameters:
-  # Curriculum by training PROGRESS (fraction of max_steps): every experiment gets exactly the
-  # same difficulty schedule, so differences come from the hyperparameter alone.
-  # Thresholds from the pilots: L0 needs ~0.4M steps, L1 ~0.1M after L0 (Stage 7);
-  # L2 (racks + pallets) needs several million steps (Stage 8); L3 gets the rest.
-  level:
+  # Curriculum: number of pallets (obstacles) in each room, read by WarehouseAgent.OnEpisodeBegin.
+  # Switched by training progress, so all three experiments get the same schedule.
+  pallets:
     curriculum:
-      - name: L0_reach_package
-        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.05}   # 0.5M
-        value: 0.0
-      - name: L1_deliver_open_room
-        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.08}   # +0.3M
-        value: 1.0
-      - name: L2_racks_and_pallets
-        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.55}   # +4.7M
-        value: 2.0
-      - name: L3_random_layouts
-        value: 3.0                                                                            # last 4.5M
+      - name: NoPallets
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.2}   # first 1M steps
+        value: 0
+      - name: TwoPallets
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.4}   # next 1M steps
+        value: 2
+      - name: FourPallets
+        value: 4                                                                            # last 3M steps

@@ -123,7 +123,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3007525828273910891}
-  - {fileID: 5825361180396606111}
+  - {fileID: 7013385355492105920}
   - {fileID: 5679889560825913862}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -205,7 +205,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &7950660379223165966
+--- !u!1 &4167552169291698674
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -213,9 +213,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5825361180396606111}
-  - component: {fileID: 8697393012095358265}
-  - component: {fileID: 8351968915116815538}
+  - component: {fileID: 7013385355492105920}
+  - component: {fileID: 766529828374284214}
+  - component: {fileID: 1480174956434407816}
   m_Layer: 0
   m_Name: Tape
   m_TagString: Untagged
@@ -223,13 +223,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5825361180396606111
+--- !u!4 &7013385355492105920
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7950660379223165966}
+  m_GameObject: {fileID: 4167552169291698674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -238,21 +238,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 257052864421892899}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8697393012095358265
+--- !u!33 &766529828374284214
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7950660379223165966}
+  m_GameObject: {fileID: 4167552169291698674}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &8351968915116815538
+--- !u!23 &1480174956434407816
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7950660379223165966}
+  m_GameObject: {fileID: 4167552169291698674}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -305,10 +305,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5679889560825913862}
   - component: {fileID: 1633598806387179953}
-  - component: {fileID: 5087834426196803315}
   m_Layer: 8
   m_Name: PickupZone
-  m_TagString: Untagged
+  m_TagString: Package
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -349,18 +348,3 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.3333334
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5087834426196803315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8387636215778350719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb48a56d1cde045e18280cbcc9ea596a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TaskZone
-  kind: 0
-  stationIndex: -1
-  area: {fileID: 0}

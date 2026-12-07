@@ -1,0 +1,20 @@
+== 1. Scene and agents ==
+PASS  8 warehouse rooms in the scene (parallel environments)
+PASS  every room has its own robot, linked to its own room
+PASS  behavior name 'WarehouseRobot' (same in every room -> one shared policy)
+PASS  3 continuous actions (forward, sideways, turn), 0 discrete
+PASS  5 vector observations (carrying, goal x/z, speed x/z)
+PASS  ray sensor: 21 rays, tags Wall/Shelf/Obstacle/Package
+PASS  decision requester present; MaxStep 2000 (40 s)
+PASS  robot has a Rigidbody and one collider
+PASS  rooms are 50 m apart (> room size + ray length, so they cannot see each other)
+== 2. Reachability (robot radius 0.5 m, every pallet combination) ==
+PASS  all 12 package slots and 3 stations reachable from the start in all 70 pallet combinations (0 bad)
+== 3. Randomisation (1000 resets) ==
+INFO  package slot counts 93 81 79 81 96 97 75 85 78 72 72 91; station counts 332 339 329; pallet spot counts 503 486 510 490 509 517 497 488
+PASS  all 12 package slots are used
+PASS  all 3 stations are assigned (about 1/3 each)
+PASS  all 8 pallet spots are used (4 of 8 each time, about 500 each)
+PASS  random start positions stay inside the start zone
+PASS  ResetArea(0) hides all pallets (curriculum lesson 0)
+RESULT: ALL CHECKS PASSED

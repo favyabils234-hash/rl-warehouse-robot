@@ -10,11 +10,12 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// Stage 1 tool: generates the warehouse training area, its prefabs, materials, tags/layers
-/// and the Training scene from code. Re-running it rebuilds everything the same way, so the
-/// environment is reproducible and every number below is documented in one place.
+/// Builds the warehouse from code: materials, prefabs (rack, package, robot, warehouse room) and the
+/// Training scene with 8 copies of the room (parallel environments). Re-running it rebuilds everything
+/// the same way. In the course the scene is made by hand in the editor; generating it keeps every
+/// size and position documented in one place.
 ///
-/// Menu:     RL Warehouse > Build Warehouse (Stage 1)
+/// Menu:     RL Warehouse > Build Warehouse
 /// Headless: Unity -batchmode -projectPath ... -executeMethod WarehouseBuilder.BuildAllBatch
 /// </summary>
 public static class WarehouseBuilder
@@ -32,9 +33,11 @@ public static class WarehouseBuilder
 
     // ---------- Tags and layers ----------
     /// <summary>Tags the robot's ray sensor will be able to tell apart (Stage 4).</summary>
-    public static readonly string[] DetectableTags = { "Wall", "Shelf", "Obstacle", "PatrolRobot", "Package" };
+    public static readonly string[] DetectableTags = { "Wall", "Shelf", "Obstacle", "Package" };
     /// <summary>Tag of the learning robot itself (not something its own sensor needs to detect).</summary>
     public const string RobotTag = "Robot";
+    /// <summary>Tag of the delivery station trigger zones.</summary>
+    public const string StationTag = "Station";
     /// <summary>Trigger volumes go on this layer so the ray sensor can ignore them.</summary>
     public const string ZonesLayerName = "Zones";
     public const int ZonesLayerIndex = 8;
@@ -62,6 +65,20 @@ public static class WarehouseBuilder
     static readonly Vector2 StartZoneSize = new Vector2(10f, 2.5f);
 
     public const float AreaSpacing = 50f;    // distance between copies (> 24 m room + 12 m ray length)
+    public const int AreaCopies = 8;         // rooms in the Training scene (parallel environments)
+
+    // Pallets (obstacles): 4 pallets, placed on 4 of these 8 spots at random every episode.
+    // The spots are in open floor space, away from the package slots and stations; the check script
+    // (ProjectChecks) verifies that every package slot and station stays reachable for every choice.
+    public const int PalletCount = 4;
+    static readonly Vector2 PalletSize = new Vector2(1.2f, 1.0f);
+    static readonly Vector3[] PalletSpots =     // (x, z, yaw in degrees)
+    {
+        new Vector3(-3.75f, 5.3f, 0f), new Vector3(3.75f, 5.3f, 0f),     // north, between racks and stations
+        new Vector3(-3.75f, -4.7f, 0f), new Vector3(3.75f, -4.7f, 0f),   // south, in front of the aisles
+        new Vector3(-8.5f, -7f, 0f), new Vector3(8.5f, -7f, 0f),         // beside the start zone
+        new Vector3(-11f, 5.5f, 0f), new Vector3(11f, 5.5f, 0f),         // north corners (side aisles stay open)
+    };
 
     // ---------- Colours ----------
     static readonly Color Concrete = new Color(0.40f, 0.41f, 0.43f);
@@ -83,7 +100,7 @@ public static class WarehouseBuilder
 
     // =====================================================================================
 
-    [MenuItem("RL Warehouse/Build Warehouse (Stage 1)")]
+    [MenuItem("RL Warehouse/Build Warehouse")]
     public static void BuildAll()
     {
         EnsureTagsAndLayers();
@@ -102,12 +119,16 @@ public static class WarehouseBuilder
         // Save the whole area as a prefab and keep the scene object linked to it.
         PrefabUtility.SaveAsPrefabAssetAndConnect(area, AreaPrefabPath, InteractionMode.AutomatedAction);
 
-        // Copies of the area for parallel training (count = --num-areas when a trainer is connected).
-        var spawner = new GameObject("AreaSpawner").AddComponent<AreaGridSpawner>();
-        spawner.baseArea = area;
-        spawner.spacing = AreaSpacing;
-        spawner.columns = 4;
-        spawner.fallbackNumAreas = 1;
+        // Parallel environments, as in the course: copies of the room prefab in the scene (4 x 2 grid).
+        // All robots share the Behavior Name "WarehouseRobot", so they all train one policy.
+        var areaPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(AreaPrefabPath);
+        area.name = "WarehouseArea_0";
+        for (int i = 1; i < AreaCopies; i++)
+        {
+            var copy = (GameObject)PrefabUtility.InstantiatePrefab(areaPrefab);
+            copy.name = $"WarehouseArea_{i}";
+            copy.transform.position = new Vector3((i % 4) * AreaSpacing, 0f, (i / 4) * AreaSpacing);
+        }
 
         SetUpCameraAndLight();
 
@@ -130,7 +151,7 @@ public static class WarehouseBuilder
     {
         var tagManager = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
         SerializedProperty tags = tagManager.FindProperty("tags");
-        foreach (string tag in DetectableTags.Append(RobotTag))
+        foreach (string tag in DetectableTags.Append(RobotTag).Append(StationTag))
         {
             bool exists = false;
             for (int i = 0; i < tags.arraySize; i++)
@@ -203,7 +224,7 @@ public static class WarehouseBuilder
 
     /// <summary>
     /// The package the robot must collect: a solid 0.45 m box, tag Package, with a pickup trigger sphere
-    /// (Stage 5) on the Zones layer around it. Driving into the sphere collects the package.
+    /// (also tag Package) on the Zones layer around it. Driving into the sphere collects the package.
     /// </summary>
     static GameObject BuildPackagePrefab()
     {
@@ -217,12 +238,11 @@ public static class WarehouseBuilder
         Visual(PrimitiveType.Cube, "Tape", package.transform, Vector3.zero, new Vector3(1.01f, 1.01f, 0.15f), tape);
         Visual(PrimitiveType.Cube, "Tape", package.transform, Vector3.zero, new Vector3(0.15f, 1.01f, 1.01f), tape);
 
-        var pickup = new GameObject("PickupZone") { layer = ZonesLayerIndex };
+        var pickup = new GameObject("PickupZone") { layer = ZonesLayerIndex, tag = "Package" };
         pickup.transform.SetParent(package.transform, false);
         var sphere = pickup.AddComponent<SphereCollider>();
         sphere.isTrigger = true;
         sphere.radius = PickupRadius / PackageSize;   // the parent is scaled by PackageSize
-        pickup.AddComponent<TaskZone>().kind = TaskZone.Kind.Pickup;
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(package, PackagePrefabPath);
         Object.DestroyImmediate(package);
@@ -231,7 +251,7 @@ public static class WarehouseBuilder
 
     /// <summary>
     /// The learning robot: a 0.7 x 0.7 m omnidirectional base. ONE box collider (tag Robot, no friction)
-    /// on a Rigidbody driven by RobotMover; everything else is collider-free decoration. The collider
+    /// on a Rigidbody moved by WarehouseAgent; everything else is collider-free decoration. The collider
     /// floats 5 cm above the floor (Y position is frozen), so the floor never causes friction.
     /// </summary>
     static GameObject BuildRobotPrefab()
@@ -254,7 +274,10 @@ public static class WarehouseBuilder
 
         var body = robot.AddComponent<Rigidbody>();
         body.mass = 30f;
-        robot.AddComponent<RobotMover>();
+        body.useGravity = false;   // it drives on a flat floor; height and tilt are locked
+        body.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         AddAgentComponents(robot);
 
         Material chassis = GetMaterial("RobotChassis", new Color(0.18f, 0.19f, 0.21f), 0.4f, 0.5f);
@@ -284,58 +307,43 @@ public static class WarehouseBuilder
     }
 
     /// <summary>
-    /// Stage 3: ML-Agents components on the robot.
-    ///   Behavior Parameters: name "WarehouseRobot" (shared by every area -> one policy),
-    ///   8 vector observations (+ the ray sensor), 3 continuous / 0 discrete actions, Default behaviour type
+    /// ML-Agents components on the robot (the same components as in the course examples):
+    ///   Behavior Parameters: name "WarehouseRobot" (shared by every copy -> one policy),
+    ///   5 vector observations + the ray sensor, 3 continuous actions, Default behaviour type
     ///   (trainer when connected, otherwise model, otherwise keyboard heuristic).
-    ///   Decision Requester: a new decision every 5 physics steps (10 per second); the last action is
-    ///   repeated in between.
+    ///   Ray Perception Sensor 3D: 21 rays all around the robot.
+    ///   Decision Requester: a new decision every 5 physics steps (10 per second).
     /// </summary>
     static void AddAgentComponents(GameObject robot)
     {
         var agent = robot.AddComponent<WarehouseAgent>();       // also adds BehaviorParameters
-        agent.MaxStep = WarehouseAgent.ProvisionalMaxStep;
+        agent.MaxStep = 2000;                                   // 2000 physics steps = 40 seconds
 
         var bp = robot.GetComponent<BehaviorParameters>();
-        bp.BehaviorName = WarehouseAgent.BehaviorNameValue;
+        bp.BehaviorName = BehaviorName;
         bp.BehaviorType = BehaviorType.Default;
-        bp.TeamId = 0;
-        bp.UseChildSensors = true;
-        bp.BrainParameters.VectorObservationSize = WarehouseAgent.ObservationSize;
+        bp.BrainParameters.VectorObservationSize = 5;           // see WarehouseAgent.CollectObservations
         bp.BrainParameters.NumStackedVectorObservations = 1;
-        bp.BrainParameters.ActionSpec = ActionSpec.MakeContinuous(WarehouseAgent.ContinuousActionCount);
+        bp.BrainParameters.ActionSpec = ActionSpec.MakeContinuous(3);   // forward, sideways, turn
 
-        // Stage 4: 360-degree ray sensor. Each ray reports, for each of the 5 tags, whether it hit an
-        // object with that tag, plus "hit nothing" and the hit distance: (5 + 2) x 21 = 147 values
-        // per frame, x 2 stacked frames = 294 values.
+        // Each ray reports which of the 4 tags it hit (or nothing) and how far: (4 + 2) x 21 = 126 values.
         var rays = robot.AddComponent<RayPerceptionSensorComponent3D>();
-        rays.SensorName = RaySensorName;
+        rays.SensorName = "WarehouseRays";
         rays.DetectableTags = DetectableTags.ToList();
-        rays.RaysPerDirection = RaysPerDirection;
-        rays.MaxRayDegrees = MaxRayDegrees;
-        rays.SphereCastRadius = SphereCastRadius;
-        rays.RayLength = RayLength;
-        rays.RayLayerMask = RayLayerMask;
-        rays.ObservationStacks = RayStacks;
-        rays.StartVerticalOffset = RayHeight;
-        rays.EndVerticalOffset = RayHeight;
+        rays.RaysPerDirection = 10;                             // 2 x 10 + 1 = 21 rays
+        rays.MaxRayDegrees = 180f * 20f / 21f;                  // 21 rays evenly spread over 360 degrees
+        rays.SphereCastRadius = 0.25f;
+        rays.RayLength = 12f;
+        rays.RayLayerMask = ~((1 << ZonesLayerIndex) | (1 << 2));   // ignore trigger zones and "Ignore Raycast"
+        rays.StartVerticalOffset = 0.3f;                        // at the height of the robot body
+        rays.EndVerticalOffset = 0.3f;
 
         var dr = robot.AddComponent<DecisionRequester>();
         dr.DecisionPeriod = 5;
         dr.TakeActionsBetweenDecisions = true;
     }
 
-    // ---------- Ray sensor settings (Stage 4) ----------
-    public const int RaysPerDirection = 10;                                  // 2 x 10 + 1 = 21 rays
-    public const float MaxRayDegrees = 360f * RaysPerDirection / (2 * RaysPerDirection + 1); // 171.43: 21 distinct directions, 17.14 deg apart
-    public const float RayLength = 12f;                                      // metres
-    public const float SphereCastRadius = 0.25f;                             // metres
-    public const float RayHeight = 0.3f;                                     // above the floor (robot body is 0.05-0.45 m)
-    public const int RayStacks = 2;                                          // current + previous frame -> motion of moving objects
-    public const string RaySensorName = "WarehouseRays";
-
-    /// <summary>Layers the rays can hit: everything except the Zones triggers and Ignore Raycast.</summary>
-    public static int RayLayerMask => ~((1 << ZonesLayerIndex) | (1 << 2));
+    public const string BehaviorName = "WarehouseRobot";
 
     // ---------- The area ----------
 
@@ -343,9 +351,8 @@ public static class WarehouseBuilder
     {
         var area = new GameObject("WarehouseArea");
         var areaComponent = area.AddComponent<WarehouseArea>();
-        areaComponent.interiorSize = new Vector2(Width, Depth);
         areaComponent.startZoneCenter = StartZoneCenter;
-        areaComponent.startZoneSize = StartZoneSize;
+        areaComponent.startZoneSize = StartZoneSize - new Vector2(1f, 1f);   // robot centre stays 0.5 m inside the outline
 
         BuildFloorAndWalls(area.transform);
 
@@ -361,7 +368,7 @@ public static class WarehouseBuilder
                 rack.name = $"Rack_{rackIndex++}";
                 rack.transform.localPosition = new Vector3(x, 0f, z);
                 rackObjects.Add(rack);
-                // Floor outline as a child of the rack, so it moves with the rack in other layouts (Stage 8).
+                // Yellow safety outline on the floor around the rack.
                 AddSafetyOutline(rack.transform, Vector3.zero, RackLength + 0.6f, RackDepth + 0.6f, SafetyYellow);
             }
 
@@ -379,27 +386,33 @@ public static class WarehouseBuilder
                     slots.Add(slot);
                 }
         areaComponent.packageSlots = slots.ToArray();
-        areaComponent.racks = rackObjects.ToArray();
 
         // One package, shown at slot 0 in the editor. WarehouseArea moves it to a random slot every episode.
         var package = (GameObject)PrefabUtility.InstantiatePrefab(packagePrefab, area.transform);
         package.transform.position = slots[0].position + Vector3.up * (PackageSize / 2f);
         areaComponent.package = package.transform;
-        areaComponent.packageLift = PackageSize / 2f;
-        areaComponent.packageHome = area.transform;
-        SetZoneArea(package.GetComponentInChildren<TaskZone>(), areaComponent);
 
-        // Static obstacles (Stage 8): a pool of pallets, inactive until a task at level 2+ places them.
+        // Pallets (obstacles) and the floor spots they can stand on.
         var obstaclesRoot = new GameObject("Obstacles").transform;
         obstaclesRoot.SetParent(area.transform, false);
+        var spots = new List<Transform>();
+        foreach (Vector3 p in PalletSpots)
+        {
+            var spot = new GameObject($"PalletSpot_{spots.Count}").transform;
+            spot.SetParent(obstaclesRoot, false);
+            spot.localPosition = new Vector3(p.x, 0f, p.y);
+            spot.localRotation = Quaternion.Euler(0f, p.z, 0f);
+            spots.Add(spot);
+        }
         var pallets = new List<Transform>();
-        for (int i = 0; i < WarehouseLayouts.MaxObstacles; i++)
+        for (int i = 0; i < PalletCount; i++)
         {
             Transform pallet = BuildPallet(obstaclesRoot, i);
-            pallet.gameObject.SetActive(false);
+            pallet.SetPositionAndRotation(spots[i].position, spots[i].rotation);
             pallets.Add(pallet);
         }
-        areaComponent.obstaclePool = pallets.ToArray();
+        areaComponent.pallets = pallets.ToArray();
+        areaComponent.palletSpots = spots.ToArray();
 
         // Delivery stations A, B, C along the north wall.
         var stationsRoot = new GameObject("DeliveryStations").transform;
@@ -407,11 +420,10 @@ public static class WarehouseBuilder
         var stations = new List<Transform>();
         for (int i = 0; i < StationX.Length; i++)
             stations.Add(BuildStation(stationsRoot, i));
-        areaComponent.deliveryStations = stations.ToArray();
+        areaComponent.stations = stations.ToArray();
         areaComponent.stationPads = stations.Select(st => st.Find("Pad").GetComponent<Renderer>()).ToArray();
-        foreach (var st in stations) SetZoneArea(st.GetComponentInChildren<TaskZone>(), areaComponent);
 
-        // The robot: one per area, in the start zone facing north. WarehouseAgent randomises its start pose every episode.
+        // The robot: one per room, in the start zone facing north. WarehouseAgent randomises its start every episode.
         var robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab, area.transform);
         robot.transform.localPosition = StartZoneCenter;
         robot.transform.localRotation = Quaternion.identity;
@@ -428,12 +440,12 @@ public static class WarehouseBuilder
     }
 
     /// <summary>
-    /// A loaded pallet (Stage 8 static obstacle): 1.2 x 1.0 m footprint, 1.1 m high, one box collider, tag Obstacle,
+    /// A loaded pallet (obstacle): 1.2 x 1.0 m footprint, 1.1 m high, one box collider, tag Obstacle,
     /// so the ray sensor sees it as an obstacle and touching it ends the episode as a collision.
     /// </summary>
     static Transform BuildPallet(Transform parent, int index)
     {
-        Vector2 f = WarehouseLayouts.PalletSize;
+        Vector2 f = PalletSize;
         const float height = 1.1f, baseHeight = 0.14f;
         var pallet = new GameObject($"Pallet_{index}") { tag = "Obstacle" };
         pallet.transform.SetParent(parent, false);
@@ -499,7 +511,7 @@ public static class WarehouseBuilder
 
     /// <summary>
     /// A delivery station: coloured floor pad, a sign on the wall, and a trigger volume on the
-    /// Zones layer with a TaskZone marker (used by the delivery logic since Stage 5).
+    /// Zones layer with tag Station (WarehouseAgent.OnTriggerEnter checks which station it is).
     /// </summary>
     static Transform BuildStation(Transform parent, int index)
     {
@@ -520,24 +532,13 @@ public static class WarehouseBuilder
         letter.transform.localPosition = new Vector3(0f, 1.8f, wallInnerZ - 0.06f);
         AddText(letter, StationNames[index], Color.white, 0.12f);
 
-        var zone = new GameObject("Zone") { layer = ZonesLayerIndex };
+        var zone = new GameObject("Zone") { layer = ZonesLayerIndex, tag = StationTag };
         zone.transform.SetParent(station, false);
         var trigger = zone.AddComponent<BoxCollider>();
         trigger.isTrigger = true;
         trigger.center = new Vector3(0f, 0.5f, 0f);
         trigger.size = new Vector3(2.4f, 1f, 1.9f);
-        var taskZone = zone.AddComponent<TaskZone>();   // Stage 5: delivery logic
-        taskZone.kind = TaskZone.Kind.Station;
-        taskZone.stationIndex = index;
         return station;
-    }
-
-    /// <summary>Ties a task zone to its area with a serialized reference (copy-safe, like the agent's area reference).</summary>
-    static void SetZoneArea(TaskZone zone, WarehouseArea area)
-    {
-        var so = new SerializedObject(zone);
-        so.FindProperty("area").objectReferenceValue = area;
-        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     // ---------- Floor markings (visual only, no colliders) ----------
