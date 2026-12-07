@@ -238,7 +238,7 @@ Two values come from the YAML curriculum:
 - E1: 0 % success (201 episodes)
 - E2: 0 % success (200 episodes)
 
-Demo video: `evaluation/demo/demo.mp4`. It shows 92 s of the E0 model in room 0, with an on-screen label showing the phase (driving to the package or to the station) and the deliveries so far. In the 36 episodes run while it was recorded, the robots delivered 24 (67 %), the same rate as the full evaluation.
+Demo video: `evaluation/demo/demo.mp4`. Unity writes the MP4 index at the end of the file, which some players cannot open, so the file was rewritten with macOS `avconvert` to put the index first (problem P14). It shows 92 s of the E0 model in room 0, with an on-screen label showing the phase (driving to the package or to the station) and the deliveries so far. In the 36 episodes run while it was recorded, the robots delivered 24 (67 %), the same rate as the full evaluation.
 
 The tool was also run on the stopped first attempt (`X1_racks_from_start`, 500 k steps): 0 % success, which confirms problem P13.
 

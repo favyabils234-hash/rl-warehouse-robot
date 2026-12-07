@@ -40,6 +40,26 @@ Three PPO runs, 5 M steps each, same seed and same curriculum. Each variation ch
 
 Demo video of the E0 model (room 0, real time, 92 s): [`evaluation/demo/demo.mp4`](evaluation/demo/demo.mp4).
 
+## Grade 5 check: solo project (course Grade 5 table)
+For a **solo** project the course asks for: *"Preferably 3D with simple obstacles"* and *"TensorBoard, usage of multiple hyperparameters, YAML config file, simple obstacles"*.
+
+| Requirement (solo, Grade 5) | Met? | Where |
+|---|---|---|
+| 3D environment | ✅ | Unity 3D warehouse: `docs/evidence/warehouse-room.png`, demo video |
+| Simple obstacles | ✅ | 6 shelf racks + 4 pallets on random spots; a crash ends the episode |
+| TensorBoard | ✅ | `docs/evidence/tensorboard/` (reward, success, collision, episode length, lessons, entropy) |
+| Multiple hyperparameters | ✅ | E0 baseline, E1 learning rate, E2 network size, compared in TensorBoard and by evaluation (Results above) |
+| YAML config file | ✅ | `config/experiments/*.yaml`, every value explained in `docs/ppo-params.md` |
+| (2–3 person extras, not required solo) RayPerceptionSensors | ✅ also used | 21-ray `RayPerceptionSensor3D` |
+
+## Submission checklist (*Extra Info*)
+| Required | Status |
+|---|---|
+| Present the project at the last lesson | Prepare with `docs/defence-guide.md` (code walkthrough, design questions) |
+| Bring the code (laptop, other media or GitHub) | This repository (on the laptop; GitHub after you approve the push) |
+| Answer theory questions | All 15 sample questions answered in `docs/defence-guide.md` |
+| Video proof of the trained agent, e-mailed to the lecturer | `evaluation/demo/demo.mp4` (92 s, 1280×720, H.264; plays in QuickTime). **You send the e-mail yourself.** |
+
 ## Grade 5 verification (rubric `rl.pdf`)
 | # | Rubric point (`rl.pdf`) | How this project meets it | Evidence (tested) |
 |---|---|---|---|
@@ -80,5 +100,7 @@ mlagents-learn config/experiments/E0_baseline.yaml --env builds/warehouse/Wareho
 tensorboard --logdir results
 # 4. Evaluate a model (and record a video with -evalVideo evaluation/demo/demo.mp4)
 Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod EvaluateModel.RunBatch -evalModel results/E0_baseline/WarehouseRobot.onnx -evalName E0_baseline
+# 5. Make the recorded video playable everywhere (puts the MP4 index at the start)
+avconvert --preset Preset1280x720 --source evaluation/demo/demo.mp4 --output evaluation/demo/demo-fixed.mp4
 ```
 You can also open `Scenes/Training.unity` in the Unity Editor and press Play with Behavior Type "Heuristic Only" to drive the robot with W/S, A/D, Q/E.
