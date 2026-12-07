@@ -106,6 +106,18 @@ public static class SmokeTestBuilder
         return s.result == BuildResult.Succeeded;
     }
 
+    /// <summary>
+    /// Opens the SmokeTest scene and presses Play, the same as clicking the Play button.
+    /// Used to test the Editor connection: start mlagents-learn first, then launch Unity with
+    /// -executeMethod SmokeTestBuilder.OpenSceneAndPlay
+    /// </summary>
+    [MenuItem("RL Warehouse/Smoke Test/Open Scene And Play")]
+    public static void OpenSceneAndPlay()
+    {
+        EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        EditorApplication.isPlaying = true;
+    }
+
     /// <summary>Entry point for headless builds (exits Unity with 0 on success, 1 on failure).</summary>
     public static void BuildPlayerBatch()
     {

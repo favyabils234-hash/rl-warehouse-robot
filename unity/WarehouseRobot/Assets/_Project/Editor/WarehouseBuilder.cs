@@ -1,0 +1,447 @@
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+/// <summary>
+/// Stage 1 tool: generates the warehouse training area, its prefabs, materials, tags/layers
+/// and the Training scene from code. Re-running it rebuilds everything the same way, so the
+/// environment is reproducible and every number below is documented in one place.
+///
+/// Menu:     RL Warehouse > Build Warehouse (Stage 1)
+/// Headless: Unity -batchmode -projectPath ... -executeMethod WarehouseBuilder.BuildAllBatch
+/// </summary>
+public static class WarehouseBuilder
+{
+    // ---------- Asset locations ----------
+    const string Root = "Assets/_Project";
+    const string MaterialDir = Root + "/Materials";
+    const string PrefabDir = Root + "/Prefabs";
+    const string SceneDir = Root + "/Scenes";
+    public const string TrainingScenePath = SceneDir + "/Training.unity";
+    public const string AreaPrefabPath = PrefabDir + "/WarehouseArea.prefab";
+    const string RackPrefabPath = PrefabDir + "/Rack.prefab";
+    const string PackagePrefabPath = PrefabDir + "/Package.prefab";
+
+    // ---------- Tags and layers ----------
+    /// <summary>Tags the robot's ray sensor will be able to tell apart (Stage 4).</summary>
+    public static readonly string[] DetectableTags = { "Wall", "Shelf", "Obstacle", "PatrolRobot", "Package" };
+    /// <summary>Trigger volumes go on this layer so the ray sensor can ignore them.</summary>
+    public const string ZonesLayerName = "Zones";
+    public const int ZonesLayerIndex = 8;
+
+    // ---------- Layout (metres, area-local coordinates; origin = floor centre) ----------
+    public const float Width = 24f;          // x extent of the room interior
+    public const float Depth = 18f;          // z extent of the room interior
+    const float WallHeight = 2.5f;
+    const float WallThickness = 0.3f;
+
+    const float RackLength = 5f;             // along x
+    const float RackDepth = 2f;              // along z (double-sided rack)
+    const float RackHeight = 2.4f;
+    static readonly float[] RackColumnX = { -7.5f, 0f, 7.5f };   // 2.5 m aisles between racks
+    static readonly float[] RackBandZ = { 2.5f, -2.5f };         // 3 m cross-aisle between bands
+
+    const float SlotOffsetFromRackFace = 0.7f;                   // package sits in the aisle, in front of a shelf face
+    static readonly float[] StationX = { -8f, 0f, 8f };
+    const float StationZ = 7.5f;
+    static readonly string[] StationNames = { "A", "B", "C" };
+    static readonly Vector3 StartZoneCenter = new Vector3(0f, 0f, -7f);
+    static readonly Vector2 StartZoneSize = new Vector2(10f, 2.5f);
+
+    public const float AreaSpacing = 50f;    // distance between copies (> 24 m room + 12 m ray length)
+
+    // ---------- Colours ----------
+    static readonly Color Concrete = new Color(0.40f, 0.41f, 0.43f);
+    static readonly Color WallGrey = new Color(0.80f, 0.82f, 0.84f);
+    static readonly Color SafetyYellow = new Color(1.00f, 0.80f, 0.10f);
+    static readonly Color MarkingWhite = new Color(0.92f, 0.92f, 0.92f);
+    static readonly Color RackBlue = new Color(0.12f, 0.30f, 0.70f);
+    static readonly Color RackOrange = new Color(0.95f, 0.45f, 0.10f);
+    static readonly Color Cardboard = new Color(0.66f, 0.48f, 0.30f);
+    static readonly Color PackageTeal = new Color(0.00f, 0.72f, 0.62f);
+    static readonly Color[] StationColors =
+    {
+        new Color(0.85f, 0.20f, 0.20f),   // A red
+        new Color(0.20f, 0.75f, 0.30f),   // B green
+        new Color(0.60f, 0.30f, 0.85f),   // C purple
+    };
+
+    static readonly Dictionary<string, Material> MaterialCache = new Dictionary<string, Material>();
+
+    // =====================================================================================
+
+    [MenuItem("RL Warehouse/Build Warehouse (Stage 1)")]
+    public static void BuildAll()
+    {
+        EnsureTagsAndLayers();
+        MaterialCache.Clear();
+        Directory.CreateDirectory(MaterialDir);
+        Directory.CreateDirectory(PrefabDir);
+        Directory.CreateDirectory(SceneDir);
+
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+
+        GameObject rackPrefab = BuildRackPrefab();
+        GameObject packagePrefab = BuildPackagePrefab();
+        GameObject area = BuildArea(rackPrefab, packagePrefab);
+
+        // Save the whole area as a prefab and keep the scene object linked to it.
+        PrefabUtility.SaveAsPrefabAssetAndConnect(area, AreaPrefabPath, InteractionMode.AutomatedAction);
+
+        // Copies of the area for parallel training (count = --num-areas when a trainer is connected).
+        var spawner = new GameObject("AreaSpawner").AddComponent<AreaGridSpawner>();
+        spawner.baseArea = area;
+        spawner.spacing = AreaSpacing;
+        spawner.columns = 4;
+        spawner.fallbackNumAreas = 1;
+
+        SetUpCameraAndLight();
+
+        EditorSceneManager.SaveScene(scene, TrainingScenePath);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[WarehouseBuilder] Saved {TrainingScenePath} and {AreaPrefabPath}");
+    }
+
+    /// <summary>Headless entry point: exit code 0 on success, 1 on any exception.</summary>
+    public static void BuildAllBatch()
+    {
+        try { BuildAll(); EditorApplication.Exit(0); }
+        catch (System.Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+    }
+
+    // ---------- Project settings ----------
+
+    /// <summary>Adds our tags and the Zones layer to ProjectSettings/TagManager.asset if missing.</summary>
+    public static void EnsureTagsAndLayers()
+    {
+        var tagManager = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+        SerializedProperty tags = tagManager.FindProperty("tags");
+        foreach (string tag in DetectableTags)
+        {
+            bool exists = false;
+            for (int i = 0; i < tags.arraySize; i++)
+                if (tags.GetArrayElementAtIndex(i).stringValue == tag) exists = true;
+            if (!exists)
+            {
+                tags.InsertArrayElementAtIndex(tags.arraySize);
+                tags.GetArrayElementAtIndex(tags.arraySize - 1).stringValue = tag;
+            }
+        }
+        SerializedProperty layers = tagManager.FindProperty("layers");
+        SerializedProperty zones = layers.GetArrayElementAtIndex(ZonesLayerIndex);
+        if (string.IsNullOrEmpty(zones.stringValue)) zones.stringValue = ZonesLayerName;
+        else if (zones.stringValue != ZonesLayerName)
+            throw new System.Exception($"Layer {ZonesLayerIndex} is already used by '{zones.stringValue}'.");
+        tagManager.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // ---------- Prefabs ----------
+
+    /// <summary>
+    /// A double-sided storage rack: ONE solid box collider (tag Shelf) for physics and sensing,
+    /// plus collider-free visual parts (uprights, shelf boards, boxes). One collider keeps physics cheap
+    /// and gives the ray sensor a clean, predictable shape.
+    /// </summary>
+    static GameObject BuildRackPrefab()
+    {
+        var rack = new GameObject("Rack") { tag = "Shelf" };
+        var col = rack.AddComponent<BoxCollider>();
+        col.center = new Vector3(0f, RackHeight / 2f, 0f);
+        col.size = new Vector3(RackLength, RackHeight, RackDepth);
+
+        Material blue = GetMaterial("RackUpright", RackBlue, 0.6f, 0.5f);
+        Material orange = GetMaterial("RackBeam", RackOrange, 0.3f, 0.4f);
+        Material card = GetMaterial("Cardboard", Cardboard, 0f, 0.1f);
+
+        // Uprights at both ends and the middle, front and back.
+        foreach (float x in new[] { -RackLength / 2f + 0.05f, 0f, RackLength / 2f - 0.05f })
+            foreach (float z in new[] { -RackDepth / 2f + 0.05f, RackDepth / 2f - 0.05f })
+                Visual(PrimitiveType.Cube, "Upright", rack.transform, new Vector3(x, RackHeight / 2f, z),
+                       new Vector3(0.1f, RackHeight, 0.1f), blue);
+
+        // Three shelf levels with boxes on both sides. Fixed seed -> every build looks identical.
+        var rng = new System.Random(7);
+        float[] levels = { 0.1f, 0.9f, 1.7f };
+        foreach (float y in levels)
+        {
+            Visual(PrimitiveType.Cube, "Shelf", rack.transform, new Vector3(0f, y, 0f),
+                   new Vector3(RackLength, 0.06f, RackDepth), orange);
+            foreach (float side in new[] { -0.5f, 0.5f })
+            {
+                float x = -RackLength / 2f + 0.25f;
+                while (x < RackLength / 2f - 0.6f)
+                {
+                    float w = 0.45f + (float)rng.NextDouble() * 0.35f;
+                    float h = 0.35f + (float)rng.NextDouble() * 0.30f;
+                    if (rng.NextDouble() > 0.2) // leave some gaps so it looks used
+                        Visual(PrimitiveType.Cube, "Box", rack.transform,
+                               new Vector3(x + w / 2f, y + 0.03f + h / 2f, side),   // centre of each 1 m half
+                               new Vector3(w, h, 0.8f), card);
+                    x += w + 0.08f;
+                }
+            }
+        }
+
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(rack, RackPrefabPath);
+        Object.DestroyImmediate(rack);
+        return prefab;
+    }
+
+    /// <summary>The package the robot must collect: a solid 0.45 m box, tag Package.</summary>
+    static GameObject BuildPackagePrefab()
+    {
+        var package = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        package.name = "Package";
+        package.tag = "Package";
+        package.transform.localScale = Vector3.one * 0.45f;
+        package.GetComponent<Renderer>().sharedMaterial = GetMaterial("Package", PackageTeal, 0f, 0.3f);
+        // Two tape stripes so it reads as a parcel, not a plain cube (visual only).
+        Material tape = GetMaterial("PackageTape", SafetyYellow, 0f, 0.4f);
+        Visual(PrimitiveType.Cube, "Tape", package.transform, Vector3.zero, new Vector3(1.01f, 1.01f, 0.15f), tape);
+        Visual(PrimitiveType.Cube, "Tape", package.transform, Vector3.zero, new Vector3(0.15f, 1.01f, 1.01f), tape);
+
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(package, PackagePrefabPath);
+        Object.DestroyImmediate(package);
+        return prefab;
+    }
+
+    // ---------- The area ----------
+
+    static GameObject BuildArea(GameObject rackPrefab, GameObject packagePrefab)
+    {
+        var area = new GameObject("WarehouseArea");
+        var areaComponent = area.AddComponent<WarehouseArea>();
+        areaComponent.interiorSize = new Vector2(Width, Depth);
+        areaComponent.startZoneCenter = StartZoneCenter;
+        areaComponent.startZoneSize = StartZoneSize;
+
+        BuildFloorAndWalls(area.transform);
+
+        // Racks: 2 bands x 3 columns.
+        var racks = new GameObject("Racks").transform;
+        racks.SetParent(area.transform, false);
+        int rackIndex = 0;
+        foreach (float z in RackBandZ)
+            foreach (float x in RackColumnX)
+            {
+                var rack = (GameObject)PrefabUtility.InstantiatePrefab(rackPrefab, racks);
+                rack.name = $"Rack_{rackIndex++}";
+                rack.transform.localPosition = new Vector3(x, 0f, z);
+                AddSafetyOutline(area.transform, new Vector3(x, 0f, z), RackLength + 0.6f, RackDepth + 0.6f, SafetyYellow);
+            }
+
+        // Package slots: one in front of each long face of each rack (12 total), all in open aisles.
+        var slotsRoot = new GameObject("PackageSlots").transform;
+        slotsRoot.SetParent(area.transform, false);
+        var slots = new List<Transform>();
+        foreach (float z in RackBandZ)
+            foreach (float x in RackColumnX)
+                foreach (float face in new[] { 1f, -1f })
+                {
+                    var slot = new GameObject($"Slot_{slots.Count:00}").transform;
+                    slot.SetParent(slotsRoot, false);
+                    slot.localPosition = new Vector3(x, 0f, z + face * (RackDepth / 2f + SlotOffsetFromRackFace));
+                    slots.Add(slot);
+                }
+        areaComponent.packageSlots = slots.ToArray();
+
+        // One package placed at slot 0 so the scene shows the task. Stage 5 moves it every episode.
+        var package = (GameObject)PrefabUtility.InstantiatePrefab(packagePrefab, area.transform);
+        package.transform.position = slots[0].position + Vector3.up * 0.225f;
+
+        // Delivery stations A, B, C along the north wall.
+        var stationsRoot = new GameObject("DeliveryStations").transform;
+        stationsRoot.SetParent(area.transform, false);
+        var stations = new List<Transform>();
+        for (int i = 0; i < StationX.Length; i++)
+            stations.Add(BuildStation(stationsRoot, i));
+        areaComponent.deliveryStations = stations.ToArray();
+
+        // Start zone: white outline + label on the floor.
+        AddSafetyOutline(area.transform, StartZoneCenter, StartZoneSize.x, StartZoneSize.y, MarkingWhite);
+        FloorLabel(area.transform, "START", StartZoneCenter + new Vector3(0f, 0f, -0.2f), MarkingWhite, 0.25f);
+
+        return area;
+    }
+
+    static void BuildFloorAndWalls(Transform area)
+    {
+        var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        floor.name = "Floor";
+        floor.transform.SetParent(area, false);
+        floor.transform.localPosition = new Vector3(0f, -0.1f, 0f);   // top surface at y = 0
+        floor.transform.localScale = new Vector3(Width + 2 * WallThickness, 0.2f, Depth + 2 * WallThickness);
+        floor.GetComponent<Renderer>().sharedMaterial = GetMaterial("Concrete", Concrete, 0f, 0.25f);
+
+        Material wallMat = GetMaterial("Wall", WallGrey, 0f, 0.1f);
+        var walls = new GameObject("Walls").transform;
+        walls.SetParent(area, false);
+        float hx = Width / 2f + WallThickness / 2f, hz = Depth / 2f + WallThickness / 2f;
+        Wall(walls, "Wall_North", new Vector3(0f, WallHeight / 2f, hz), new Vector3(Width + 2 * WallThickness, WallHeight, WallThickness), wallMat);
+        Wall(walls, "Wall_South", new Vector3(0f, WallHeight / 2f, -hz), new Vector3(Width + 2 * WallThickness, WallHeight, WallThickness), wallMat);
+        Wall(walls, "Wall_East", new Vector3(hx, WallHeight / 2f, 0f), new Vector3(WallThickness, WallHeight, Depth), wallMat);
+        Wall(walls, "Wall_West", new Vector3(-hx, WallHeight / 2f, 0f), new Vector3(WallThickness, WallHeight, Depth), wallMat);
+
+        // Yellow stripe along the bottom of each wall (visual only).
+        Material yellow = GetMaterial("SafetyYellow", SafetyYellow, 0f, 0.3f);
+        foreach (Transform w in walls)
+        {
+            Vector3 s = w.localScale;
+            Visual(PrimitiveType.Cube, "Kickplate", area, new Vector3(w.localPosition.x, 0.15f, w.localPosition.z),
+                   new Vector3(s.x + 0.02f, 0.3f, s.z + 0.02f), yellow);
+        }
+    }
+
+    static void Wall(Transform parent, string name, Vector3 pos, Vector3 size, Material mat)
+    {
+        var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        wall.name = name;
+        wall.tag = "Wall";
+        wall.transform.SetParent(parent, false);
+        wall.transform.localPosition = pos;
+        wall.transform.localScale = size;
+        wall.GetComponent<Renderer>().sharedMaterial = mat;
+    }
+
+    /// <summary>
+    /// A delivery station: coloured floor pad, a sign on the wall, and a trigger volume on the
+    /// Zones layer (the trigger is used by the delivery logic in Stage 5).
+    /// </summary>
+    static Transform BuildStation(Transform parent, int index)
+    {
+        Color color = StationColors[index];
+        var station = new GameObject($"Station_{StationNames[index]}").transform;
+        station.SetParent(parent, false);
+        station.localPosition = new Vector3(StationX[index], 0f, StationZ);
+
+        Material mat = GetMaterial($"Station_{StationNames[index]}", color, 0f, 0.3f);
+        Visual(PrimitiveType.Cube, "Pad", station, new Vector3(0f, 0.01f, 0f), new Vector3(2.5f, 0.02f, 2f), mat);
+        AddSafetyOutline(station, Vector3.zero, 2.7f, 2.2f, MarkingWhite);
+
+        // Sign on the north wall: coloured panel with the station letter.
+        float wallInnerZ = Depth / 2f - StationZ;  // distance from station centre to wall face
+        Visual(PrimitiveType.Cube, "Sign", station, new Vector3(0f, 1.8f, wallInnerZ - 0.03f), new Vector3(1.2f, 0.8f, 0.04f), mat);
+        var letter = new GameObject("Letter");
+        letter.transform.SetParent(station, false);
+        letter.transform.localPosition = new Vector3(0f, 1.8f, wallInnerZ - 0.06f);
+        AddText(letter, StationNames[index], Color.white, 0.12f);
+
+        var zone = new GameObject("Zone") { layer = ZonesLayerIndex };
+        zone.transform.SetParent(station, false);
+        var trigger = zone.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        trigger.center = new Vector3(0f, 0.5f, 0f);
+        trigger.size = new Vector3(2.4f, 1f, 1.9f);
+        return station;
+    }
+
+    // ---------- Floor markings (visual only, no colliders) ----------
+
+    static void AddSafetyOutline(Transform parent, Vector3 center, float sizeX, float sizeZ, Color color)
+    {
+        Material mat = GetMaterial(color == SafetyYellow ? "SafetyYellow" : "MarkingWhite", color, 0f, 0.3f);
+        const float t = 0.08f, h = 0.012f;
+        Visual(PrimitiveType.Cube, "Line", parent, center + new Vector3(0f, h / 2f, sizeZ / 2f), new Vector3(sizeX, h, t), mat);
+        Visual(PrimitiveType.Cube, "Line", parent, center + new Vector3(0f, h / 2f, -sizeZ / 2f), new Vector3(sizeX, h, t), mat);
+        Visual(PrimitiveType.Cube, "Line", parent, center + new Vector3(sizeX / 2f, h / 2f, 0f), new Vector3(t, h, sizeZ), mat);
+        Visual(PrimitiveType.Cube, "Line", parent, center + new Vector3(-sizeX / 2f, h / 2f, 0f), new Vector3(t, h, sizeZ), mat);
+    }
+
+    static void FloorLabel(Transform parent, string text, Vector3 pos, Color color, float size)
+    {
+        var label = new GameObject($"Label_{text}");
+        label.transform.SetParent(parent, false);
+        label.transform.localPosition = pos + Vector3.up * 0.02f;
+        label.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);  // lie flat, readable from the south
+        AddText(label, text, color, size);
+    }
+
+    static void AddText(GameObject go, string text, Color color, float characterSize)
+    {
+        var tm = go.AddComponent<TextMesh>();
+        tm.text = text;
+        tm.anchor = TextAnchor.MiddleCenter;
+        tm.alignment = TextAlignment.Center;
+        tm.characterSize = characterSize;
+        tm.fontSize = 64;
+        tm.color = color;
+        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        tm.font = font;
+        go.GetComponent<MeshRenderer>().sharedMaterial = GetTextMaterial(font);
+    }
+
+    // ---------- Scene setup ----------
+
+    static void SetUpCameraAndLight()
+    {
+        Camera cam = Camera.main;
+        cam.transform.position = new Vector3(0f, 19f, -21f);
+        cam.transform.rotation = Quaternion.Euler(45f, 0f, 0f);
+        cam.fieldOfView = 55f;
+
+        foreach (var light in Object.FindObjectsByType<Light>())
+            if (light.type == LightType.Directional)
+            {
+                light.transform.rotation = Quaternion.Euler(55f, -35f, 0f);
+                light.intensity = 1.1f;
+                light.shadows = LightShadows.Soft;
+            }
+    }
+
+    // ---------- Helpers ----------
+
+    /// <summary>Creates a primitive used only for looks: its collider is removed.</summary>
+    static GameObject Visual(PrimitiveType type, string name, Transform parent, Vector3 localPos, Vector3 localScale, Material mat)
+    {
+        var go = GameObject.CreatePrimitive(type);
+        go.name = name;
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localScale = localScale;
+        go.GetComponent<Renderer>().sharedMaterial = mat;
+        return go;
+    }
+
+    /// <summary>
+    /// The font's default material draws text on top of everything (no depth test), so labels showed
+    /// through shelves and walls. Our small TextDepthTested shader uses the font texture with a normal depth test.
+    /// </summary>
+    static Material GetTextMaterial(Font font)
+    {
+        const string name = "TextDepthTested";
+        if (MaterialCache.TryGetValue(name, out Material cached)) return cached;
+        string path = $"{MaterialDir}/{name}.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat == null)
+        {
+            mat = new Material(Shader.Find("RLWarehouse/TextDepthTested"));
+            AssetDatabase.CreateAsset(mat, path);
+        }
+        mat.mainTexture = font.material.mainTexture;
+        EditorUtility.SetDirty(mat);
+        MaterialCache[name] = mat;
+        return mat;
+    }
+
+    /// <summary>Loads or creates a Standard-shader material asset (so scenes and prefabs can reference it).</summary>
+    static Material GetMaterial(string name, Color color, float metallic, float smoothness)
+    {
+        if (MaterialCache.TryGetValue(name, out Material cached)) return cached;
+        string path = $"{MaterialDir}/{name}.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat == null)
+        {
+            mat = new Material(Shader.Find("Standard"));
+            AssetDatabase.CreateAsset(mat, path);
+        }
+        mat.color = color;
+        mat.SetFloat("_Metallic", metallic);
+        mat.SetFloat("_Glossiness", smoothness);
+        EditorUtility.SetDirty(mat);
+        MaterialCache[name] = mat;
+        return mat;
+    }
+}

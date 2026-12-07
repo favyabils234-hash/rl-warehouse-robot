@@ -1,0 +1,12 @@
+PASS  4 areas exist in Play mode (found 4)
+INFO  WarehouseArea_0 at (0.00, 0.00, 0.00)
+INFO  WarehouseArea_1 at (50.00, 0.00, 0.00)
+INFO  WarehouseArea_2 at (100.00, 0.00, 0.00)
+INFO  WarehouseArea_3 at (150.00, 0.00, 0.00)
+PASS  closest two areas are 50.0 m apart (>= room width 24 m + ray length 12 m)
+PASS  every copy has its own 12 package slots
+PASS  slots belong to their own copy (no shared references between areas)
+PASS  no errors or exceptions from project / ML-Agents code during Play (0)
+INFO  1 error(s) from Unity's own editor Search indexer (not project code):
+      Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+RESULT: ALL CHECKS PASSED

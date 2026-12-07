@@ -13,3 +13,6 @@ Important design decisions, the alternatives considered, and why we chose what w
 | D7 | 2026-12-02 | Ray sensor `MaxRayDegrees = 360·R/(2R+1)` (171.43° for R = 10) | 180° | 180° makes the first and last rays point the same way (wasted ray). |
 | D8 | 2026-12-07 | Pin `setuptools==81.0.0` | Upgrade TensorBoard (impossible: needs protobuf ≥ 6) | Keeps TensorBoard 2.20 working (P3). |
 | D9 | 2026-12-07 | Unity project uses the default (built-in) render pipeline for now | Universal Render Pipeline (URP) | Simplest, works headless. To be revisited before visual polish (Stage 12), before many materials exist. |
+| D10 | 2026-12-07 | Generate the warehouse with an editor script (`WarehouseBuilder`) | Hand-placed scene | Reproducible; all dimensions in one file; reusable for Stage 8 layouts. |
+| D11 | 2026-12-07 | One box collider per rack (tag `Shelf`); visual parts have no colliders | Colliders on every board and box | 12 solid colliders per area instead of ~300; predictable shape for the ray sensor. |
+| D12 | 2026-12-07 | 2.5 m aisles, 12 fixed package slots, all checked reachable | Narrow aisles; free random package positions | A turning robot needs ≈1 m; fixed tested slots mean random choices can never create an impossible task. |
