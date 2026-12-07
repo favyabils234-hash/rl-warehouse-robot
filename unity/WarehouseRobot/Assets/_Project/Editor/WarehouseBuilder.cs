@@ -52,6 +52,9 @@ public static class WarehouseBuilder
     static readonly float[] RackBandZ = { 2.5f, -2.5f };         // 3 m cross-aisle between bands
 
     const float SlotOffsetFromRackFace = 0.7f;                   // package sits in the aisle, in front of a shelf face
+    const float PackageSize = 0.45f;
+    /// <summary>Radius of the pickup trigger around the package (m): the robot's front reaches it ~0.4 m before touching the box.</summary>
+    public const float PickupRadius = 0.6f;
     static readonly float[] StationX = { -8f, 0f, 8f };
     const float StationZ = 7.5f;
     static readonly string[] StationNames = { "A", "B", "C" };
@@ -198,18 +201,28 @@ public static class WarehouseBuilder
         return prefab;
     }
 
-    /// <summary>The package the robot must collect: a solid 0.45 m box, tag Package.</summary>
+    /// <summary>
+    /// The package the robot must collect: a solid 0.45 m box, tag Package, with a pickup trigger sphere
+    /// (Stage 5) on the Zones layer around it. Driving into the sphere collects the package.
+    /// </summary>
     static GameObject BuildPackagePrefab()
     {
         var package = GameObject.CreatePrimitive(PrimitiveType.Cube);
         package.name = "Package";
         package.tag = "Package";
-        package.transform.localScale = Vector3.one * 0.45f;
+        package.transform.localScale = Vector3.one * PackageSize;
         package.GetComponent<Renderer>().sharedMaterial = GetMaterial("Package", PackageTeal, 0f, 0.3f);
         // Two tape stripes so it reads as a parcel, not a plain cube (visual only).
         Material tape = GetMaterial("PackageTape", SafetyYellow, 0f, 0.4f);
         Visual(PrimitiveType.Cube, "Tape", package.transform, Vector3.zero, new Vector3(1.01f, 1.01f, 0.15f), tape);
         Visual(PrimitiveType.Cube, "Tape", package.transform, Vector3.zero, new Vector3(0.15f, 1.01f, 1.01f), tape);
+
+        var pickup = new GameObject("PickupZone") { layer = ZonesLayerIndex };
+        pickup.transform.SetParent(package.transform, false);
+        var sphere = pickup.AddComponent<SphereCollider>();
+        sphere.isTrigger = true;
+        sphere.radius = PickupRadius / PackageSize;   // the parent is scaled by PackageSize
+        pickup.AddComponent<TaskZone>().kind = TaskZone.Kind.Pickup;
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(package, PackagePrefabPath);
         Object.DestroyImmediate(package);
@@ -339,6 +352,7 @@ public static class WarehouseBuilder
         // Racks: 2 bands x 3 columns.
         var racks = new GameObject("Racks").transform;
         racks.SetParent(area.transform, false);
+        var rackObjects = new List<GameObject>();
         int rackIndex = 0;
         foreach (float z in RackBandZ)
             foreach (float x in RackColumnX)
@@ -346,6 +360,7 @@ public static class WarehouseBuilder
                 var rack = (GameObject)PrefabUtility.InstantiatePrefab(rackPrefab, racks);
                 rack.name = $"Rack_{rackIndex++}";
                 rack.transform.localPosition = new Vector3(x, 0f, z);
+                rackObjects.Add(rack);
                 AddSafetyOutline(area.transform, new Vector3(x, 0f, z), RackLength + 0.6f, RackDepth + 0.6f, SafetyYellow);
             }
 
@@ -363,11 +378,15 @@ public static class WarehouseBuilder
                     slots.Add(slot);
                 }
         areaComponent.packageSlots = slots.ToArray();
+        areaComponent.racks = rackObjects.ToArray();
 
-        // One package placed at slot 0 so the scene shows the task. Stage 5 moves it every episode.
+        // One package, shown at slot 0 in the editor. WarehouseArea moves it to a random slot every episode.
         var package = (GameObject)PrefabUtility.InstantiatePrefab(packagePrefab, area.transform);
-        package.transform.position = slots[0].position + Vector3.up * 0.225f;
+        package.transform.position = slots[0].position + Vector3.up * (PackageSize / 2f);
         areaComponent.package = package.transform;
+        areaComponent.packageLift = PackageSize / 2f;
+        areaComponent.packageHome = area.transform;
+        SetZoneArea(package.GetComponentInChildren<TaskZone>(), areaComponent);
 
         // Delivery stations A, B, C along the north wall.
         var stationsRoot = new GameObject("DeliveryStations").transform;
@@ -376,8 +395,10 @@ public static class WarehouseBuilder
         for (int i = 0; i < StationX.Length; i++)
             stations.Add(BuildStation(stationsRoot, i));
         areaComponent.deliveryStations = stations.ToArray();
+        areaComponent.stationPads = stations.Select(st => st.Find("Pad").GetComponent<Renderer>()).ToArray();
+        foreach (var st in stations) SetZoneArea(st.GetComponentInChildren<TaskZone>(), areaComponent);
 
-        // The robot: one per area, in the start zone facing north. Stage 5 randomises its start pose.
+        // The robot: one per area, in the start zone facing north. WarehouseAgent randomises its start pose every episode.
         var robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab, area.transform);
         robot.transform.localPosition = StartZoneCenter;
         robot.transform.localRotation = Quaternion.identity;
@@ -434,7 +455,7 @@ public static class WarehouseBuilder
 
     /// <summary>
     /// A delivery station: coloured floor pad, a sign on the wall, and a trigger volume on the
-    /// Zones layer (the trigger is used by the delivery logic in Stage 5).
+    /// Zones layer with a TaskZone marker (used by the delivery logic since Stage 5).
     /// </summary>
     static Transform BuildStation(Transform parent, int index)
     {
@@ -461,7 +482,18 @@ public static class WarehouseBuilder
         trigger.isTrigger = true;
         trigger.center = new Vector3(0f, 0.5f, 0f);
         trigger.size = new Vector3(2.4f, 1f, 1.9f);
+        var taskZone = zone.AddComponent<TaskZone>();   // Stage 5: delivery logic
+        taskZone.kind = TaskZone.Kind.Station;
+        taskZone.stationIndex = index;
         return station;
+    }
+
+    /// <summary>Ties a task zone to its area with a serialized reference (copy-safe, like the agent's area reference).</summary>
+    static void SetZoneArea(TaskZone zone, WarehouseArea area)
+    {
+        var so = new SerializedObject(zone);
+        so.FindProperty("area").objectReferenceValue = area;
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     // ---------- Floor markings (visual only, no colliders) ----------

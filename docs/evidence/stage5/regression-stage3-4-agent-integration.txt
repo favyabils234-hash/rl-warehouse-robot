@@ -1,0 +1,65 @@
+PASS  4 areas and 4 agents in Play mode (areas 4, agents 4)
+INFO  WarehouseArea_0: behavior 'WarehouseRobot?team=0', obs 8, continuous 3, discrete branches 0, type Default, heuristic mode True, MaxStep 2000, decision period 5
+PASS  WarehouseArea_0: Behavior Name = 'WarehouseRobot'
+PASS  WarehouseArea_0: 3 continuous and 0 discrete actions
+PASS  WarehouseArea_0: vector observation size 8
+PASS  WarehouseArea_0: agent's area reference is its own parent area
+PASS  WarehouseArea_0: robot stands inside its own area
+INFO  WarehouseArea_1: behavior 'WarehouseRobot?team=0', obs 8, continuous 3, discrete branches 0, type Default, heuristic mode True, MaxStep 2000, decision period 5
+PASS  WarehouseArea_1: Behavior Name = 'WarehouseRobot'
+PASS  WarehouseArea_1: 3 continuous and 0 discrete actions
+PASS  WarehouseArea_1: vector observation size 8
+PASS  WarehouseArea_1: agent's area reference is its own parent area
+PASS  WarehouseArea_1: robot stands inside its own area
+INFO  WarehouseArea_2: behavior 'WarehouseRobot?team=0', obs 8, continuous 3, discrete branches 0, type Default, heuristic mode True, MaxStep 2000, decision period 5
+PASS  WarehouseArea_2: Behavior Name = 'WarehouseRobot'
+PASS  WarehouseArea_2: 3 continuous and 0 discrete actions
+PASS  WarehouseArea_2: vector observation size 8
+PASS  WarehouseArea_2: agent's area reference is its own parent area
+PASS  WarehouseArea_2: robot stands inside its own area
+INFO  WarehouseArea_3: behavior 'WarehouseRobot?team=0', obs 8, continuous 3, discrete branches 0, type Default, heuristic mode True, MaxStep 2000, decision period 5
+PASS  WarehouseArea_3: Behavior Name = 'WarehouseRobot'
+PASS  WarehouseArea_3: 3 continuous and 0 discrete actions
+PASS  WarehouseArea_3: vector observation size 8
+PASS  WarehouseArea_3: agent's area reference is its own parent area
+PASS  WarehouseArea_3: robot stands inside its own area
+PASS  every agent has a different area (no shared references)
+PASS  every agent has a different robot
+PASS  all agents share one behavior -> one policy
+PASS  Heuristic() with no keys pressed returns (0, 0, 0)
+PASS  WarehouseArea_0: action (1.00, 0.00, 0.00) -> RobotMover.Command (1.00, 0.00, 0.00) (index 0 forward, 1 strafe, 2 turn)
+PASS  WarehouseArea_1: action (0.00, 1.00, 0.00) -> RobotMover.Command (0.00, 1.00, 0.00) (index 0 forward, 1 strafe, 2 turn)
+PASS  WarehouseArea_2: action (0.00, 0.00, 1.00) -> RobotMover.Command (0.00, 0.00, 1.00) (index 0 forward, 1 strafe, 2 turn)
+PASS  WarehouseArea_3: action (0.00, 0.00, 0.00) -> RobotMover.Command (0.00, 0.00, 0.00) (index 0 forward, 1 strafe, 2 turn)
+PASS  WarehouseArea_0: CollectObservations wrote 8 values (expected 8)
+--- WarehouseArea_0 command (1.00, 0.00, 0.00): moved (right 0.00, fwd 1.96) m, yaw 0.0 deg, observations (0.000, 1.000, 0.000)
+PASS  WarehouseArea_0: forward action drove the robot forward only
+PASS  WarehouseArea_0: observation shows full forward speed (0, 1, 0)
+PASS  WarehouseArea_1: CollectObservations wrote 8 values (expected 8)
+--- WarehouseArea_1 command (0.00, 1.00, 0.00): moved (right 1.30, fwd 0.00) m, yaw 0.0 deg, observations (1.000, 0.000, 0.000)
+PASS  WarehouseArea_1: strafe action moved the robot right only
+PASS  WarehouseArea_1: observation shows full sideways speed (1, 0, 0)
+PASS  WarehouseArea_2: CollectObservations wrote 8 values (expected 8)
+--- WarehouseArea_2 command (0.00, 0.00, 1.00): moved (right 0.00, fwd 0.00) m, yaw 103.7 deg, observations (0.000, 0.000, 0.999)
+PASS  WarehouseArea_2: turn action rotated the robot on the spot
+PASS  WarehouseArea_2: observation shows full turn rate (0, 0, 1)
+PASS  WarehouseArea_3: CollectObservations wrote 8 values (expected 8)
+--- WarehouseArea_3 command (0.00, 0.00, 0.00): moved (right 0.00, fwd 0.00) m, yaw 0.0 deg, observations (0.000, 0.000, 0.000)
+PASS  WarehouseArea_3: robot with no command stayed still while the other three moved (no cross-area interference)
+PASS  WarehouseArea_3: motion observation is (0, 0, 0)
+INFO  WarehouseArea_3 vector observations: [0.000, -0.556, 0.831, 0.449, 0.000, 0.000, 0.000, 0.963]; expected goal dir (-0.556, 0.831), distance 0.449, time left 0.963
+PASS  WarehouseArea_3: carrying flag = 0 (package not collected yet)
+PASS  WarehouseArea_3: goal direction matches the package's position
+PASS  WarehouseArea_3: goal distance 13.48 m matches geometry
+PASS  WarehouseArea_3: time-remaining = 0.963
+PASS  WarehouseArea_3: all vector observations within [-1, 1]
+PASS  WarehouseArea_0: EndEpisode counted one completed episode (1)
+PASS  WarehouseArea_0: robot reset to ITS OWN start zone (distance 0.0000 m)
+PASS  WarehouseArea_0: commands and velocity cleared on reset
+PASS  other agents were not reset or moved by agent 0's episode end
+INFO  agent 3 MaxStep set to 125 (StepCount 75) for the step-limit test
+PASS  WarehouseArea_3: step limit ended the episode automatically (completed 1, StepCount now 25)
+PASS  agents 1 and 2 were unaffected by agent 3's step limit
+PASS  no errors from project / ML-Agents code (0)
+INFO  0 error(s) from Unity's own editor Search indexer (not project code, problem P5)
+RESULT: ALL CHECKS PASSED

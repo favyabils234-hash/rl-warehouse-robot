@@ -2,14 +2,14 @@
 
 Status: **P** planned · **I** implemented · **T** tested · **E** evidence collected. Updated at the end of every stage.
 
-Last update: Stage 4 (2026-12-07).
+Last update: Stage 5 (2026-12-07).
 
 | # | Criterion | Implementation | Test | Evidence | P | I | T | E |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 3D environment | Warehouse: walls, floor markings, shelf racks, packages, zones, robot, pallets, patrol robots; Demo scene | Play mode with no errors; inspect from 4 angles | Screenshots, video | ✅ | ◐ | ◐ | ◐ |
-| 2 | Complexity | Two-phase task, 3 stations, 3 layouts + 1 held back, obstacles, moving robots, 5 levels | Per-level evaluation; held-back layout | Level table, evaluation CSVs | ✅ | ◐ | ◐ | ☐ |
+| 2 | Complexity | Two-phase task, 3 stations, 3 layouts + 1 held back, obstacles, moving robots, 5 levels | Per-level evaluation; held-back layout | Level table, evaluation CSVs | ✅ | ◐ | ◐ | ◐ |
 | 3 | Parallel environments | `AreaGridSpawner` via `--num-areas`; `--num-envs` with a build | Benchmark; per-area episode logs | Benchmark table, screenshots, logs | ✅ | ◐ | ◐ | ◐ |
-| 4 | Moving + random components | Patrol robots; random start, package, station, obstacles, layout | 500-episode reset test | Reset log, screenshot grid | ✅ | ☐ | ☐ | ☐ |
+| 4 | Moving + random components | Patrol robots; random start, package, station, obstacles, layout | 500-episode reset test | Reset log, screenshot grid | ✅ | ◐ | ◐ | ◐ |
 | 5 | Sensors | 21-ray 360° `RayPerceptionSensor3D`, 5 tags, 2 stacked frames | Coverage test, observation size check | Ray screenshots, coverage table | ✅ | ✅ | ✅ | ✅ |
 | 6 | Continuous actions | 3 continuous / 0 discrete | Behaviour Parameters, logged actions | Inspector screenshot | ✅ | ✅ | ✅ | ◐ |
 | 7 | 3+ action dimensions | Forward, strafe, rotate → Rigidbody | Keyboard test isolating each action | Clip, notes | ✅ | ✅ | ✅ | ◐ |
@@ -33,3 +33,6 @@ Last update: Stage 4 (2026-12-07).
 - **3 (Stage 3):** one shared `WarehouseRobot` policy trained (integration only, no rewards) from 4 areas in one build process (`--num-areas 4`) and from 2 processes × 2 areas (`--num-envs 2`); each agent tied to its own area, no cross-area interference (45/45 checks). Benchmark is Stage 6.
 - **8 (Stage 3):** warehouse runs log the standard PPO graphs plus custom `Robot/PathLength` and `Areas/Count` (`docs/evidence/stage3/tensorboard-scalars-*.txt`). Rewards are 0 by design until Stage 5.
 - **5 (Stage 4):** ray sensor implemented and tested (`SensorTests`: 21 evenly spaced rays, 147 × 2 = 294 values + 8 vector = 302; probe distances match geometry; coverage: patrol-robot proxy 4.5 m, pallet proxy 6.0 m, package 3.0 m from every angle). Trainer-exported ONNX inputs [batch, 294] and [batch, 8]. Ray screenshots and coverage table in `docs/evidence/stage4/`. To be re-checked with the real pallets (Stage 8) and patrol robots (Stage 9).
+- **2 (Stage 5):** two-phase task works end to end: random package (12 slots) and station (3), collect then deliver, levels 0–2 (open room / racks). Scripted honest routes delivered 32/32 episodes; exploit tests in `docs/evidence/stage5/`.
+- **4 (Stage 5):** random start position and heading, package slot and station every episode; 2400-reset test: 0 bad resets, even spread, seed-reproducible. Obstacles, layouts and patrol robots still to come (Stages 8–9).
+- **8 (Stage 5):** 11 custom `Warehouse/*` statistics (success, pickup, collision, no-progress, timeout, out-of-bounds rates, wrong-station visits, path length, shaping reward, level, completion time) confirmed in TensorBoard event files of two trainer runs (`docs/evidence/stage5/tensorboard-*.txt`).

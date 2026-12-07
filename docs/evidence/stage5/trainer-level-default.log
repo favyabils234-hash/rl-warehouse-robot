@@ -1,0 +1,77 @@
+
+            ┐  ╖
+        ╓╖╬│╡  ││╬╖╖
+    ╓╖╬│││││┘  ╬│││││╬╖
+ ╖╬│││││╬╜        ╙╬│││││╖╖                               ╗╗╗
+ ╬╬╬╬╖││╦╖        ╖╬││╗╣╣╣╬      ╟╣╣╬    ╟╣╣╣             ╜╜╜  ╟╣╣
+ ╬╬╬╬╬╬╬╬╖│╬╖╖╓╬╪│╓╣╣╣╣╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╒╣╣╖╗╣╣╣╗   ╣╣╣ ╣╣╣╣╣╣ ╟╣╣╖   ╣╣╣
+ ╬╬╬╬┐  ╙╬╬╬╬│╓╣╣╣╝╜  ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╣╙ ╙╣╣╣  ╣╣╣ ╙╟╣╣╜╙  ╫╣╣  ╟╣╣
+ ╬╬╬╬┐     ╙╬╬╣╣      ╫╣╣╣╬      ╟╣╣╬    ╟╣╣╣ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣     ╣╣╣┌╣╣╜
+ ╬╬╬╜       ╬╬╣╣      ╙╝╣╣╬      ╙╣╣╣╗╖╓╗╣╣╣╜ ╟╣╣╬   ╣╣╣  ╣╣╣  ╟╣╣╦╓    ╣╣╣╣╣
+ ╙   ╓╦╖    ╬╬╣╣   ╓╗╗╖            ╙╝╣╣╣╣╝╜   ╘╝╝╜   ╝╝╝  ╝╝╝   ╙╣╣╣    ╟╣╣╣
+   ╩╬╬╬╬╬╬╦╦╬╬╣╣╗╣╣╣╣╣╣╣╝                                             ╫╣╣╣╣
+      ╙╬╬╬╬╬╬╬╣╣╣╣╣╣╝╜
+          ╙╬╬╬╣╣╣╜
+             ╙
+        
+ Version information:
+  ml-agents: 1.2.0.dev0,
+  ml-agents-envs: 1.2.0.dev0,
+  Communicator API: 1.5.0,
+  PyTorch: 2.2.2
+[INFO] Connected to Unity environment with package version 4.2.0 and communication version 1.5.0
+[INFO] Connected new brain: WarehouseRobot?team=0
+[INFO] Hyperparameters for behavior name WarehouseRobot: 
+	trainer_type:	ppo
+	hyperparameters:	
+	  batch_size:	256
+	  buffer_size:	2560
+	  learning_rate:	0.0003
+	  beta:	0.005
+	  epsilon:	0.2
+	  lambd:	0.95
+	  num_epoch:	3
+	  shared_critic:	False
+	  learning_rate_schedule:	linear
+	  beta_schedule:	linear
+	  epsilon_schedule:	linear
+	checkpoint_interval:	15000
+	network_settings:	
+	  normalize:	True
+	  hidden_units:	64
+	  num_layers:	2
+	  vis_encode_type:	simple
+	  memory:	None
+	  goal_conditioning_type:	hyper
+	  deterministic:	False
+	reward_signals:	
+	  extrinsic:	
+	    gamma:	0.99
+	    strength:	1.0
+	    network_settings:	
+	      normalize:	False
+	      hidden_units:	128
+	      num_layers:	2
+	      vis_encode_type:	simple
+	      memory:	None
+	      goal_conditioning_type:	hyper
+	      deterministic:	False
+	init_path:	None
+	keep_checkpoints:	5
+	even_checkpoints:	False
+	max_steps:	30000
+	time_horizon:	64
+	summary_freq:	5000
+	threaded:	False
+	self_play:	None
+	behavioral_cloning:	None
+[INFO] WarehouseRobot. Step: 5000. Time Elapsed: 14.643 s. Mean Reward: -0.688. Std of Reward: 0.060. Training.
+[INFO] WarehouseRobot. Step: 10000. Time Elapsed: 25.226 s. Mean Reward: -0.680. Std of Reward: 0.061. Training.
+[INFO] WarehouseRobot. Step: 15000. Time Elapsed: 35.979 s. Mean Reward: -0.729. Std of Reward: 0.097. Training.
+[INFO] Exported results/S5_integration_areas4/WarehouseRobot/WarehouseRobot-14990.onnx
+[INFO] WarehouseRobot. Step: 20000. Time Elapsed: 47.006 s. Mean Reward: -0.732. Std of Reward: 0.101. Training.
+[INFO] WarehouseRobot. Step: 25000. Time Elapsed: 57.529 s. Mean Reward: -0.738. Std of Reward: 0.107. Training.
+[INFO] WarehouseRobot. Step: 30000. Time Elapsed: 68.203 s. Mean Reward: -0.742. Std of Reward: 0.117. Training.
+[INFO] Exported results/S5_integration_areas4/WarehouseRobot/WarehouseRobot-29954.onnx
+[INFO] Exported results/S5_integration_areas4/WarehouseRobot/WarehouseRobot-30018.onnx
+[INFO] Copied results/S5_integration_areas4/WarehouseRobot/WarehouseRobot-30018.onnx to results/S5_integration_areas4/WarehouseRobot.onnx.

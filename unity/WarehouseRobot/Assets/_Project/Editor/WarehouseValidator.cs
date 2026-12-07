@@ -73,8 +73,13 @@ public static class WarehouseValidator
                                         && !WarehouseBuilder.DetectableTags.Contains(c.tag)).ToList();
         Check(untagged.Count == 0, $"all {solid.Count} solid colliders are Floor, Robot or a sensor tag ({untagged.Count} untagged: {string.Join(", ", untagged.Select(c => c.name))})");
         var triggers = root.GetComponentsInChildren<Collider>().Where(c => c.isTrigger).ToList();
-        Check(triggers.Count == 3 && triggers.All(c => c.gameObject.layer == WarehouseBuilder.ZonesLayerIndex),
-              $"3 station triggers, all on the Zones layer (found {triggers.Count})");
+        // Since Stage 5: 3 station triggers + 1 pickup trigger around the package, each marked with a TaskZone.
+        Check(triggers.All(c => c.gameObject.layer == WarehouseBuilder.ZonesLayerIndex),
+              $"all {triggers.Count} triggers on the Zones layer (ignored by the ray sensor)");
+        var zones = triggers.Select(c => c.GetComponent<TaskZone>()).ToList();
+        Check(triggers.Count == 4 && zones.Count(z => z != null && z.kind == TaskZone.Kind.Station) == 3
+                                  && zones.Count(z => z != null && z.kind == TaskZone.Kind.Pickup) == 1,
+              $"3 station triggers + 1 pickup trigger, each with a TaskZone (found {triggers.Count} triggers)");
 
         // Renderer count (performance note, not a pass/fail).
         int renderers = root.GetComponentsInChildren<Renderer>().Length;

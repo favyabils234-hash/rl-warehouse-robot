@@ -20,6 +20,9 @@ using UnityEngine;
 ///      moves only that agent's robot (each area gets a different command; area 3 gets none).
 ///   4. Observations report the robot's own motion.
 ///   5. EndEpisode and the MaxStep limit reset only the agent concerned, to its own start zone.
+/// Since Stage 5 episodes start from random tasks; this test pins every agent to the Stage 3 pose
+/// (start-zone centre, facing north, package on slot 0) through the TaskSource hook, so its
+/// movement checks stay deterministic. Rewards and random tasks are tested in TaskRewardTests.
 /// Writes docs/evidence/stage3/agent-integration-test.txt and exits 0 (all pass) or 1.
 /// </summary>
 public static class AgentIntegrationTests
@@ -51,6 +54,7 @@ public static class AgentIntegrationTests
         static WarehouseAgent[] agents;
         static Vector3[] startPos;
         static float[] startYaw;
+        static int[] baseEpisodes;   // completed episodes after the agents were pinned to the fixed task
         static readonly Vector3[] Commands =
         {
             new Vector3(1f, 0f, 0f),   // area 0: forward
@@ -85,13 +89,15 @@ public static class AgentIntegrationTests
             switch (phase)
             {
                 case 0: if (t > 1f) { Configuration(); Next(); } break;
+                // Let one decision pass after the restart, then stop automatic decisions.
+                case 1: if (t > 0.3f) { StopDecisions(); Next(); } break;
                 // Wait a few physics steps: an action already queued by the DecisionRequester before it was
-                // disabled is still executed once, and would overwrite the test commands.
-                case 1: if (t > 0.2f) { SendCommands(); Next(); } break;
+                // destroyed is still executed once, and would overwrite the test commands.
+                case 2: if (t > 0.2f) { SendCommands(); Next(); } break;
                 // 1 s: the forward robot covers ~2 m; the middle rack face is 3.5 m ahead of the start zone.
-                case 2: if (t > 1.0f) { MovementAndIsolation(); Next(); } break;
-                case 3: EpisodeReset(); Next(); break;
-                case 4: if (t > 1.5f) { MaxStepReset(); Finish(); } break;
+                case 3: if (t > 1.0f) { MovementAndIsolation(); Next(); } break;
+                case 4: EpisodeReset(); Next(); break;
+                case 5: if (t > 1.5f) { MaxStepReset(); Finish(); } break;
             }
         }
 
@@ -128,6 +134,22 @@ public static class AgentIntegrationTests
             agents[0].Heuristic(heur);
             Check(heur.ContinuousActions.Array.All(v => v == 0f), "Heuristic() with no keys pressed returns (0, 0, 0)");
 
+            // Pin every agent to the fixed Stage 3 task and restart its episode from it. This is done while the
+            // Decision Requesters still exist: the next decision clears ML-Agents' internal "done" flag, without
+            // which a later EndEpisode would reset the agent but not count the episode.
+            foreach (var a in agents)
+            {
+                a.TaskSource = ag => new WarehouseArea.EpisodeTask
+                {
+                    level = 2, startLocal = ag.Area.startZoneCenter, startYaw = 0f, packageSlot = 0, station = 0,
+                };
+                a.EndEpisode();
+            }
+            baseEpisodes = agents.Select(a => a.CompletedEpisodes).ToArray();
+        }
+
+        static void StopDecisions()
+        {
             // Stop automatic decisions so the test's actions are not replaced by heuristic (keyboard) ones.
             // Disabling is not enough: in ML-Agents 4.2.0 DecisionRequester subscribes to Academy.AgentPreStep
             // in Awake and only unsubscribes in OnDestroy, so it must be destroyed.
@@ -191,11 +213,11 @@ public static class AgentIntegrationTests
             agents[0].EndEpisode();
             var a0 = agents[0];
             float distToOwnStart = Vector3.Distance(a0.transform.position, a0.Area.StartZoneWorldCenter);
-            Check(a0.CompletedEpisodes == 1, $"{a0.Area.name}: EndEpisode counted one completed episode ({a0.CompletedEpisodes})");
+            Check(a0.CompletedEpisodes == baseEpisodes[0] + 1, $"{a0.Area.name}: EndEpisode counted one completed episode ({a0.CompletedEpisodes - baseEpisodes[0]})");
             Check(distToOwnStart < 0.001f, $"{a0.Area.name}: robot reset to ITS OWN start zone (distance {distToOwnStart:F4} m)");
             Check(a0.GetComponent<RobotMover>().Command == Vector3.zero && a0.GetComponent<Rigidbody>().linearVelocity.magnitude < 1e-4f,
                   $"{a0.Area.name}: commands and velocity cleared on reset");
-            Check(agents.Skip(1).All(a => a.CompletedEpisodes == 0) && agents[1].transform.position == before1,
+            Check(Enumerable.Range(1, Areas - 1).All(i => agents[i].CompletedEpisodes == baseEpisodes[i]) && agents[1].transform.position == before1,
                   "other agents were not reset or moved by agent 0's episode end");
 
             // Prepare the MaxStep test: agent 3 gets a limit 50 steps (1 s) from now.
@@ -207,9 +229,9 @@ public static class AgentIntegrationTests
         static void MaxStepReset()
         {
             var a3 = agents[3];
-            Check(a3.CompletedEpisodes == 1 && a3.StepCount < 50,
-                  $"{a3.Area.name}: step limit ended the episode automatically (completed {a3.CompletedEpisodes}, StepCount now {a3.StepCount})");
-            Check(agents[1].CompletedEpisodes == 0 && agents[2].CompletedEpisodes == 0, "agents 1 and 2 were unaffected by agent 3's step limit");
+            Check(a3.CompletedEpisodes == baseEpisodes[3] + 1 && a3.StepCount < 50,
+                  $"{a3.Area.name}: step limit ended the episode automatically (completed {a3.CompletedEpisodes - baseEpisodes[3]}, StepCount now {a3.StepCount})");
+            Check(agents[1].CompletedEpisodes == baseEpisodes[1] && agents[2].CompletedEpisodes == baseEpisodes[2], "agents 1 and 2 were unaffected by agent 3's step limit");
         }
 
         /// <summary>
@@ -225,7 +247,7 @@ public static class AgentIntegrationTests
             float time = 1f - (float)agent.StepCount / agent.MaxStep;
             Report.AppendLine($"INFO  {agent.Area.name} vector observations: [{string.Join(", ", o.Select(v => v.ToString("F3")))}]; " +
                               $"expected goal dir ({dir.x:F3}, {dir.z:F3}), distance {dist:F3}, time left {time:F3}");
-            Check(o[0] == 0f, $"{agent.Area.name}: carrying flag = 0 (no pickup logic until Stage 5)");
+            Check(o[0] == 0f, $"{agent.Area.name}: carrying flag = 0 (package not collected yet)");
             Check(Mathf.Abs(o[1] - dir.x) < 0.01f && Mathf.Abs(o[2] - dir.z) < 0.01f, $"{agent.Area.name}: goal direction matches the package's position");
             Check(Mathf.Abs(o[3] - dist) < 0.01f, $"{agent.Area.name}: goal distance {o[3] * WarehouseAgent.GoalDistanceScale:F2} m matches geometry");
             Check(o[7] > 0f && o[7] <= 1f && Mathf.Abs(o[7] - time) < 0.01f, $"{agent.Area.name}: time-remaining = {o[7]:F3}");
