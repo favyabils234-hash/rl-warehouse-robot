@@ -2,43 +2,60 @@
 
 University of Debrecen, Introduction to Reinforcement Learning. Individual project.
 
-A robot in a 3D Unity warehouse learns, through reinforcement learning (PPO, Unity ML-Agents), to find an assigned package, collect it and deliver it to the assigned station while avoiding shelves, static obstacles and moving robots.
+A robot in a 3D Unity warehouse learns with reinforcement learning (PPO, Unity ML-Agents 4.2.0) to **drive to a package, collect it and deliver it to the assigned station**, without hitting walls, shelves or pallets. The package place, the station, the start and the pallets are random in every episode.
 
-> **Status: Stage 7 complete (first training: own PPO configuration with every value explained; the robot learned level 0 from scratch in ≈ 0.3 M steps and delivers in 200/200 fixed open-room evaluation tasks; with racks it still fails, which is Stage 8).** Stage 6 set the parallel setting (6 processes × 8 areas). This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
+![Warehouse room](docs/evidence/warehouse-room.png)
 
-![Warehouse area](docs/evidence/stage1/stage1-overview.png)
+The code follows the professor's examples:
+- `10-Continuous`: agent structure, continuous actions, rewards, YAML
+- `08 - RayPerceptionSensor`: ray sensor, random spawner
+- `TrainingDocs.pdf`: training and TensorBoard commands
 
-## Planned design (summary)
-- **Actions:** 3 continuous values in [-1, 1]: forward/back, strafe left/right, rotate.
-- **Sensors:** `RayPerceptionSensor3D`, 21 rays over 360°, plus 8 numeric observations (carrying flag, goal direction and distance, own velocity, time left).
-- **Task:** two phases (collect → deliver) with random packages, stations, obstacles, layouts and moving robots, introduced progressively over 5 levels.
-- **Parallel training:** several independent warehouse areas per Unity process (`--num-areas`) and several processes (`--num-envs`).
-- **Experiments:** baseline PPO configuration (E0) vs. learning rate (E1), batch size (E2) and network size (E3), compared in TensorBoard and by delivery success, collisions and completion time.
+How the project was built, stage by stage, and what was simplified and why: **[docs/STAGES.md](docs/STAGES.md)**. Defence preparation: [docs/defence-guide.md](docs/defence-guide.md).
+
+## Results
+_Results are added after training._
+
+## Grade 5 verification (rubric `rl.pdf`)
+| # | Rubric point (`rl.pdf`) | How this project meets it | Evidence (tested) |
+|---|---|---|---|
+| 1 | Detailed 3D environment | Warehouse room built from code: walls, safety markings, 6 shelf racks with boxes, 3 coloured stations, start zone, package, pallets, robot | `docs/evidence/warehouse-room.png`, demo video |
+| 2 | Complex task | Two phases (collect, then deliver to the assigned 1 of 3 stations), 12 package places, obstacles, crash = failure, 40 s limit | Evaluation: success / collision / timeout rates |
+| 3 | Parallel environments | 8 room copies in the scene × 6 processes (`--num-envs 6`) = 48 robots, one shared policy | `ProjectChecks` section 1; training log (6 environments); `warehouse-8-rooms.png` |
+| 4 | Moving components ("moving or random") | Random every episode: start position and heading, package place (12), station (3), pallets (4 of 8 spots, 70 combinations) | `ProjectChecks` section 3 (1000 resets) |
+| 5 | Sensors (+ hard-coded inputs allowed) | `RayPerceptionSensor3D`: 21 rays, 4 tags; plus 5 numbers (carrying, goal direction, speed) | `ProjectChecks` section 1 |
+| 6 | Continuous actions | 3 continuous, 0 discrete (`ActionSpec.MakeContinuous(3)`) | `ProjectChecks` section 1; trained model output |
+| 7 | At least 3 action dimensions | forward/back, sideways, turn | `ProjectChecks` section 1; demo video |
+| 8 | TensorBoard | Standard PPO graphs + `Warehouse/Success`, `Warehouse/Collision`, curriculum lesson | `docs/evidence/tensorboard/` (screenshots, charts, CSV) |
+| 9 | Own YAML configuration | `config/experiments/E0_baseline.yaml`, course layout, every value explained | `docs/ppo-params.md`; `results/*/configuration.yaml` |
+| 10 | Hyperparameter experiments compared in TensorBoard | E0 baseline, E1 learning rate 1e-4, E2 3 layers (network size); same seed and curriculum | Comparison charts and evaluation table above |
+| 11 | Team size (smaller is better) | Individual project (team of 1); own code in the course structure; defence guide with code walkthrough and the 15 sample questions | `docs/defence-guide.md`, git history (one author) |
+| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (13 commits so far) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
 
 ## Repository layout
 | Path | Contents |
 |---|---|
-| `unity/WarehouseRobot/` | Unity 6000.6.3f1 project |
-| `config/` | PPO training configurations (YAML) |
-| `results/` | ML-Agents output per run: `configuration.yaml`, TensorBoard event files, run logs, final model |
-| `evaluation/` | Evaluation results (CSV) |
-| `docs/` | Setup, decisions, problems, rubric compliance, evidence |
-| `env/` | Pinned Python versions |
-| `tools/` | Helper scripts: `benchmark_parallel.py`, `summarize_benchmark.py` (Stage 6), `export_tensorboard.py` (Stage 7) |
+| `unity/WarehouseRobot/Assets/_Project/Scripts/` | `Agent/WarehouseAgent.cs` (the agent), `Environment/WarehouseArea.cs` (randomisation), `Demo/DemoCapture.cs` (video) |
+| `unity/WarehouseRobot/Assets/_Project/Editor/` | `WarehouseBuilder` (builds the scene), `WarehousePlayerBuilder` (training app), `ProjectChecks` (automatic checks), `EvaluateModel` (evaluation + video) |
+| `config/experiments/` | The three PPO configurations E0, E1, E2 |
+| `results/` | ML-Agents output per run: TensorBoard files, `configuration.yaml`, checkpoints, final `.onnx` model (`S*` = runs of the first project version) |
+| `evaluation/` | Evaluation results and the demo video (`archive/` = first project version) |
+| `docs/` | Stages, PPO values, defence guide, decision and problem logs, evidence (`archive/` = first version's documents) |
+| `tools/export_tensorboard.py` | Exports TensorBoard data to CSV and SVG charts |
 
-## Parallel training (Stage 6)
-Every training run uses 6 headless Unity processes with 8 warehouse areas each (48 robots, one shared policy). Measured: 2 727 steps/s, 7.2× a single area ([benchmark](docs/stages/stage-06-parallel-benchmark.md)).
+## How to run
+Setup (exact versions): [docs/setup.md](docs/setup.md).
 ```bash
 conda activate mlagents
-mlagents-learn <config>.yaml --env builds/warehouse/WarehouseTraining.app \
-  --num-envs 6 --num-areas 8 --no-graphics --run-id <run-id> --seed <seed>
-```
-
-## Setup
-See [`docs/setup.md`](docs/setup.md) for the verified versions and step-by-step installation.
-
-## TensorBoard
-```bash
-conda activate mlagents
+# 1. Build the scene and the training app (or use the Unity menu "RL Warehouse")
+Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod WarehouseBuilder.BuildAllBatch
+Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod WarehousePlayerBuilder.BuildTrainingPlayerBatch
+# 2. Automatic checks -> docs/evidence/checks.txt
+Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod ProjectChecks.RunBatch
+# 3. Train (course command + parallel environments)
+mlagents-learn config/experiments/E0_baseline.yaml --env builds/warehouse/WarehouseTraining.app --run-id E0_baseline --num-envs 6 --no-graphics --seed 1
 tensorboard --logdir results
+# 4. Evaluate a model (and record a video with -evalVideo evaluation/demo/demo.mp4)
+Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod EvaluateModel.RunBatch -evalModel results/E0_baseline/WarehouseRobot.onnx -evalName E0_baseline
 ```
+You can also open `Scenes/Training.unity` in the Unity Editor and press Play with Behavior Type "Heuristic Only" to drive the robot with W/S, A/D, Q/E.

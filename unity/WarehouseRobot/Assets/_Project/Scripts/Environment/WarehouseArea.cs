@@ -4,10 +4,12 @@ using UnityEngine;
 // course example "08 - RayPerceptionSensor" randomises where the balls appear:
 //   - the package goes to a random one of 12 shelf slots,
 //   - a random delivery station (A, B or C) is assigned,
-//   - a random set of pallets (obstacles) is placed on predefined floor spots.
+//   - a random set of pallets (obstacles) is placed on predefined floor spots,
+//   - the racks are shown or hidden (curriculum: the first lesson is an open room).
 // The training scene holds several copies of this room, which all train at the same time.
 public class WarehouseArea : MonoBehaviour
 {
+    public GameObject racks;             // parent of the 6 shelf racks
     public Transform package;            // the package to collect
     public Transform[] packageSlots;     // 12 places in front of the shelves
     public Transform[] stations;         // delivery stations A, B, C
@@ -20,8 +22,10 @@ public class WarehouseArea : MonoBehaviour
     public int targetStation;            // 0 = A, 1 = B, 2 = C
     public Transform TargetStation => stations[targetStation];
 
-    public void ResetArea(int palletCount)
+    public void ResetArea(bool showRacks, int palletCount)
     {
+        racks.SetActive(showRacks);
+
         // 1. Package back on a random shelf slot
         package.SetParent(transform);
         Transform slot = packageSlots[Random.Range(0, packageSlots.Length)];

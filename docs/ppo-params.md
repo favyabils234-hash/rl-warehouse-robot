@@ -1,38 +1,50 @@
-# PPO configuration: every value explained (criterion 9)
+# PPO configuration: every value explained (rubric point 9)
 
-File: [`config/E0_baseline_draft.yaml`](../config/E0_baseline_draft.yaml). It is a draft until Stage 10, when it is frozen as `config/E0_baseline.yaml` before experiments E1–E3 start. The Stage 7 pilot runs (`config/stage7/`) use exactly these hyperparameters; only `max_steps` and the level differ.
+File: [`config/experiments/E0_baseline.yaml`](../config/experiments/E0_baseline.yaml). It has the same layout as the course's `10-Continuous/config.yaml` (`behaviors → WarehouseRobot → trainer_type / hyperparameters / network_settings / reward_signals`). The two variations, `E1_lr_1e-4.yaml` and `E2_layers_3.yaml`, each change exactly one line.
 
-Field names and defaults were checked against the ML-Agents `release/4.2.0` trainer source installed in this project.
-
-## What PPO does with these settings (one paragraph)
-48 robots (6 Unity processes × 8 areas) all use the same policy network. Each robot's experience is cut into pieces of `time_horizon` steps and added to one shared buffer. When the buffer holds `buffer_size` steps, PPO computes advantages with GAE (`gamma`, `lambd`), then makes `num_epoch` passes over the buffer in mini-batches of `batch_size`. Each gradient step is limited by the clip range `epsilon` and pushed towards exploration by the entropy bonus `beta`. The buffer is then emptied and collection continues with the updated policy.
+## What PPO does with these settings
+All 48 robots (6 Unity processes × 8 rooms) share one policy network. Their experience goes into one buffer. When it holds `buffer_size` steps, PPO:
+1. computes the advantages (GAE, using `gamma` and `lambd`);
+2. makes `num_epoch` passes over the buffer in mini-batches of `batch_size`;
+3. limits each update with the clip range `epsilon`, and adds the entropy bonus `beta` so the robot keeps exploring;
+4. empties the buffer (PPO is on-policy).
 
 ## Values
-| Parameter | Value | ML-Agents default | Why this value for this task |
+| Parameter | E0 value | Course config (10-Continuous) | Why this value |
 |---|---|---|---|
-| `trainer_type` | `ppo` | `ppo` | The course algorithm; on-policy and stable with continuous actions. |
-| `batch_size` | 1024 | 1024 | Continuous actions give noisy gradients; large mini-batches average the noise out. The ML-Agents guide recommends 512–5120 for continuous actions. |
-| `buffer_size` | 10 240 | 10 240 | 10 mini-batches per update. With 48 robots at ≈ 2 500 steps/s the buffer fills in about 4 s, so updates are frequent but each one uses many episodes from different areas and tasks. |
-| `learning_rate` | 3e-4, `linear` schedule | 3e-4, linear | A well-tested middle value for Adam with PPO. The linear decay to 0 at `max_steps` makes late updates smaller, which steadies the final policy. Tested in E1 (1e-3). |
-| `beta` | 5e-3 (decays linearly) | 5e-3 | Entropy bonus: keeps the action distribution wide early so the robot tries turning, strafing and driving before settling on a strategy. Checked via the `Policy/Entropy` graph, which should fall slowly, not collapse. |
-| `epsilon` | 0.2 (decays linearly) | 0.2 | PPO's clip range: one update may change each action probability ratio by at most ±20 %. Prevents one bad batch from destroying a good policy. |
-| `lambd` | 0.95 | 0.95 | GAE λ: balances bias (low λ, relies on the value estimate) against variance (high λ, relies on actual returns). 0.95 is the standard compromise. |
-| `num_epoch` | 3 | 3 | Passes over each buffer. More passes reuse data more, but the data comes from the old policy; with 3 the clipping rarely has to step in. |
-| `normalize` | true | false | The 8 vector observations have different scales (a 0/1 flag, a direction vector, distance ÷ 30 m, speeds, time left). Running normalisation puts them on a common scale. The 294 ray values are already in [0, 1]. |
-| `hidden_units` | 256 | 128 | 302 inputs (294 ray values + 8 task values) into 128 units would be a strong bottleneck. Tested in E3 (128). |
-| `num_layers` | 2 | 2 | Enough for a reactive navigation policy without memory; deeper networks train more slowly. |
-| `gamma` | 0.99 | 0.99 | Rewards arrive hundreds of decisions after the choices that earned them (a delivery takes 10–25 s = 100–250 decisions). 0.99 looks ahead about 100 decisions (1 / (1 − γ)); the course's 0.9 would look ahead only ≈ 10. Optional experiment E4 tests 0.9. |
-| `strength` (extrinsic) | 1.0 | 1.0 | Only one reward signal (no curiosity), so its scale stays as designed in `WarehouseRewards.cs`. |
-| `time_horizon` | 128 | 64 | Steps of experience per piece before bootstrapping from the value estimate. Episodes are up to 400 decisions; 128 lets more of the actual return be used before the value estimate takes over. |
-| `max_steps` | 10 M (provisional) | 500 k | At the sustained training rate measured in Stage 7 (≈ 2 000 steps/s) a run takes ≈ 83 min, which allows 3 seeds per experiment (D33, D36). Levels 0–1 need under 1 M steps; the rest is for the harder levels. Confirmed or changed once after Stages 8–9, before E0 is frozen. |
-| `summary_freq` | 20 000 | 50 000 | A TensorBoard point every ≈ 8 s of training; enough points for smooth curves in a 1-hour run. |
-| `checkpoint_interval` | 250 000 | 500 000 | 40 checkpoints in 10 M steps (the last 5 are kept), so a crashed or degraded run can be evaluated or resumed from a recent point. |
-| `keep_checkpoints` | 5 | 5 | Disk space. |
+| `trainer_type` | `ppo` | `ppo` | The course algorithm. |
+| `batch_size` | 1024 | 512 | Continuous actions give noisy gradients, and bigger mini-batches average out the noise. ML-Agents suggests 512–5120 for continuous actions. |
+| `buffer_size` | 10240 | 10000 | About the same as the course: 10 mini-batches per update. |
+| `learning_rate` | 3e-4, linear decay | 1e-4 | The ML-Agents default; the course value 1e-4 is tested in **E1**. |
+| `beta` | 5e-3 | 5e-3 (default) | Entropy bonus: keeps the robot trying different actions early on. |
+| `epsilon` | 0.2 | 0.2 (default) | PPO clip: one update may change an action probability by at most ±20 %. |
+| `lambd` | 0.95 | 0.95 (default) | GAE λ: balance between bias and variance. |
+| `num_epoch` | 3 | 3 | Same as the course. |
+| `normalize` | true | true | Same as the course: the 5 vector observations are put on a common scale. |
+| `hidden_units` | 256 | 256 | Same as the course. |
+| `num_layers` | 2 | 3 | The ML-Agents default is 2; the course value 3 (a bigger network) is tested in **E2**. |
+| `gamma` | 0.99 | 0.9 | A delivery takes 100–250 decisions. γ = 0.99 looks about 100 decisions ahead (1/(1−γ)); the course's 0.9 looks only about 10 ahead, too short to connect driving now with the delivery reward later. |
+| `strength` | 1.0 | 1.0 | One reward signal only. |
+| `time_horizon` | 128 | 64 | Episodes are up to 400 decisions long, so longer pieces use more of the real return. |
+| `max_steps` | 5 000 000 | 500 000 | The course's CartPole config says "DO NOT go beyond 5M in most cases". 5 M steps take about 45 min here. |
+| `summary_freq` | 20 000 | 50 000 | More TensorBoard points, giving smoother curves. |
+| `checkpoint_interval` / `keep_checkpoints` | 500 000 / 10 | – | A saved model every 0.5 M steps, all kept. |
 
-## Curriculum (`environment_parameters: level`)
-The `level` parameter is read by every robot at every episode start (Stage 5). The draft uses ML-Agents' curriculum measured by **training progress** (fraction of `max_steps`): L0 until 5 %, L1 until 8 %, then L2 (decision D34). A progress schedule gives every experiment and seed exactly the same lessons at the same steps, so differences between experiments come from the hyperparameter. The thresholds come from the Stage 7 pilots: level 0 needs ≈ 0.3–0.4 M steps, level 1 under 0.1 M more ([Stage 7](stages/stage-07-first-training.md)). Lessons for levels 3–4 are added in Stages 8–9.
+The course config also sets `threaded: true`. We keep the default `false`: in threaded mode the policy updates while experience is still being collected, which makes runs harder to compare. The course's `torch_settings: device: cpu` is also left out, because training already runs on the CPU by default here.
 
-## Values that are NOT hyperparameters but fixed for all experiments
-- The reward function (`WarehouseRewards.cs`, decision D23) and `MaxStep` 2000 (40 s).
-- The parallel setting `--num-envs 6 --num-areas 8 --no-graphics` (D30).
+## Curriculum (`environment_parameters: racks, pallets`)
+`WarehouseAgent.OnEpisodeBegin` reads two parameters: `racks` (0 = racks hidden, 1 = racks present) and `pallets` (how many pallets stand in the room). The YAML curriculum raises them with training progress:
+
+| Steps | Racks | Pallets | What the robot learns |
+|---|---|---|---|
+| 0 – 0.75 M | hidden (open room) | 0 | the task itself: drive to the package, then to the station |
+| 0.75 M – 1.5 M | present | 0 | to drive round the racks through the aisles |
+| 1.5 M – 2.5 M | present | 2 | to avoid obstacles |
+| 2.5 M – 5 M | present | 4 | the full task |
+
+Why start with an open room: a first run with racks from the start did not learn (reward flat after 0.9 M steps, 2 % success; problem P13). The schedule is set by progress, not by reward, so all three experiments get the same lessons at the same steps. Any difference between them therefore comes from the one changed hyperparameter.
+
+## Fixed for all experiments (not hyperparameters)
+- The rewards in `WarehouseAgent.cs` and `MaxStep` 2000 (40 s).
 - Decision period 5 (10 decisions per simulated second).
+- `--num-envs 6 --no-graphics --seed 1`.

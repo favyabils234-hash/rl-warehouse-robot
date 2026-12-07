@@ -26,15 +26,22 @@ behaviors:
     checkpoint_interval: 500000
     keep_checkpoints: 10
 environment_parameters:
-  # Curriculum: number of pallets (obstacles) in each room, read by WarehouseAgent.OnEpisodeBegin.
-  # Switched by training progress, so all three experiments get the same schedule.
-  pallets:
+  # Curriculum, read by WarehouseAgent.OnEpisodeBegin. Switched by training progress (fraction of
+  # max_steps), so all three experiments get exactly the same schedule.
+  racks:                        # 0 = open room (learn the task first), 1 = shelf racks present
+    curriculum:
+      - name: OpenRoom
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.15}  # first 0.75M steps
+        value: 0
+      - name: Racks
+        value: 1
+  pallets:                      # number of pallets (obstacles) on random floor spots
     curriculum:
       - name: NoPallets
-        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.2}   # first 1M steps
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.3}   # until 1.5M steps
         value: 0
       - name: TwoPallets
-        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.4}   # next 1M steps
+        completion_criteria: {measure: progress, behavior: WarehouseRobot, threshold: 0.5}   # until 2.5M steps
         value: 2
       - name: FourPallets
-        value: 4                                                                            # last 3M steps
+        value: 4                                                                            # last 2.5M steps

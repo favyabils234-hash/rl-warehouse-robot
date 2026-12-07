@@ -88,7 +88,7 @@ public static class ProjectChecks
         int startOutside = 0;
         for (int k = 0; k < 1000; k++)
         {
-            area.ResetArea(area.pallets.Length);
+            area.ResetArea(true, area.pallets.Length);
             int slot = System.Array.FindIndex(area.packageSlots, s => Vector3.Distance(s.position + Vector3.up * 0.225f, area.package.position) < 0.01f);
             if (slot >= 0) slotHits[slot]++;
             stationHits[area.targetStation]++;
@@ -102,12 +102,14 @@ public static class ProjectChecks
         Check(stationHits.All(c => c > 250), "all 3 stations are assigned (about 1/3 each)");
         Check(spotHits.All(c => c > 350), "all 8 pallet spots are used (4 of 8 each time, about 500 each)");
         Check(startOutside == 0, "random start positions stay inside the start zone");
-        area.ResetArea(0);
-        Check(area.pallets.All(p => !p.gameObject.activeSelf), "ResetArea(0) hides all pallets (curriculum lesson 0)");
+        area.ResetArea(false, 0);
+        Check(area.pallets.All(p => !p.gameObject.activeSelf) && !area.racks.activeSelf, "ResetArea(false, 0) hides the racks and all pallets (first curriculum lesson: open room)");
+        area.ResetArea(true, 2);
+        Check(area.racks.activeSelf && area.pallets.Count(p => p.gameObject.activeSelf) == 2, "ResetArea(true, 2) shows the racks and exactly 2 pallets");
 
         // ---- Screenshots ----
         Random.InitState(7);
-        foreach (var a in areas) a.ResetArea(a.pallets.Length);
+        foreach (var a in areas) a.ResetArea(true, a.pallets.Length);
         Directory.CreateDirectory(EvidenceDir);
         Render("warehouse-room.png", area.transform.position + new Vector3(0f, 16f, -19f), area.transform.position + new Vector3(0f, 0f, -1f));
         Render("warehouse-8-rooms.png", new Vector3(75f, 110f, -60f), new Vector3(75f, 0f, 25f));

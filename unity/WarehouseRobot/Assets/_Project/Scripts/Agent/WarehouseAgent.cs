@@ -41,9 +41,11 @@ public class WarehouseAgent : Agent
         if (!episodeRecorded && CompletedEpisodes > 0) Record(false, false);   // the last episode ran out of time
         episodeRecorded = false;
 
-        // Number of pallets comes from the YAML curriculum (default: all of them)
-        int pallets = (int)Academy.Instance.EnvironmentParameters.GetWithDefault("pallets", area.pallets.Length);
-        area.ResetArea(pallets);
+        // Racks on/off and number of pallets come from the YAML curriculum (default: racks and all pallets)
+        var parameters = Academy.Instance.EnvironmentParameters;
+        bool racks = parameters.GetWithDefault("racks", 1f) > 0.5f;
+        int pallets = (int)parameters.GetWithDefault("pallets", area.pallets.Length);
+        area.ResetArea(racks, pallets);
 
         // Random start position and heading inside the start zone
         transform.localPosition = area.RandomStartPosition();

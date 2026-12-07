@@ -16,5 +16,6 @@ PASS  all 12 package slots are used
 PASS  all 3 stations are assigned (about 1/3 each)
 PASS  all 8 pallet spots are used (4 of 8 each time, about 500 each)
 PASS  random start positions stay inside the start zone
-PASS  ResetArea(0) hides all pallets (curriculum lesson 0)
+PASS  ResetArea(false, 0) hides the racks and all pallets (first curriculum lesson: open room)
+PASS  ResetArea(true, 2) shows the racks and exactly 2 pallets
 RESULT: ALL CHECKS PASSED

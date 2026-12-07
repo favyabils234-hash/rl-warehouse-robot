@@ -358,6 +358,7 @@ public static class WarehouseBuilder
 
         // Racks: 2 bands x 3 columns.
         var racks = new GameObject("Racks").transform;
+        areaComponent.racks = racks.gameObject;
         racks.SetParent(area.transform, false);
         var rackObjects = new List<GameObject>();
         int rackIndex = 0;
