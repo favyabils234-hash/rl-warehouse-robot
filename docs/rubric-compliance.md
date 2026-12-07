@@ -2,7 +2,7 @@
 
 Status: **P** planned · **I** implemented · **T** tested · **E** evidence collected. Updated at the end of every stage.
 
-Last update: Stage 3 (2026-12-07).
+Last update: Stage 4 (2026-12-07).
 
 | # | Criterion | Implementation | Test | Evidence | P | I | T | E |
 |---|---|---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ Last update: Stage 3 (2026-12-07).
 | 2 | Complexity | Two-phase task, 3 stations, 3 layouts + 1 held back, obstacles, moving robots, 5 levels | Per-level evaluation; held-back layout | Level table, evaluation CSVs | ✅ | ◐ | ◐ | ☐ |
 | 3 | Parallel environments | `AreaGridSpawner` via `--num-areas`; `--num-envs` with a build | Benchmark; per-area episode logs | Benchmark table, screenshots, logs | ✅ | ◐ | ◐ | ◐ |
 | 4 | Moving + random components | Patrol robots; random start, package, station, obstacles, layout | 500-episode reset test | Reset log, screenshot grid | ✅ | ☐ | ☐ | ☐ |
-| 5 | Sensors | 21-ray 360° `RayPerceptionSensor3D`, 5 tags, 2 stacked frames | Coverage test, observation size check | Ray screenshots, coverage table | ✅ | ◐ | ◐ | ☐ |
+| 5 | Sensors | 21-ray 360° `RayPerceptionSensor3D`, 5 tags, 2 stacked frames | Coverage test, observation size check | Ray screenshots, coverage table | ✅ | ✅ | ✅ | ✅ |
 | 6 | Continuous actions | 3 continuous / 0 discrete | Behaviour Parameters, logged actions | Inspector screenshot | ✅ | ✅ | ✅ | ◐ |
 | 7 | 3+ action dimensions | Forward, strafe, rotate → Rigidbody | Keyboard test isolating each action | Clip, notes | ✅ | ✅ | ✅ | ◐ |
 | 8 | TensorBoard | Standard graphs + `Warehouse/*` custom statistics | Custom statistics visible | Screenshots, CSV exports | ✅ | ◐ | ◐ | ◐ |
@@ -32,3 +32,4 @@ Last update: Stage 3 (2026-12-07).
 - **6 (Stage 3):** Behavior Parameters set to 3 continuous / 0 discrete on every agent (integration test, 4 areas); trainer-exported ONNX has `continuous_actions` [batch, 3]. Inspector screenshot still to capture.
 - **3 (Stage 3):** one shared `WarehouseRobot` policy trained (integration only, no rewards) from 4 areas in one build process (`--num-areas 4`) and from 2 processes × 2 areas (`--num-envs 2`); each agent tied to its own area, no cross-area interference (45/45 checks). Benchmark is Stage 6.
 - **8 (Stage 3):** warehouse runs log the standard PPO graphs plus custom `Robot/PathLength` and `Areas/Count` (`docs/evidence/stage3/tensorboard-scalars-*.txt`). Rewards are 0 by design until Stage 5.
+- **5 (Stage 4):** ray sensor implemented and tested (`SensorTests`: 21 evenly spaced rays, 147 × 2 = 294 values + 8 vector = 302; probe distances match geometry; coverage: patrol-robot proxy 4.5 m, pallet proxy 6.0 m, package 3.0 m from every angle). Trainer-exported ONNX inputs [batch, 294] and [batch, 8]. Ray screenshots and coverage table in `docs/evidence/stage4/`. To be re-checked with the real pallets (Stage 8) and patrol robots (Stage 9).

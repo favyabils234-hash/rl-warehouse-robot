@@ -4,6 +4,7 @@ using System.Linq;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
+using Unity.MLAgents.Sensors;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -272,7 +273,7 @@ public static class WarehouseBuilder
     /// <summary>
     /// Stage 3: ML-Agents components on the robot.
     ///   Behavior Parameters: name "WarehouseRobot" (shared by every area -> one policy),
-    ///   3 observations (Stage 3 only), 3 continuous / 0 discrete actions, Default behaviour type
+    ///   8 vector observations (+ the ray sensor), 3 continuous / 0 discrete actions, Default behaviour type
     ///   (trainer when connected, otherwise model, otherwise keyboard heuristic).
     ///   Decision Requester: a new decision every 5 physics steps (10 per second); the last action is
     ///   repeated in between.
@@ -291,10 +292,37 @@ public static class WarehouseBuilder
         bp.BrainParameters.NumStackedVectorObservations = 1;
         bp.BrainParameters.ActionSpec = ActionSpec.MakeContinuous(WarehouseAgent.ContinuousActionCount);
 
+        // Stage 4: 360-degree ray sensor. Each ray reports, for each of the 5 tags, whether it hit an
+        // object with that tag, plus "hit nothing" and the hit distance: (5 + 2) x 21 = 147 values
+        // per frame, x 2 stacked frames = 294 values.
+        var rays = robot.AddComponent<RayPerceptionSensorComponent3D>();
+        rays.SensorName = RaySensorName;
+        rays.DetectableTags = DetectableTags.ToList();
+        rays.RaysPerDirection = RaysPerDirection;
+        rays.MaxRayDegrees = MaxRayDegrees;
+        rays.SphereCastRadius = SphereCastRadius;
+        rays.RayLength = RayLength;
+        rays.RayLayerMask = RayLayerMask;
+        rays.ObservationStacks = RayStacks;
+        rays.StartVerticalOffset = RayHeight;
+        rays.EndVerticalOffset = RayHeight;
+
         var dr = robot.AddComponent<DecisionRequester>();
         dr.DecisionPeriod = 5;
         dr.TakeActionsBetweenDecisions = true;
     }
+
+    // ---------- Ray sensor settings (Stage 4) ----------
+    public const int RaysPerDirection = 10;                                  // 2 x 10 + 1 = 21 rays
+    public const float MaxRayDegrees = 360f * RaysPerDirection / (2 * RaysPerDirection + 1); // 171.43: 21 distinct directions, 17.14 deg apart
+    public const float RayLength = 12f;                                      // metres
+    public const float SphereCastRadius = 0.25f;                             // metres
+    public const float RayHeight = 0.3f;                                     // above the floor (robot body is 0.05-0.45 m)
+    public const int RayStacks = 2;                                          // current + previous frame -> motion of moving objects
+    public const string RaySensorName = "WarehouseRays";
+
+    /// <summary>Layers the rays can hit: everything except the Zones triggers and Ignore Raycast.</summary>
+    public static int RayLayerMask => ~((1 << ZonesLayerIndex) | (1 << 2));
 
     // ---------- The area ----------
 
@@ -339,6 +367,7 @@ public static class WarehouseBuilder
         // One package placed at slot 0 so the scene shows the task. Stage 5 moves it every episode.
         var package = (GameObject)PrefabUtility.InstantiatePrefab(packagePrefab, area.transform);
         package.transform.position = slots[0].position + Vector3.up * 0.225f;
+        areaComponent.package = package.transform;
 
         // Delivery stations A, B, C along the north wall.
         var stationsRoot = new GameObject("DeliveryStations").transform;

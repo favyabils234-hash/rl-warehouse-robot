@@ -19,6 +19,9 @@ public class WarehouseArea : MonoBehaviour
     [Tooltip("Floor positions in front of shelf faces where a package can be placed.")]
     public Transform[] packageSlots;
 
+    [Tooltip("This area's package (tag Package). Stage 5 moves it to a random slot each episode.")]
+    public Transform package;
+
     [Tooltip("Delivery stations A, B, C (each has a trigger on the Zones layer).")]
     public Transform[] deliveryStations;
 

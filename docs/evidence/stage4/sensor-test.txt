@@ -1,0 +1,43 @@
+== 1. Configuration and observation sizes ==
+INFO  sensor 'WarehouseRays': rays/direction 10, max degrees 171.43, length 12 m, sphere radius 0.25 m, height 0.3/0.3 m, stacks 2, tags [Wall, Shelf, Obstacle, PatrolRobot, Package]
+PASS  detectable tags = Wall, Shelf, Obstacle, PatrolRobot, Package (in this order)
+PASS  21 rays (21)
+PASS  ray layer mask excludes the Zones layer (trigger volumes)
+PASS  ray layer mask includes the Default layer
+PASS  ray values per frame = (5 tags + 2) x 21 rays = 147
+PASS  ray observation after stacking 2 frames = 294
+PASS  vector observations = 8
+INFO  total network input = 294 + 8 = 302
+PASS  total observation size 302 (matches the Stage 0 plan)
+== 2. Ray directions ==
+INFO  headings (deg clockwise from forward): 0.00, 17.14, 34.29, 51.43, 68.57, 85.71, 102.86, 120.00, 137.14, 154.29, 171.43, 188.57, 205.71, 222.86, 240.00, 257.14, 274.29, 291.43, 308.57, 325.71, 342.86
+PASS  21 distinct ray directions (no duplicate ray at the back)
+PASS  all 21 gaps = 17.14 deg (min 17.14, max 17.14), including the gap behind the robot
+== 3. Known-geometry probes in the warehouse (distances = travel of the 0.25 m sphere centre) ==
+PASS  start pose, forward ray: Shelf at 3.250 m (Rack_4); expected Shelf at 3.250 m
+PASS  start pose, back-right ray (171.43 deg): Wall at 1.770 m (Wall_South); expected Wall at 1.770 m
+PASS  start pose, back-left ray (188.57 deg): Wall at 1.770 m (Wall_South); expected Wall at 1.770 m
+PASS  start pose: no ray hits the robot's own body (0)
+INFO  start pose, all rays: Shelf at 3.250 m (Rack_4) | Shelf at 3.401 m (Rack_4) | Shelf at 3.401 m (Rack_4) | Shelf at 3.933 m (Rack_4) | Shelf at 3.933 m (Rack_4) | Shelf at 6.075 m (Rack_5) | Shelf at 6.075 m (Rack_3) | Shelf at 8.896 m (Rack_5) | Shelf at 8.896 m (Rack_3) | Wall at 11.783 m (Wall_East) | Wall at 11.783 m (Wall_West) | Wall at 7.864 m (Wall_South) | Wall at 7.864 m (Wall_South) | Wall at 3.500 m (Wall_South) | Wall at 3.500 m (Wall_South) | Wall at 2.387 m (Wall_South) | Wall at 2.387 m (Wall_South) | Wall at 1.942 m (Wall_South) | Wall at 1.942 m (Wall_South) | Wall at 1.770 m (Wall_South) | Wall at 1.770 m (Wall_South)
+PASS  in front of station B, forward ray passes through the trigger zone: Wall at 3.750 m (Wall_North); expected Wall at 3.750 m
+PASS  station B: no ray hits the robot's own body (0)
+PASS  facing the package from 1.8 m, forward ray: Package at 1.325 m (Package); expected Package at 1.325 m
+PASS  package: no ray hits the robot's own body (0)
+PASS  aisle crossing: 16 of 21 rays see shelves (racks on all four diagonals)
+PASS  aisle crossing: no ray hits the robot's own body (0)
+== 5. Ray screenshots ==
+INFO  wrote stage4-rays-start.png
+INFO  wrote stage4-rays-aisle-crossing.png
+INFO  wrote stage4-rays-package.png
+INFO  colours: red = Wall, orange = Shelf, green = Package, white = no hit within 12 m
+== 4. Coverage: test objects of planned sizes at 36 angles (every 10 deg) x 1.0-12.0 m (0.5 m steps) ==
+INFO  patrol robot (Stage 9), 0.8 x 0.8 x 0.6 m: detected at all 36 angles up to 4.5 m (geometric prediction 4.4 m)
+      1.0m:100% 1.5m:100% 2.0m:100% 2.5m:100% 3.0m:100% 3.5m:100% 4.0m:100% 4.5m:100% 5.0m:91% 5.5m:91% 6.0m:75% 6.5m:75% 7.0m:58% 7.5m:58% 8.0m:58% 8.5m:58% 9.0m:58% 9.5m:41% 10.0m:41% 10.5m:41% 11.0m:41% 11.5m:41% 12.0m:41% 
+PASS  PatrolRobot: 100% detection at every angle within 4 m (achieved up to 4.5 m)
+INFO  pallet with goods (Stage 8), 1.2 x 1.2 x 1.0 m: detected at all 36 angles up to 6.0 m (geometric prediction 5.7 m)
+      1.0m:100% 1.5m:100% 2.0m:100% 2.5m:100% 3.0m:100% 3.5m:100% 4.0m:100% 4.5m:100% 5.0m:100% 5.5m:100% 6.0m:100% 6.5m:91% 7.0m:91% 7.5m:75% 8.0m:75% 8.5m:75% 9.0m:75% 9.5m:58% 10.0m:58% 10.5m:58% 11.0m:58% 11.5m:58% 12.0m:41% 
+PASS  Obstacle: 100% detection at every angle within 4 m (achieved up to 6.0 m)
+INFO  package, 0.45 m cube: detected at all 36 angles up to 3.0 m (geometric prediction 3.2 m)
+      1.0m:100% 1.5m:100% 2.0m:100% 2.5m:100% 3.0m:100% 3.5m:91% 4.0m:91% 4.5m:75% 5.0m:58% 5.5m:58% 6.0m:58% 6.5m:58% 7.0m:41% 7.5m:41% 8.0m:41% 8.5m:41% 9.0m:41% 9.5m:41% 10.0m:25% 10.5m:25% 11.0m:25% 11.5m:25% 12.0m:25% 
+PASS  Package: 100% detection at every angle within 3 m (achieved up to 3.0 m)
+RESULT: ALL CHECKS PASSED

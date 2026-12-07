@@ -155,7 +155,9 @@ public static class AgentIntegrationTests
                 Transform area = agents[i].Area.transform;
                 Vector3 d = area.InverseTransformDirection(agents[i].transform.position - startPos[i]);  // x right, z forward (robots start facing area north)
                 float yaw = Mathf.DeltaAngle(startYaw[i], agents[i].transform.eulerAngles.y);
-                float[] obs = Observe(agents[i]);
+                float[] all = Observe(agents[i]);
+                Check(all.Length == WarehouseAgent.ObservationSize, $"{area.name}: CollectObservations wrote {all.Length} values (expected {WarehouseAgent.ObservationSize})");
+                float[] obs = { all[4], all[5], all[6] };   // own motion: sideways, forward, turn (vector indices 4-6 since Stage 4)
                 Report.AppendLine($"--- {area.name} command {Commands[i]}: moved (right {d.x:F2}, fwd {d.z:F2}) m, yaw {yaw:F1} deg, " +
                                   $"observations ({obs[0]:F3}, {obs[1]:F3}, {obs[2]:F3})");
                 switch (i)
@@ -175,7 +177,8 @@ public static class AgentIntegrationTests
                     case 3:
                         Check(new Vector2(d.x, d.z).magnitude < 0.001f && Mathf.Abs(yaw) < 0.01f,
                               $"{area.name}: robot with no command stayed still while the other three moved (no cross-area interference)");
-                        Check(obs.All(v => Mathf.Abs(v) < 0.001f), $"{area.name}: observation is (0, 0, 0)");
+                        Check(obs.All(v => Mathf.Abs(v) < 0.001f), $"{area.name}: motion observation is (0, 0, 0)");
+                        CheckGoalObservations(agents[i], all);
                         break;
                 }
             }
@@ -207,6 +210,26 @@ public static class AgentIntegrationTests
             Check(a3.CompletedEpisodes == 1 && a3.StepCount < 50,
                   $"{a3.Area.name}: step limit ended the episode automatically (completed {a3.CompletedEpisodes}, StepCount now {a3.StepCount})");
             Check(agents[1].CompletedEpisodes == 0 && agents[2].CompletedEpisodes == 0, "agents 1 and 2 were unaffected by agent 3's step limit");
+        }
+
+        /// <summary>
+        /// Stage 4: the non-motion observations of a robot standing at its start pose (facing north),
+        /// compared with values computed independently from the scene geometry.
+        /// </summary>
+        static void CheckGoalObservations(WarehouseAgent agent, float[] o)
+        {
+            Vector3 toPackage = agent.Area.package.position - agent.transform.position;   // robot faces area north, so world = robot frame
+            toPackage.y = 0f;
+            Vector3 dir = toPackage.normalized;
+            float dist = toPackage.magnitude / WarehouseAgent.GoalDistanceScale;
+            float time = 1f - (float)agent.StepCount / agent.MaxStep;
+            Report.AppendLine($"INFO  {agent.Area.name} vector observations: [{string.Join(", ", o.Select(v => v.ToString("F3")))}]; " +
+                              $"expected goal dir ({dir.x:F3}, {dir.z:F3}), distance {dist:F3}, time left {time:F3}");
+            Check(o[0] == 0f, $"{agent.Area.name}: carrying flag = 0 (no pickup logic until Stage 5)");
+            Check(Mathf.Abs(o[1] - dir.x) < 0.01f && Mathf.Abs(o[2] - dir.z) < 0.01f, $"{agent.Area.name}: goal direction matches the package's position");
+            Check(Mathf.Abs(o[3] - dist) < 0.01f, $"{agent.Area.name}: goal distance {o[3] * WarehouseAgent.GoalDistanceScale:F2} m matches geometry");
+            Check(o[7] > 0f && o[7] <= 1f && Mathf.Abs(o[7] - time) < 0.01f, $"{agent.Area.name}: time-remaining = {o[7]:F3}");
+            Check(o.All(v => v >= -1f && v <= 1f), $"{agent.Area.name}: all vector observations within [-1, 1]");
         }
 
         /// <summary>Calls the agent's CollectObservations and reads the values back.</summary>
