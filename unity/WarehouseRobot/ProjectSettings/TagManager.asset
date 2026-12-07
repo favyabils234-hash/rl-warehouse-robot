@@ -9,6 +9,7 @@ TagManager:
   - Obstacle
   - PatrolRobot
   - Package
+  - Robot
   layers:
   - Default
   - TransparentFX

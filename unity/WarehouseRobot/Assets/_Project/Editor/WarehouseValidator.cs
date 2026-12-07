@@ -46,6 +46,7 @@ public static class WarehouseValidator
         string[] projectTags = UnityEditorInternal.InternalEditorUtility.tags;
         foreach (string tag in WarehouseBuilder.DetectableTags)
             Check(projectTags.Contains(tag), $"tag '{tag}' exists");
+        Check(projectTags.Contains(WarehouseBuilder.RobotTag), $"tag '{WarehouseBuilder.RobotTag}' exists");
         Check(LayerMask.NameToLayer(WarehouseBuilder.ZonesLayerName) == WarehouseBuilder.ZonesLayerIndex,
               $"layer '{WarehouseBuilder.ZonesLayerName}' is layer {WarehouseBuilder.ZonesLayerIndex}");
 
@@ -68,8 +69,9 @@ public static class WarehouseValidator
 
         // Every solid collider is either the floor or carries a sensor tag; every trigger is on the Zones layer.
         var solid = root.GetComponentsInChildren<Collider>().Where(c => !c.isTrigger).ToList();
-        var untagged = solid.Where(c => c.name != "Floor" && !WarehouseBuilder.DetectableTags.Contains(c.tag)).ToList();
-        Check(untagged.Count == 0, $"all {solid.Count} solid colliders are Floor or tagged ({untagged.Count} untagged: {string.Join(", ", untagged.Select(c => c.name))})");
+        var untagged = solid.Where(c => c.name != "Floor" && !c.CompareTag(WarehouseBuilder.RobotTag)
+                                        && !WarehouseBuilder.DetectableTags.Contains(c.tag)).ToList();
+        Check(untagged.Count == 0, $"all {solid.Count} solid colliders are Floor, Robot or a sensor tag ({untagged.Count} untagged: {string.Join(", ", untagged.Select(c => c.name))})");
         var triggers = root.GetComponentsInChildren<Collider>().Where(c => c.isTrigger).ToList();
         Check(triggers.Count == 3 && triggers.All(c => c.gameObject.layer == WarehouseBuilder.ZonesLayerIndex),
               $"3 station triggers, all on the Zones layer (found {triggers.Count})");
@@ -128,7 +130,8 @@ public static class WarehouseValidator
                 Vector3 bottom = p + Vector3.up * (RobotRadius + 0.05f);   // capsule starts 5 cm above the floor
                 Vector3 top = p + Vector3.up * (RobotRadius + 0.6f);
                 var hits = Physics.OverlapCapsule(bottom, top, RobotRadius, ~0, QueryTriggerInteraction.Ignore);
-                free[i, j] = hits.All(h => h.CompareTag("Package"));
+                // The package and the robot itself are not obstacles for this test.
+                free[i, j] = hits.All(h => h.CompareTag("Package") || h.CompareTag(WarehouseBuilder.RobotTag));
             }
         return free;
     }
@@ -215,7 +218,7 @@ public static class WarehouseValidator
         catch (System.Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
     }
 
-    static void Render(string file, Vector3 position, Vector3 lookAt, float fov, float orthographicSize = 0f, int width = 1600, int height = 900)
+    internal static void Render(string file, Vector3 position, Vector3 lookAt, float fov, float orthographicSize = 0f, int width = 1600, int height = 900)
     {
         var go = new GameObject("ScreenshotCamera");
         var cam = go.AddComponent<Camera>();

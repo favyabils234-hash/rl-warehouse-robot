@@ -3,6 +3,7 @@ PASS  tag 'Shelf' exists
 PASS  tag 'Obstacle' exists
 PASS  tag 'PatrolRobot' exists
 PASS  tag 'Package' exists
+PASS  tag 'Robot' exists
 PASS  layer 'Zones' is layer 8
 PASS  exactly one WarehouseArea in the saved scene (found 1)
 PASS  4 wall colliders (found 4)
@@ -11,9 +12,9 @@ PASS  1 package (found 1)
 PASS  12 package slots (found 12)
 PASS  3 delivery stations (found 3)
 PASS  WarehouseArea prefab saved
-PASS  all 12 solid colliders are Floor or tagged (0 untagged: )
+PASS  all 13 solid colliders are Floor, Robot or a sensor tag (0 untagged: )
 PASS  3 station triggers, all on the Zones layer (found 3)
-INFO  314 renderers and 12 solid colliders per area
+INFO  324 renderers and 13 solid colliders per area
 PASS  narrowest aisle between racks = 2.50 m (robot needs 2 x 0.5 m + margin)
 INFO  grid 96x72 cells of 0.25 m: 4552 free, 4552 reachable from the start zone
 PASS  start zone centre is free

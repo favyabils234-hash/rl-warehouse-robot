@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -23,10 +24,13 @@ public static class WarehouseBuilder
     public const string AreaPrefabPath = PrefabDir + "/WarehouseArea.prefab";
     const string RackPrefabPath = PrefabDir + "/Rack.prefab";
     const string PackagePrefabPath = PrefabDir + "/Package.prefab";
+    public const string RobotPrefabPath = PrefabDir + "/Robot.prefab";
 
     // ---------- Tags and layers ----------
     /// <summary>Tags the robot's ray sensor will be able to tell apart (Stage 4).</summary>
     public static readonly string[] DetectableTags = { "Wall", "Shelf", "Obstacle", "PatrolRobot", "Package" };
+    /// <summary>Tag of the learning robot itself (not something its own sensor needs to detect).</summary>
+    public const string RobotTag = "Robot";
     /// <summary>Trigger volumes go on this layer so the ray sensor can ignore them.</summary>
     public const string ZonesLayerName = "Zones";
     public const int ZonesLayerIndex = 8;
@@ -85,7 +89,8 @@ public static class WarehouseBuilder
 
         GameObject rackPrefab = BuildRackPrefab();
         GameObject packagePrefab = BuildPackagePrefab();
-        GameObject area = BuildArea(rackPrefab, packagePrefab);
+        GameObject robotPrefab = BuildRobotPrefab();
+        GameObject area = BuildArea(rackPrefab, packagePrefab, robotPrefab);
 
         // Save the whole area as a prefab and keep the scene object linked to it.
         PrefabUtility.SaveAsPrefabAssetAndConnect(area, AreaPrefabPath, InteractionMode.AutomatedAction);
@@ -118,7 +123,7 @@ public static class WarehouseBuilder
     {
         var tagManager = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
         SerializedProperty tags = tagManager.FindProperty("tags");
-        foreach (string tag in DetectableTags)
+        foreach (string tag in DetectableTags.Append(RobotTag))
         {
             bool exists = false;
             for (int i = 0; i < tags.arraySize; i++)
@@ -207,9 +212,63 @@ public static class WarehouseBuilder
         return prefab;
     }
 
+    /// <summary>
+    /// The learning robot: a 0.7 x 0.7 m omnidirectional base. ONE box collider (tag Robot, no friction)
+    /// on a Rigidbody driven by RobotMover; everything else is collider-free decoration. The collider
+    /// floats 5 cm above the floor (Y position is frozen), so the floor never causes friction.
+    /// </summary>
+    static GameObject BuildRobotPrefab()
+    {
+        var robot = new GameObject("Robot") { tag = RobotTag };
+        var col = robot.AddComponent<BoxCollider>();
+        col.center = new Vector3(0f, 0.25f, 0f);
+        col.size = new Vector3(0.7f, 0.4f, 0.7f);
+        var noFriction = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>($"{MaterialDir}/RobotNoFriction.physicMaterial");
+        if (noFriction == null)
+        {
+            noFriction = new PhysicsMaterial("RobotNoFriction");
+            AssetDatabase.CreateAsset(noFriction, $"{MaterialDir}/RobotNoFriction.physicMaterial");
+        }
+        noFriction.staticFriction = 0f;
+        noFriction.dynamicFriction = 0f;
+        noFriction.frictionCombine = PhysicsMaterialCombine.Minimum;
+        noFriction.bounciness = 0f;
+        col.sharedMaterial = noFriction;
+
+        var body = robot.AddComponent<Rigidbody>();
+        body.mass = 30f;
+        robot.AddComponent<RobotMover>();
+        robot.AddComponent<RobotKeyboardDriver>();
+
+        Material chassis = GetMaterial("RobotChassis", new Color(0.18f, 0.19f, 0.21f), 0.4f, 0.5f);
+        Material deck = GetMaterial("RobotDeck", SafetyYellow, 0.1f, 0.5f);
+        Material rubber = GetMaterial("RobotRubber", new Color(0.05f, 0.05f, 0.05f), 0f, 0.2f);
+        Material eye = GetMaterial("RobotFrontLight", new Color(0.2f, 0.7f, 1f), 0f, 0.8f);
+        eye.EnableKeyword("_EMISSION");
+        eye.SetColor("_EmissionColor", new Color(0.2f, 0.7f, 1f) * 1.5f);
+        Material led = GetMaterial("RobotStatusLed", new Color(0.2f, 1f, 0.3f), 0f, 0.8f);
+
+        Visual(PrimitiveType.Cube, "Chassis", robot.transform, new Vector3(0f, 0.22f, 0f), new Vector3(0.66f, 0.26f, 0.7f), chassis);
+        Visual(PrimitiveType.Cube, "Deck", robot.transform, new Vector3(0f, 0.37f, 0f), new Vector3(0.64f, 0.04f, 0.64f), deck);
+        Visual(PrimitiveType.Cube, "Bumper", robot.transform, new Vector3(0f, 0.14f, 0.36f), new Vector3(0.7f, 0.08f, 0.04f), rubber);
+        Visual(PrimitiveType.Cube, "FrontLight", robot.transform, new Vector3(0f, 0.27f, 0.352f), new Vector3(0.36f, 0.05f, 0.01f), eye);
+        Visual(PrimitiveType.Cylinder, "Lidar", robot.transform, new Vector3(0f, 0.42f, 0.18f), new Vector3(0.18f, 0.03f, 0.18f), chassis);
+        Visual(PrimitiveType.Sphere, "StatusLed", robot.transform, new Vector3(0f, 0.41f, -0.22f), Vector3.one * 0.07f, led);
+        foreach (float x in new[] { -0.34f, 0.34f })
+            foreach (float z in new[] { -0.24f, 0.24f })
+            {
+                var wheel = Visual(PrimitiveType.Cylinder, "Wheel", robot.transform, new Vector3(x, 0.1f, z), new Vector3(0.2f, 0.03f, 0.2f), rubber);
+                wheel.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            }
+
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(robot, RobotPrefabPath);
+        Object.DestroyImmediate(robot);
+        return prefab;
+    }
+
     // ---------- The area ----------
 
-    static GameObject BuildArea(GameObject rackPrefab, GameObject packagePrefab)
+    static GameObject BuildArea(GameObject rackPrefab, GameObject packagePrefab, GameObject robotPrefab)
     {
         var area = new GameObject("WarehouseArea");
         var areaComponent = area.AddComponent<WarehouseArea>();
@@ -258,6 +317,11 @@ public static class WarehouseBuilder
         for (int i = 0; i < StationX.Length; i++)
             stations.Add(BuildStation(stationsRoot, i));
         areaComponent.deliveryStations = stations.ToArray();
+
+        // The robot: one per area, in the start zone facing north. Stage 5 randomises its start pose.
+        var robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab, area.transform);
+        robot.transform.localPosition = StartZoneCenter;
+        robot.transform.localRotation = Quaternion.identity;
 
         // Start zone: white outline + label on the floor.
         AddSafetyOutline(area.transform, StartZoneCenter, StartZoneSize.x, StartZoneSize.y, MarkingWhite);

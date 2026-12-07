@@ -4,7 +4,7 @@ University of Debrecen, Introduction to Reinforcement Learning. Individual proje
 
 A robot in a 3D Unity warehouse learns, through reinforcement learning (PPO, Unity ML-Agents), to find an assigned package, collect it and deliver it to the assigned station while avoiding shelves, static obstacles and moving robots.
 
-> **Status: Stage 1 complete (warehouse environment built and tested).** The robot, agent and experiments are not built yet. This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
+> **Status: Stage 2 complete (warehouse environment and robot movement built and tested).** The learning agent, sensors, rewards and experiments are not built yet. This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
 
 ![Warehouse area](docs/evidence/stage1/stage1-overview.png)
 

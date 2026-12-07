@@ -2,7 +2,7 @@
 
 Status: **P** planned · **I** implemented · **T** tested · **E** evidence collected. Updated at the end of every stage.
 
-Last update: Stage 1 (2026-12-07).
+Last update: Stage 2 (2026-12-07).
 
 | # | Criterion | Implementation | Test | Evidence | P | I | T | E |
 |---|---|---|---|---|---|---|---|---|
@@ -11,8 +11,8 @@ Last update: Stage 1 (2026-12-07).
 | 3 | Parallel environments | `AreaGridSpawner` via `--num-areas`; `--num-envs` with a build | Benchmark; per-area episode logs | Benchmark table, screenshots, logs | ✅ | ◐ | ◐ | ◐ |
 | 4 | Moving + random components | Patrol robots; random start, package, station, obstacles, layout | 500-episode reset test | Reset log, screenshot grid | ✅ | ☐ | ☐ | ☐ |
 | 5 | Sensors | 21-ray 360° `RayPerceptionSensor3D`, 5 tags, 2 stacked frames | Coverage test, observation size check | Ray screenshots, coverage table | ✅ | ◐ | ◐ | ☐ |
-| 6 | Continuous actions | 3 continuous / 0 discrete | Behaviour Parameters, logged actions | Inspector screenshot | ✅ | ☐ | ☐ | ☐ |
-| 7 | 3+ action dimensions | Forward, strafe, rotate → Rigidbody | Keyboard test isolating each action | Clip, notes | ✅ | ☐ | ☐ | ☐ |
+| 6 | Continuous actions | 3 continuous / 0 discrete | Behaviour Parameters, logged actions | Inspector screenshot | ✅ | ◐ | ◐ | ◐ |
+| 7 | 3+ action dimensions | Forward, strafe, rotate → Rigidbody | Keyboard test isolating each action | Clip, notes | ✅ | ✅ | ✅ | ◐ |
 | 8 | TensorBoard | Standard graphs + `Warehouse/*` custom statistics | Custom statistics visible | Screenshots, CSV exports | ✅ | ◐ | ◐ | ◐ |
 | 9 | Own YAML | `config/E0_baseline.yaml` with documented reasoning | Training runs; `configuration.yaml` matches | Configs, `ppo-params.md` | ✅ | ☐ | ☐ | ☐ |
 | 10 | Hyperparameter experiments | E0–E3 (+E4/E5), one change each, multiple seeds where affordable | Same evaluation set for all | Comparison table, TensorBoard overlays | ✅ | ☐ | ☐ | ☐ |
@@ -27,3 +27,5 @@ Last update: Stage 1 (2026-12-07).
 - **3 (Stage 1):** the warehouse area is self-contained; Play-mode test with 4 copies, 50 m apart, each with its own slots, no project errors.
 - **5 (Stage 1):** the 5 sensor tags and the `Zones` layer (triggers excluded from rays) exist; every solid collider is tagged. The sensor itself is Stage 4.
 - **2 (Stage 1):** aisle/cross-aisle layout with 12 reachable package slots and 3 stations (reachability test passed). Task logic is Stage 5.
+- **6 (Stage 2):** `RobotMover` takes 3 continuous commands in [−1, 1]; measured proportional response (0.5 → 1.250 m/s) and clamping (+5 → 2.500 m/s). The ML-Agents action spec (3 continuous / 0 discrete) is set in Stage 3.
+- **7 (Stage 2):** forward 2.500 m/s, strafe 1.500 m/s and turn 119.9 °/s each measured independently with no cross-effects; 23/23 checks (`docs/evidence/stage2/robot-mover-test.txt`). Video clip still to record (Stage 12).
