@@ -1,7 +1,7 @@
 Evaluation: E2_layers_3
 model      results/E2_layers_3/WarehouseRobot.onnx
-episodes   200 (8 robots, at least 25 each, deterministic actions, 4 pallets)
-success    0/200 = 0.0 %
-collision  3/200 = 1.5 %
-timeout    197/200 = 98.5 %
+episodes   204 (8 robots, at least 25 each, sampled actions as in training, 4 pallets)
+success    0/204 = 0.0 %
+collision  6/204 = 2.9 %
+timeout    198/204 = 97.1 %
 errors     0

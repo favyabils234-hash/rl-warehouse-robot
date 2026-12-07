@@ -1,0 +1,7 @@
+Evaluation: E0_baseline
+model      results/E0_baseline/WarehouseRobot.onnx
+episodes   233 (8 robots, at least 25 each, deterministic actions, 4 pallets)
+success    155/233 = 66.5 %
+collision  15/233 = 6.4 %
+timeout    63/233 = 27.0 %
+errors     0

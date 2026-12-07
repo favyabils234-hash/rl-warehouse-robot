@@ -1,0 +1,7 @@
+Evaluation: E0_continued
+model      results/E0_continued/WarehouseRobot.onnx
+episodes   210 (8 robots, at least 25 each, sampled actions as in training, 4 pallets)
+success    192/210 = 91.4 %
+collision  10/210 = 4.8 %
+timeout    8/210 = 3.8 %
+errors     0

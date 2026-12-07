@@ -26,7 +26,7 @@ public static class EvaluateModel
     static string RepoRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", ".."));
 
     [Serializable]
-    class Settings { public string model, name, video; public int episodesPerRobot = 25; }
+    class Settings { public string model, name, video; public int episodesPerRobot = 25; public bool deterministic; }
 
     public static void RunBatch()
     {
@@ -39,6 +39,7 @@ public static class EvaluateModel
             if (a[i] == "-evalEpisodes") s.episodesPerRobot = int.Parse(a[i + 1]);
             if (a[i] == "-evalVideo") s.video = a[i + 1];
         }
+        s.deterministic = Array.IndexOf(a, "-evalDeterministic") >= 0;   // default: sample actions, as in training
         string modelPath = Path.Combine(RepoRoot, s.model ?? "");
         if (string.IsNullOrEmpty(s.name) || !File.Exists(modelPath))
         {
@@ -113,7 +114,7 @@ public static class EvaluateModel
             agents = Object.FindObjectsByType<WarehouseAgent>().OrderBy(ag => ag.area.name).ToArray();
             foreach (var ag in agents)
             {
-                ag.GetComponent<BehaviorParameters>().DeterministicInference = true;
+                ag.GetComponent<BehaviorParameters>().DeterministicInference = settings.deterministic;
                 ag.SetModel(WarehouseBuilder.BehaviorName, model, InferenceDevice.Default);
                 ag.EndEpisode();                         // start a fresh episode with the model
                 ag.episodes = ag.successes = ag.collisions = 0;
@@ -131,7 +132,7 @@ public static class EvaluateModel
             var sb = new StringBuilder();
             sb.AppendLine($"Evaluation: {settings.name}");
             sb.AppendLine($"model      {settings.model}");
-            sb.AppendLine($"episodes   {n} ({agents.Length} robots, at least {settings.episodesPerRobot} each, deterministic actions, 4 pallets)");
+            sb.AppendLine($"episodes   {n} ({agents.Length} robots, at least {settings.episodesPerRobot} each, {(settings.deterministic ? "deterministic (mean) actions" : "sampled actions as in training")}, 4 pallets)");
             sb.AppendLine($"success    {ok}/{n} = {100.0 * ok / n:F1} %");
             sb.AppendLine($"collision  {hit}/{n} = {100.0 * hit / n:F1} %");
             sb.AppendLine($"timeout    {n - ok - hit}/{n} = {100.0 * (n - ok - hit) / n:F1} %");

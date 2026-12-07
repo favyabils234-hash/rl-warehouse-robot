@@ -14,13 +14,14 @@ The code follows the professor's examples:
 How the project was built, stage by stage, and what was simplified and why: **[docs/STAGES.md](docs/STAGES.md)**. Defence preparation: [docs/defence-guide.md](docs/defence-guide.md).
 
 ## Results
-Three PPO runs, 5 M steps each, same seed and same curriculum. Each variation changes one value. Evaluation: the final model drives all 8 robots without learning (deterministic actions), with racks and 4 pallets, for at least 25 episodes per robot (`evaluation/*.txt`).
+Three PPO runs, 5 M steps each, same seed and same curriculum. Each variation changes one value. Evaluation: the final model drives all 8 robots without learning, with racks and 4 pallets, for at least 25 episodes per robot. The actions are sampled from the policy, as in training (`evaluation/*.txt`; `*_deterministic.txt` = the same models with the mean action, which gives the same picture).
 
 | Run | Change from E0 | Training time | Success | Collision | Timeout |
 |---|---|---|---|---|---|
-| **E0_baseline** | – (lr 3e-4, 2 × 256) | 25 min | **66.5 %** (155/233) | 6.4 % | 27.0 % |
-| E1_lr_1e-4 | learning rate 1e-4 | 33 min | 0.0 % (0/201) | 1.0 % | 99.0 % |
-| E2_layers_3 | 3 hidden layers | 32 min | 0.0 % (0/200) | 1.5 % | 98.5 % |
+| **E0_baseline** | – (lr 3e-4, 2 × 256) | 25 min | **67.5 %** (154/228) | 7.9 % | 24.6 % |
+| E1_lr_1e-4 | learning rate 1e-4 | 33 min | 0.0 % (0/201) | 2.5 % | 97.5 % |
+| E2_layers_3 | 3 hidden layers | 32 min | 0.0 % (0/204) | 2.9 % | 97.1 % |
+| **E0_continued** (final model) | E0 + 3 M more steps at full difficulty | +38 min | **91.4 %** (192/210) | 4.8 % | 3.8 % |
 
 ![TensorBoard comparison](docs/evidence/tensorboard/comparison-reward-collision-success.jpg)
 
@@ -36,9 +37,10 @@ Three PPO runs, 5 M steps each, same seed and same curriculum. Each variation ch
 **Conclusions:**
 - For this task and this budget, the default PPO learning rate (3e-4) clearly beats the course value 1e-4. A curriculum scheduled by progress does not wait for a slow learner.
 - A bigger network (3 layers) does not help: it learned the easy lesson faster, but did not adapt when the task changed.
+- **Final model:** E0 still got stuck in about 25 % of episodes. The robot stopped in front of a rack when the package was in the cross-aisle behind it (problem P15), because it had had only 2.5 M steps with 4 pallets. Training it for 3 M more steps at full difficulty (`config/experiments/E0_continued.yaml`, `--initialize-from E0_baseline`) raised success to **91.4 %** and cut timeouts from 25 % to 4 %.
 - **Limitation:** one seed per run. E2's failure could partly be bad luck with that seed, so with more time each configuration should be repeated with 2–3 seeds.
 
-Demo video of the E0 model (room 0, real time, 92 s): [`evaluation/demo/demo.mp4`](evaluation/demo/demo.mp4).
+Demo video of the final model (E0_continued, room 0, real time, 108 s): [`evaluation/demo/demo.mp4`](evaluation/demo/demo.mp4). The robot in the filmed room delivers 8 of 8 packages (stations C, C, A, A, A, A, C, C). Across all 8 robots during the recording it was 56 of 64 (87.5 %; `evaluation/demo/demo-summary.txt`).
 
 ## Grade 5 check: solo project (course Grade 5 table)
 For a **solo** project the course asks for: *"Preferably 3D with simple obstacles"* and *"TensorBoard, usage of multiple hyperparameters, YAML config file, simple obstacles"*.
@@ -58,7 +60,7 @@ For a **solo** project the course asks for: *"Preferably 3D with simple obstacle
 | Present the project at the last lesson | Prepare with `docs/defence-guide.md` (code walkthrough, design questions) |
 | Bring the code (laptop, other media or GitHub) | This repository (on the laptop; GitHub after you approve the push) |
 | Answer theory questions | All 15 sample questions answered in `docs/defence-guide.md` |
-| Video proof of the trained agent, e-mailed to the lecturer | `evaluation/demo/demo.mp4` (92 s, 1280×720, H.264; plays in QuickTime). **You send the e-mail yourself.** |
+| Video proof of the trained agent, e-mailed to the lecturer | `evaluation/demo/demo.mp4` (108 s, 1280×720, H.264; plays in QuickTime; the trained robot delivers 8 of 8 packages). **You send the e-mail yourself.** |
 
 ## Grade 5 verification (rubric `rl.pdf`)
 | # | Rubric point (`rl.pdf`) | How this project meets it | Evidence (tested) |
@@ -98,8 +100,10 @@ Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod ProjectChecks.
 # 3. Train (course command + parallel environments)
 mlagents-learn config/experiments/E0_baseline.yaml --env builds/warehouse/WarehouseTraining.app --run-id E0_baseline --num-envs 6 --no-graphics --seed 1
 tensorboard --logdir results
+# 3b. Final model: continue E0 at full difficulty
+mlagents-learn config/experiments/E0_continued.yaml --env builds/warehouse/WarehouseTraining.app --run-id E0_continued --initialize-from E0_baseline --num-envs 6 --no-graphics --seed 1
 # 4. Evaluate a model (and record a video with -evalVideo evaluation/demo/demo.mp4)
-Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod EvaluateModel.RunBatch -evalModel results/E0_baseline/WarehouseRobot.onnx -evalName E0_baseline
+Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod EvaluateModel.RunBatch -evalModel results/E0_continued/WarehouseRobot.onnx -evalName E0_continued
 # 5. Make the recorded video playable everywhere (puts the MP4 index at the start)
 avconvert --preset Preset1280x720 --source evaluation/demo/demo.mp4 --output evaluation/demo/demo-fixed.mp4
 ```

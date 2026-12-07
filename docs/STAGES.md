@@ -220,7 +220,7 @@ Two values come from the YAML curriculum:
 
 | Run | Success in training, last 0.2 M steps | Evaluation success (4 pallets) |
 |---|---|---|
-| E0_baseline | ≈ 70 % | 66.5 % |
+| E0_baseline | ≈ 70 % | 67.5 % |
 | E1_lr_1e-4 | 0 % | 0 % |
 | E2_layers_3 | 0 % | 0 % |
 
@@ -228,17 +228,30 @@ Two values come from the YAML curriculum:
 
 ## Stage 8: Evaluation and demo video
 **Done.**
-- `Editor/EvaluateModel.cs` loads a trained `.onnx` into all 8 robots in the Unity Editor. The robots then drive without learning and without random noise (deterministic actions), with 4 pallets, until each robot has finished 25 episodes (200 in total). The script writes success, collision and timeout rates to `evaluation/<name>.txt`.
-- With `-evalVideo`, room 0 is filmed in real time to an MP4 (`DemoCapture.cs`). The submission rules (*Extra Info*) ask for a video of the trained agent.
+- `Editor/EvaluateModel.cs` loads a trained `.onnx` into all 8 robots in the Unity Editor. The robots drive without learning, with racks and 4 pallets, until each has finished 25 episodes. Actions are sampled from the policy as in training (`-evalDeterministic` uses the mean action instead). The success, collision and timeout rates go to `evaluation/<name>.txt`.
+- With `-evalVideo`, room 0 is filmed in real time to an MP4 (`DemoCapture.cs`), as the submission rules (*Extra Info*) ask. A steep camera shows the whole room, and a label shows the phase and the deliveries so far.
+
+**Problem met (P15): the first demo video showed a robot standing still.**
+- The first E0 model got stuck in about 25 % of episodes. Logging every timeout showed the cause: the package was in the cross-aisle **behind** the south racks, and the robot stopped in front of the rack. Driving forward means a crash, and going round means first moving away from the package.
+- The first video happened to start with such an episode, so for 40 s it showed nothing.
+- Sampling actions instead of the mean action did not help (67.5 % vs 66.5 %).
+- **Fix:** E0 had only 2.5 M steps with 4 pallets, so it was trained 3 M steps more at full difficulty (`E0_continued`, `--initialize-from E0_baseline`). Success went from 67.5 % to **91.4 %**, and timeouts from 25 % to 3.8 %.
+- The video was then recorded again with this model and checked frame by frame (a still every 2 s).
+
+**Problem met (P14).** Unity writes the MP4 index at the end of the file, which some players cannot open. The file is therefore rewritten with macOS `avconvert`, which puts the index first.
 
 **Removed.** The fixed seeded task set, confidence intervals, CSV per episode and held-back layout evaluation of the old `PolicyEvaluation.cs` (≈ 400 lines).
 
-**Results.** All three evaluations finished without errors:
-- E0: 66.5 % success, 6.4 % collision, 27.0 % timeout (233 episodes)
-- E1: 0 % success (201 episodes)
-- E2: 0 % success (200 episodes)
+**Results.**
 
-Demo video: `evaluation/demo/demo.mp4`. Unity writes the MP4 index at the end of the file, which some players cannot open, so the file was rewritten with macOS `avconvert` to put the index first (problem P14). It shows 92 s of the E0 model in room 0, with an on-screen label showing the phase (driving to the package or to the station) and the deliveries so far. In the 36 episodes run while it was recorded, the robots delivered 24 (67 %), the same rate as the full evaluation.
+| Model | Success | Collision | Timeout |
+|---|---|---|---|
+| E0_baseline | 67.5 % | 7.9 % | 24.6 % |
+| E1_lr_1e-4 | 0 % | 2.5 % | 97.5 % |
+| E2_layers_3 | 0 % | 2.9 % | 97.1 % |
+| **E0_continued (final)** | **91.4 %** | 4.8 % | 3.8 % |
+
+Demo video: `evaluation/demo/demo.mp4` (108 s). The filmed robot delivers 8 out of 8; across all 8 robots during the recording it was 56 of 64.
 
 The tool was also run on the stopped first attempt (`X1_racks_from_start`, 500 k steps): 0 % success, which confirms problem P13.
 

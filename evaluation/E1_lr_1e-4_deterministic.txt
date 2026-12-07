@@ -1,0 +1,7 @@
+Evaluation: E1_lr_1e-4
+model      results/E1_lr_1e-4/WarehouseRobot.onnx
+episodes   201 (8 robots, at least 25 each, deterministic actions, 4 pallets)
+success    0/201 = 0.0 %
+collision  2/201 = 1.0 %
+timeout    199/201 = 99.0 %
+errors     0

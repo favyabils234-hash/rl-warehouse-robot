@@ -1,0 +1,89 @@
+{
+    "racks": {
+        "lesson_num": 0
+    },
+    "pallets": {
+        "lesson_num": 0
+    },
+    "WarehouseRobot": {
+        "checkpoints": [
+            {
+                "steps": 499890,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-499890.onnx",
+                "reward": 1.5250088111719204,
+                "creation_time": 1796678607.095818,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-499890.pt"
+                ]
+            },
+            {
+                "steps": 999880,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-999880.onnx",
+                "reward": -0.981127567589283,
+                "creation_time": 1796678799.230336,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-999880.pt"
+                ]
+            },
+            {
+                "steps": 1499945,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-1499945.onnx",
+                "reward": 2.581215393582457,
+                "creation_time": 1796678989.813909,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-1499945.pt"
+                ]
+            },
+            {
+                "steps": 1999912,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-1999912.onnx",
+                "reward": 2.2379251787116607,
+                "creation_time": 1796679182.636967,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-1999912.pt"
+                ]
+            },
+            {
+                "steps": 2499994,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-2499994.onnx",
+                "reward": 2.769182820287016,
+                "creation_time": 1796679373.8370829,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-2499994.pt"
+                ]
+            },
+            {
+                "steps": 2999894,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-2999894.onnx",
+                "reward": 2.6269257496155443,
+                "creation_time": 1796680706.430649,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-2999894.pt"
+                ]
+            },
+            {
+                "steps": 3000016,
+                "file_path": "results/E0_continued/WarehouseRobot/WarehouseRobot-3000016.onnx",
+                "reward": 2.636762313036756,
+                "creation_time": 1796680706.465224,
+                "auxillary_file_paths": [
+                    "results/E0_continued/WarehouseRobot/WarehouseRobot-3000016.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 3000016,
+            "file_path": "results/E0_continued/WarehouseRobot.onnx",
+            "reward": 2.636762313036756,
+            "creation_time": 1796680706.465224,
+            "auxillary_file_paths": [
+                "results/E0_continued/WarehouseRobot/WarehouseRobot-3000016.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2"
+    }
+}

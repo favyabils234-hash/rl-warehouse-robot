@@ -40,9 +40,9 @@ public class DemoCapture : MonoBehaviour
         agent = a;
         Transform room = agent.area.transform;
         cam = gameObject.AddComponent<Camera>();
-        cam.transform.position = room.position + new Vector3(0f, 15f, -17.5f);
-        cam.transform.LookAt(room.position + new Vector3(0f, 0f, -1.5f));
-        cam.fieldOfView = 55f;
+        cam.transform.position = room.position + new Vector3(0f, 25f, -9f);   // steep view, so the aisles behind the racks are visible
+        cam.transform.LookAt(room.position + new Vector3(0f, 0f, 0.3f));
+        cam.fieldOfView = 50f;
         rt = new RenderTexture(Width, Height, 24) { antiAliasing = 4 };
         cam.targetTexture = rt;
         frame = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
@@ -50,7 +50,7 @@ public class DemoCapture : MonoBehaviour
         // Text label in front of the camera, so it is part of the recorded picture
         var text = new GameObject("DemoLabel");
         text.transform.SetParent(cam.transform, false);
-        text.transform.localPosition = new Vector3(-1.3f, 0.76f, 1.5f);
+        text.transform.localPosition = new Vector3(-1.18f, 0.66f, 1.5f);
         label = text.AddComponent<TextMesh>();
         label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         text.GetComponent<MeshRenderer>().sharedMaterial = label.font.material;
@@ -81,7 +81,7 @@ public class DemoCapture : MonoBehaviour
         frame.Apply();
         RenderTexture.active = prev;
         encoder.AddFrame(frame);
-        if (frames % (Fps * 4) == 0)
+        if (frames % (Fps * 2) == 0)   // a still every 2 s, to check the video
             File.WriteAllBytes(Path.Combine(stillsDir, $"frame{frames / Fps:000}s.png"), frame.EncodeToPNG());
         frames++;
     }
