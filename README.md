@@ -14,7 +14,31 @@ The code follows the professor's examples:
 How the project was built, stage by stage, and what was simplified and why: **[docs/STAGES.md](docs/STAGES.md)**. Defence preparation: [docs/defence-guide.md](docs/defence-guide.md).
 
 ## Results
-_Results are added after training._
+Three PPO runs, 5 M steps each, same seed and same curriculum. Each variation changes one value. Evaluation: the final model drives all 8 robots without learning (deterministic actions), with racks and 4 pallets, for at least 25 episodes per robot (`evaluation/*.txt`).
+
+| Run | Change from E0 | Training time | Success | Collision | Timeout |
+|---|---|---|---|---|---|
+| **E0_baseline** | – (lr 3e-4, 2 × 256) | 25 min | **66.5 %** (155/233) | 6.4 % | 27.0 % |
+| E1_lr_1e-4 | learning rate 1e-4 | 33 min | 0.0 % (0/201) | 1.0 % | 99.0 % |
+| E2_layers_3 | 3 hidden layers | 32 min | 0.0 % (0/200) | 1.5 % | 98.5 % |
+
+![TensorBoard comparison](docs/evidence/tensorboard/comparison-reward-collision-success.jpg)
+
+**What the comparison shows (TensorBoard):**
+- **Open room (0–0.75 M steps):**
+  - E0 and E2 both learn the task to about 100 % success; E2's bigger network learns a little faster.
+  - E1, with its 3× smaller learning rate, is still at about 10 % success when the racks appear.
+- **Racks appear (0.75 M steps):** success drops to 0 in all three runs, because the old straight-line route now hits the shelves.
+  - **E0 recovers:** about 40 % at 1.5 M steps, then about 70 % at the end, with 2 and then 4 pallets. Its episode length falls to about 190 decisions.
+  - **E1 and E2 never recover.** They settle into a safe but useless strategy of avoiding crashes until the time runs out (episode length 400 = the time limit, collisions low).
+- **Entropy:** E1's entropy hardly falls, i.e. it learns very slowly.
+
+**Conclusions:**
+- For this task and this budget, the default PPO learning rate (3e-4) clearly beats the course value 1e-4. A curriculum scheduled by progress does not wait for a slow learner.
+- A bigger network (3 layers) does not help: it learned the easy lesson faster, but did not adapt when the task changed.
+- **Limitation:** one seed per run. E2's failure could partly be bad luck with that seed, so with more time each configuration should be repeated with 2–3 seeds.
+
+Demo video of the E0 model (room 0, real time, 92 s): [`evaluation/demo/demo.mp4`](evaluation/demo/demo.mp4).
 
 ## Grade 5 verification (rubric `rl.pdf`)
 | # | Rubric point (`rl.pdf`) | How this project meets it | Evidence (tested) |
@@ -26,11 +50,11 @@ _Results are added after training._
 | 5 | Sensors (+ hard-coded inputs allowed) | `RayPerceptionSensor3D`: 21 rays, 4 tags; plus 5 numbers (carrying, goal direction, speed) | `ProjectChecks` section 1 |
 | 6 | Continuous actions | 3 continuous, 0 discrete (`ActionSpec.MakeContinuous(3)`) | `ProjectChecks` section 1; trained model output |
 | 7 | At least 3 action dimensions | forward/back, sideways, turn | `ProjectChecks` section 1; demo video |
-| 8 | TensorBoard | Standard PPO graphs + `Warehouse/Success`, `Warehouse/Collision`, curriculum lesson | `docs/evidence/tensorboard/` (screenshots, charts, CSV) |
+| 8 | TensorBoard | Standard PPO graphs + `Warehouse/Success`, `Warehouse/Collision`, curriculum lesson | `docs/evidence/tensorboard/` (screenshots) |
 | 9 | Own YAML configuration | `config/experiments/E0_baseline.yaml`, course layout, every value explained | `docs/ppo-params.md`; `results/*/configuration.yaml` |
 | 10 | Hyperparameter experiments compared in TensorBoard | E0 baseline, E1 learning rate 1e-4, E2 3 layers (network size); same seed and curriculum | Comparison charts and evaluation table above |
 | 11 | Team size (smaller is better) | Individual project (team of 1); own code in the course structure; defence guide with code walkthrough and the 15 sample questions | `docs/defence-guide.md`, git history (one author) |
-| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (13 commits so far) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
+| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (12 commits) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
 
 ## Repository layout
 | Path | Contents |
@@ -41,7 +65,6 @@ _Results are added after training._
 | `results/` | ML-Agents output per run: TensorBoard files, `configuration.yaml`, checkpoints, final `.onnx` model (`S*` = runs of the first project version) |
 | `evaluation/` | Evaluation results and the demo video (`archive/` = first project version) |
 | `docs/` | Stages, PPO values, defence guide, decision and problem logs, evidence (`archive/` = first version's documents) |
-| `tools/export_tensorboard.py` | Exports TensorBoard data to CSV and SVG charts |
 
 ## How to run
 Setup (exact versions): [docs/setup.md](docs/setup.md).

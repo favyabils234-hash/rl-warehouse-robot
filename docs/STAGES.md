@@ -168,11 +168,11 @@ Two values come from the YAML curriculum:
 **Done.**
 - The training scene holds **8 copies** of the warehouse room, 50 m apart, each with its own robot.
 - The training app is started **6 times** at once (`--num-envs 6`), so 48 robots share and train one policy.
-- This runs at about 2 000–3 000 steps/s on the M2 Pro, so 5 M steps take about 30–45 minutes.
+- This runs at about 2 000–3 000 steps/s on the M2 Pro, so 5 M steps took 25–33 minutes.
 
 **Removed.**
 - The runtime spawner `AreaGridSpawner.cs` and the `--num-areas` option. The copies are now simply placed in the scene by the builder.
-- The benchmark scripts (`tools/benchmark_parallel.py`, `summarize_benchmark.py`). The benchmark was done once, in old Stage 6; its results are in `docs/archive/stages/stage-06-parallel-benchmark.md` and `docs/evidence/stage6/`.
+- The benchmark scripts (`tools/benchmark_parallel.py`, `summarize_benchmark.py`) and the TensorBoard export script (`tools/export_tensorboard.py`): TensorBoard screenshots are enough for rubric points 8 and 10. The benchmark was done once, in old Stage 6; its results are in `docs/archive/stages/stage-06-parallel-benchmark.md` and `docs/evidence/stage6/`.
 
 **Why.** Copies in the scene are the method the ML-Agents example environments use, and they need no extra code. Several processes were still needed for speed: one process tops out at about 760 steps/s on this Mac (problem P9).
 
@@ -216,7 +216,13 @@ Two values come from the YAML curriculum:
 
 **Why.** The rubric asks for "multiple hyperparameter combinations compared in TensorBoard". Three runs with one change each give a clear comparison. "Network size" is the rubric's own example.
 
-**Results.** _Results are added after training._
+**Results.** E0 learned the full task; E1 and E2 learned only the open room and failed once the racks appeared. The table, charts and explanation are in the README (section *Results*). TensorBoard screenshots: `docs/evidence/tensorboard/`.
+
+| Run | Success in training, last 0.2 M steps | Evaluation success (4 pallets) |
+|---|---|---|
+| E0_baseline | ≈ 70 % | 66.5 % |
+| E1_lr_1e-4 | 0 % | 0 % |
+| E2_layers_3 | 0 % | 0 % |
 
 ---
 
@@ -227,7 +233,14 @@ Two values come from the YAML curriculum:
 
 **Removed.** The fixed seeded task set, confidence intervals, CSV per episode and held-back layout evaluation of the old `PolicyEvaluation.cs` (≈ 400 lines).
 
-**Results.** _Results are added after training._VAL
+**Results.** All three evaluations finished without errors:
+- E0: 66.5 % success, 6.4 % collision, 27.0 % timeout (233 episodes)
+- E1: 0 % success (201 episodes)
+- E2: 0 % success (200 episodes)
+
+Demo video: `evaluation/demo/demo.mp4`. It shows 92 s of the E0 model in room 0, with an on-screen label showing the phase (driving to the package or to the station) and the deliveries so far. In the 36 episodes run while it was recorded, the robots delivered 24 (67 %), the same rate as the full evaluation.
+
+The tool was also run on the stopped first attempt (`X1_racks_from_start`, 500 k steps): 0 % success, which confirms problem P13.
 
 ---
 

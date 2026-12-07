@@ -26,7 +26,7 @@ All 48 robots (6 Unity processes × 8 rooms) share one policy network. Their exp
 | `gamma` | 0.99 | 0.9 | A delivery takes 100–250 decisions. γ = 0.99 looks about 100 decisions ahead (1/(1−γ)); the course's 0.9 looks only about 10 ahead, too short to connect driving now with the delivery reward later. |
 | `strength` | 1.0 | 1.0 | One reward signal only. |
 | `time_horizon` | 128 | 64 | Episodes are up to 400 decisions long, so longer pieces use more of the real return. |
-| `max_steps` | 5 000 000 | 500 000 | The course's CartPole config says "DO NOT go beyond 5M in most cases". 5 M steps take about 45 min here. |
+| `max_steps` | 5 000 000 | 500 000 | The course's CartPole config says "DO NOT go beyond 5M in most cases". 5 M steps took 25–33 min here. |
 | `summary_freq` | 20 000 | 50 000 | More TensorBoard points, giving smoother curves. |
 | `checkpoint_interval` / `keep_checkpoints` | 500 000 / 10 | – | A saved model every 0.5 M steps, all kept. |
 
