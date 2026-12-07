@@ -76,7 +76,7 @@ For a **solo** project the course asks for: *"Preferably 3D with simple obstacle
 | 9 | Own YAML configuration | `config/experiments/E0_baseline.yaml`, course layout, every value explained | `docs/ppo-params.md`; `results/*/configuration.yaml` |
 | 10 | Hyperparameter experiments compared in TensorBoard | E0 baseline, E1 learning rate 1e-4, E2 3 layers (network size); same seed and curriculum | Comparison charts and evaluation table above |
 | 11 | Team size (smaller is better) | Individual project (team of 1); own code in the course structure; defence guide with code walkthrough and the 15 sample questions | `docs/defence-guide.md`, git history (one author) |
-| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (14 commits) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
+| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (16 commits) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
 
 ## Repository layout
 | Path | Contents |
