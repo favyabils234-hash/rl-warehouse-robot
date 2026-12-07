@@ -1,0 +1,25 @@
+# Stage 3 INTEGRATION test only (not an experiment, not the E0 baseline).
+# Purpose: prove that mlagents-learn connects to the warehouse build, receives the
+# WarehouseRobot behaviour (3 observations, 3 continuous actions) from several areas,
+# sends actions back and exports a model. There are NO rewards yet (Stage 5), so
+# nothing meaningful is learned; the cumulative reward must stay at 0.
+behaviors:
+  WarehouseRobot:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 256
+      buffer_size: 2560
+      learning_rate: 3.0e-4
+      num_epoch: 3
+    network_settings:
+      normalize: true
+      hidden_units: 64
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    time_horizon: 64
+    max_steps: 30000
+    summary_freq: 5000
+    checkpoint_interval: 15000

@@ -61,7 +61,11 @@ public static class RobotMoverTests
         var robotPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(WarehouseBuilder.RobotPrefabPath);
         var robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab);
         robot.transform.position = Vector3.zero;
-        Object.DestroyImmediate(robot.GetComponent<RobotKeyboardDriver>());   // the test drives it, not the keyboard
+        // This test measures RobotMover alone, so the ML-Agents components (Stage 3) are removed from
+        // this temporary copy: otherwise the agent's decisions would overwrite the test commands.
+        Object.DestroyImmediate(robot.GetComponent<Unity.MLAgents.DecisionRequester>());
+        Object.DestroyImmediate(robot.GetComponent<WarehouseAgent>());
+        Object.DestroyImmediate(robot.GetComponent<Unity.MLAgents.Policies.BehaviorParameters>());
 
         var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
         wall.name = "TestWall";

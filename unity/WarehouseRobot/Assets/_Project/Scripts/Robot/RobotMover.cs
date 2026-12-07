@@ -6,9 +6,8 @@ using UnityEngine;
 ///   strafe   : +1 = full speed right,    -1 = full speed left       (sideways, no turning needed)
 ///   turn     : +1 = rotate clockwise,    -1 = rotate anticlockwise  (around the vertical axis)
 ///
-/// This script knows physics only, no reinforcement learning. In Stage 3 the ML-Agents agent passes
-/// the policy's three continuous actions to <see cref="SetCommand"/>; for manual tests the
-/// <see cref="RobotKeyboardDriver"/> does the same from the keyboard.
+/// This script knows physics only, no reinforcement learning. <see cref="WarehouseAgent"/> passes the
+/// policy's three continuous actions (or, without a trainer, its keyboard heuristic) to <see cref="SetCommand"/>.
 ///
 /// Stability choices: the velocity moves TOWARDS the commanded velocity with limited acceleration
 /// (no instant jumps), the robot cannot tip over (X/Z rotation frozen) or leave the floor plane

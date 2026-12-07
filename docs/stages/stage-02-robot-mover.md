@@ -49,7 +49,7 @@ Forward and strafe are added into one target velocity, so diagonal motion is pos
 | File | New/changed | Purpose |
 |---|---|---|
 | `Scripts/Robot/RobotMover.cs` | new | The 3-action → physics conversion; exposes `LocalVelocity` and `TurnRate` (observations in Stage 4) and `ResetMotion` (episode reset in Stage 5) |
-| `Scripts/Robot/RobotKeyboardDriver.cs` | new | Manual keyboard control for testing |
+| `Scripts/Robot/RobotKeyboardDriver.cs` | new (removed in Stage 3, replaced by `WarehouseAgent.Heuristic()`) | Manual keyboard control for testing |
 | `Editor/WarehouseBuilder.cs` | changed | Builds `Robot.prefab`, adds tag `Robot`, places one robot in each area's start zone |
 | `Editor/WarehouseValidator.cs` | changed | Ignores the robot's own collider in the "tagged" and reachability checks |
 | `Editor/RobotMoverTests.cs` | new | Automated Play-mode measurement of every action + screenshots |

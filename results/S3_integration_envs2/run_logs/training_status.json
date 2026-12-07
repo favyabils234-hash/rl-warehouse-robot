@@ -1,0 +1,47 @@
+{
+    "WarehouseRobot": {
+        "checkpoints": [
+            {
+                "steps": 14976,
+                "file_path": "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-14976.onnx",
+                "reward": 0.0,
+                "creation_time": 1796639241.165372,
+                "auxillary_file_paths": [
+                    "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-14976.pt"
+                ]
+            },
+            {
+                "steps": 29952,
+                "file_path": "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-29952.onnx",
+                "reward": null,
+                "creation_time": 1796639253.995042,
+                "auxillary_file_paths": [
+                    "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-29952.pt"
+                ]
+            },
+            {
+                "steps": 30080,
+                "file_path": "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-30080.onnx",
+                "reward": null,
+                "creation_time": 1796639254.0241861,
+                "auxillary_file_paths": [
+                    "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-30080.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 30080,
+            "file_path": "results/S3_integration_envs2/WarehouseRobot.onnx",
+            "reward": null,
+            "creation_time": 1796639254.0241861,
+            "auxillary_file_paths": [
+                "results/S3_integration_envs2/WarehouseRobot/WarehouseRobot-30080.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2"
+    }
+}

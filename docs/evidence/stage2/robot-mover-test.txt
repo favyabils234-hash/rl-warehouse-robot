@@ -22,7 +22,7 @@ PASS  half forward +0.5: speed 1.250 = half of max (proportional control)
 --- clamped forward +5: command (5.00, 0.00, 0.00), 2 s -> local velocity (right 0.000, fwd 2.500) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 4.50) m, yaw change 0.0 deg
 PASS  clamped forward +5: forward speed 2.500 = 2.5 m/s
 PASS  clamped forward +5: no sideways drift or turning
---- forward + turn (arc): command (1.00, 0.00, 1.00), 1.5 s -> local velocity (right -0.088, fwd 2.498) m/s, turn 119.9 deg/s, moved (right 2.18, fwd 0.18) m, yaw change 166.0 deg
+--- forward + turn (arc): command (1.00, 0.00, 1.00), 1.5 s -> local velocity (right -0.010, fwd 2.500) m/s, turn 119.9 deg/s, moved (right 2.18, fwd 0.18) m, yaw change 166.0 deg
 PASS  forward + turn (arc): curves right while driving (yaw 166 deg, right 2.18 m; ideal radius 1.19 m)
 --- forward then stop: command (1.00, 0.00, 0.00), 1.5 s -> local velocity (right 0.000, fwd 2.500) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 3.25) m, yaw change 0.0 deg
 --- stop (command 0): command (0.00, 0.00, 0.00), 0.6 s -> local velocity (right 0.000, fwd 0.000) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 0.50) m, yaw change 0.0 deg

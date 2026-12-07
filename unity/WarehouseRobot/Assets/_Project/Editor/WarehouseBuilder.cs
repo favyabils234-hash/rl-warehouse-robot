@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Unity.MLAgents;
+using Unity.MLAgents.Actuators;
+using Unity.MLAgents.Policies;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -238,7 +241,7 @@ public static class WarehouseBuilder
         var body = robot.AddComponent<Rigidbody>();
         body.mass = 30f;
         robot.AddComponent<RobotMover>();
-        robot.AddComponent<RobotKeyboardDriver>();
+        AddAgentComponents(robot);
 
         Material chassis = GetMaterial("RobotChassis", new Color(0.18f, 0.19f, 0.21f), 0.4f, 0.5f);
         Material deck = GetMaterial("RobotDeck", SafetyYellow, 0.1f, 0.5f);
@@ -264,6 +267,33 @@ public static class WarehouseBuilder
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(robot, RobotPrefabPath);
         Object.DestroyImmediate(robot);
         return prefab;
+    }
+
+    /// <summary>
+    /// Stage 3: ML-Agents components on the robot.
+    ///   Behavior Parameters: name "WarehouseRobot" (shared by every area -> one policy),
+    ///   3 observations (Stage 3 only), 3 continuous / 0 discrete actions, Default behaviour type
+    ///   (trainer when connected, otherwise model, otherwise keyboard heuristic).
+    ///   Decision Requester: a new decision every 5 physics steps (10 per second); the last action is
+    ///   repeated in between.
+    /// </summary>
+    static void AddAgentComponents(GameObject robot)
+    {
+        var agent = robot.AddComponent<WarehouseAgent>();       // also adds BehaviorParameters
+        agent.MaxStep = WarehouseAgent.ProvisionalMaxStep;
+
+        var bp = robot.GetComponent<BehaviorParameters>();
+        bp.BehaviorName = WarehouseAgent.BehaviorNameValue;
+        bp.BehaviorType = BehaviorType.Default;
+        bp.TeamId = 0;
+        bp.UseChildSensors = true;
+        bp.BrainParameters.VectorObservationSize = WarehouseAgent.ObservationSize;
+        bp.BrainParameters.NumStackedVectorObservations = 1;
+        bp.BrainParameters.ActionSpec = ActionSpec.MakeContinuous(WarehouseAgent.ContinuousActionCount);
+
+        var dr = robot.AddComponent<DecisionRequester>();
+        dr.DecisionPeriod = 5;
+        dr.TakeActionsBetweenDecisions = true;
     }
 
     // ---------- The area ----------
@@ -322,6 +352,10 @@ public static class WarehouseBuilder
         var robot = (GameObject)PrefabUtility.InstantiatePrefab(robotPrefab, area.transform);
         robot.transform.localPosition = StartZoneCenter;
         robot.transform.localRotation = Quaternion.identity;
+        // Tie the agent to THIS area (a reference inside the area prefab, so every copy points to its own area).
+        var agentSettings = new SerializedObject(robot.GetComponent<WarehouseAgent>());
+        agentSettings.FindProperty("area").objectReferenceValue = areaComponent;
+        agentSettings.ApplyModifiedPropertiesWithoutUndo();
 
         // Start zone: white outline + label on the floor.
         AddSafetyOutline(area.transform, StartZoneCenter, StartZoneSize.x, StartZoneSize.y, MarkingWhite);
