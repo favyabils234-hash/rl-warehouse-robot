@@ -1,0 +1,29 @@
+{
+    "WarehouseRobot": {
+        "checkpoints": [
+            {
+                "steps": 60081,
+                "file_path": "logs/stage6/results/S6_bench_E6xA8_evidence/WarehouseRobot/WarehouseRobot-60081.onnx",
+                "reward": -0.7130183520611753,
+                "creation_time": 1796653562.505586,
+                "auxillary_file_paths": [
+                    "logs/stage6/results/S6_bench_E6xA8_evidence/WarehouseRobot/WarehouseRobot-60081.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 60081,
+            "file_path": "logs/stage6/results/S6_bench_E6xA8_evidence/WarehouseRobot.onnx",
+            "reward": -0.7130183520611753,
+            "creation_time": 1796653562.505586,
+            "auxillary_file_paths": [
+                "logs/stage6/results/S6_bench_E6xA8_evidence/WarehouseRobot/WarehouseRobot-60081.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2"
+    }
+}

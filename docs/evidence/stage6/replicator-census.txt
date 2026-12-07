@@ -1,0 +1,9 @@
+AreaCensus lines from the replicator check player logs (TrainingAreaReplicator instead of AreaGridSpawner)
+== S6_bench_R4_replicator
+[AreaCensus] trainerConnected=True numAreasFromTrainer=4 areas=4 agents=4 agentsInOwnArea=4 distinctAgentAreas=4 positions=(0,0,0) (50,0,0) (0,50,0) (50,50,0) 
+== S6_bench_R12_replicator
+[AreaCensus] trainerConnected=True numAreasFromTrainer=12 areas=12 agents=12 agentsInOwnArea=12 distinctAgentAreas=12 positions=(0,0,0) (50,0,0) (100,0,0) (0,0,50) (50,0,50) (100,0,50) (0,50,0) (50,50,0) (100,50,0) (0,100,0) (50,100,0) (100,100,0) 
+== S6_bench_R12_replicator_s3
+[AreaCensus] trainerConnected=True numAreasFromTrainer=12 areas=12 agents=12 agentsInOwnArea=12 distinctAgentAreas=12 positions=(0,0,0) (50,0,0) (100,0,0) (0,0,50) (50,0,50) (100,0,50) (0,50,0) (50,50,0) (100,50,0) (0,100,0) (50,100,0) (100,100,0) 
+== S6_bench_R12_replicator_s4
+[AreaCensus] trainerConnected=True numAreasFromTrainer=12 areas=12 agents=12 agentsInOwnArea=12 distinctAgentAreas=12 positions=(0,0,0) (50,0,0) (100,0,0) (0,0,50) (50,0,50) (100,0,50) (0,50,0) (50,50,0) (100,50,0) (0,100,0) (50,100,0) (100,100,0) 

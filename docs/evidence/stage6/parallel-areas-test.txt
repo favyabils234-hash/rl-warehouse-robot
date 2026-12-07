@@ -1,0 +1,32 @@
+== Stage 6: 12 parallel areas, random policy per area, no trainer ==
+PASS  12 areas and 12 agents in Play mode (12, 12)
+PASS  every agent belongs to (is inside) its own area
+PASS  no two agents share an area
+PASS  closest two areas are 50.0 m apart (>= room width 24 m + ray length 12 m)
+INFO  wrote stage6-twelve-areas.png at simulated time 20.0 s
+
+INFO  per area: episodes ended | end times (simulated s) | outcomes
+INFO  area  0:  7 | 10.3 15.2 17.2 23.2 26.7 27.7 29.8 | Collision Collision Collision NoProgress Collision Collision Collision
+INFO  area  1:  9 | 5.9 13.0 16.0 22.0 23.7 29.7 31.4 32.8 35.2 | Collision NoProgress Collision NoProgress Collision NoProgress Collision Collision Collision
+INFO  area  2:  4 | 7.9 18.1 29.0 35.0 | NoProgress NoProgress NoProgress NoProgress
+INFO  area  3:  4 | 4.8 13.2 20.6 29.1 | Collision NoProgress NoProgress Collision
+INFO  area  4:  5 | 4.7 8.9 20.3 27.1 32.7 | Collision Collision NoProgress Collision Collision
+INFO  area  5:  7 | 3.0 5.1 9.2 9.9 15.9 17.3 30.7 | Collision Collision Collision Collision NoProgress Collision NoProgress
+INFO  area  6:  6 | 5.5 9.6 10.7 13.2 17.9 27.1 | Collision Collision Collision Collision Collision Collision
+INFO  area  7:  6 | 8.4 10.2 13.1 16.1 26.9 34.0 | Collision Collision Collision Collision NoProgress Collision
+INFO  area  8:  5 | 10.7 17.5 22.1 25.4 33.3 | Collision Collision Collision Collision Collision
+INFO  area  9:  4 | 18.1 22.2 27.2 35.6 | Collision Collision Collision NoProgress
+INFO  area 10:  6 | 8.1 14.0 17.4 18.9 28.3 31.7 | Collision Collision Collision Collision Collision Collision
+INFO  area 11:  6 | 5.7 13.2 19.2 20.0 21.3 26.8 | Collision NoProgress NoProgress Collision Collision Collision
+
+PASS  every area finished at least 4 episodes on its own (69 episode ends in total)
+PASS  episode ends are not synchronised: 4 of 69 ends coincide with an end in another area at the same physics step (<= 10%)
+PASS  first episode ends are spread over 15.1 s of simulated time (> 1 s)
+PASS  areas completed different numbers of episodes in the same time (7, 9, 4, 4, 5, 7, 6, 6, 5, 4, 6, 6)
+PASS  episode lengths differ (59 distinct lengths in 69 episodes, 36-807 steps)
+INFO  outcomes: Collision 52, NoProgress 17
+PASS  areas get different tasks: 10 distinct (slot, station) pairs among the 12 first episodes
+PASS  no robot drifted into another area: max distance outside its own room 0.00 m (episode ends at 0.5 m)
+PASS  no errors from project / ML-Agents code (0)
+INFO  0 error(s) from Unity's own editor Search indexer (not project code, problem P5)
+RESULT: ALL CHECKS PASSED

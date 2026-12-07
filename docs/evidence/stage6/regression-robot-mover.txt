@@ -1,0 +1,36 @@
+Robot settings: forward 2.5 m/s, strafe 1.5 m/s, turn 120 deg/s, accel 6 m/s2, physics step 0.01999999 s
+--- forward +1: command (1.00, 0.00, 0.00), 2 s -> local velocity (right 0.000, fwd 2.500) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 4.50) m, yaw change 0.0 deg
+PASS  forward +1: forward speed 2.500 = 2.5 m/s
+PASS  forward +1: no sideways drift or turning
+--- backward -1: command (-1.00, 0.00, 0.00), 2 s -> local velocity (right 0.000, fwd -2.500) m/s, turn 0.0 deg/s, moved (right 0.00, fwd -4.50) m, yaw change 0.0 deg
+PASS  backward -1: speed -2.500 = -2.5 m/s
+PASS  backward -1: no sideways drift or turning
+--- strafe right +1: command (0.00, 1.00, 0.00), 2 s -> local velocity (right 1.500, fwd 0.000) m/s, turn 0.0 deg/s, moved (right 2.83, fwd 0.00) m, yaw change 0.0 deg
+PASS  strafe right +1: sideways speed 1.500 = 1.5 m/s
+PASS  strafe right +1: no forward motion or turning
+--- strafe left -1: command (0.00, -1.00, 0.00), 2 s -> local velocity (right -1.500, fwd 0.000) m/s, turn 0.0 deg/s, moved (right -2.83, fwd 0.00) m, yaw change 0.0 deg
+PASS  strafe left -1: sideways speed -1.500 = -1.5 m/s
+PASS  strafe left -1: no forward motion or turning
+--- turn clockwise +1: command (0.00, 0.00, 1.00), 2 s -> local velocity (right 0.000, fwd 0.000) m/s, turn 119.9 deg/s, moved (right 0.00, fwd 0.00) m, yaw change -134.1 deg
+PASS  turn clockwise +1: turn rate 119.9 = +120 deg/s
+PASS  turn clockwise +1: turns on the spot (moved 0.000 m)
+--- turn anticlockwise -1: command (0.00, 0.00, -1.00), 2 s -> local velocity (right 0.000, fwd 0.000) m/s, turn -119.9 deg/s, moved (right 0.00, fwd 0.00) m, yaw change 134.1 deg
+PASS  turn anticlockwise -1: turn rate -119.9 = -120 deg/s
+PASS  turn anticlockwise -1: turns on the spot (moved 0.000 m)
+--- half forward +0.5: command (0.50, 0.00, 0.00), 2 s -> local velocity (right 0.000, fwd 1.250) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 2.38) m, yaw change 0.0 deg
+PASS  half forward +0.5: speed 1.250 = half of max (proportional control)
+--- clamped forward +5: command (5.00, 0.00, 0.00), 2 s -> local velocity (right 0.000, fwd 2.500) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 4.50) m, yaw change 0.0 deg
+PASS  clamped forward +5: forward speed 2.500 = 2.5 m/s
+PASS  clamped forward +5: no sideways drift or turning
+--- forward + turn (arc): command (1.00, 0.00, 1.00), 1.5 s -> local velocity (right -0.050, fwd 2.500) m/s, turn 119.9 deg/s, moved (right 2.18, fwd 0.18) m, yaw change 166.0 deg
+PASS  forward + turn (arc): curves right while driving (yaw 166 deg, right 2.18 m; ideal radius 1.19 m)
+--- forward then stop: command (1.00, 0.00, 0.00), 1.5 s -> local velocity (right 0.000, fwd 2.500) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 3.25) m, yaw change 0.0 deg
+--- stop (command 0): command (0.00, 0.00, 0.00), 0.6 s -> local velocity (right 0.000, fwd 0.000) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 0.50) m, yaw change 0.0 deg
+PASS  stop (command 0): from 2.50 m/s to 0.000 m/s within 0.6 s (ideal 0.42 s)
+--- drive into wall: command (1.00, 0.00, 0.00), 3 s -> local velocity (right 0.000, fwd 0.000) m/s, turn 0.0 deg/s, moved (right 0.00, fwd 2.50) m, yaw change 0.0 deg
+PASS  drive into wall: stopped at the wall (front 2.850 m, wall face 2.850 m), no tunnelling
+PASS  drive into wall: speed against the wall 0.000 m/s
+PASS  robot never tipped (max tilt 0.000 deg over all phases)
+PASS  robot stayed on the floor plane (max height error 0.0000 m)
+PASS  no errors from project / ML-Agents code (0)
+RESULT: ALL CHECKS PASSED

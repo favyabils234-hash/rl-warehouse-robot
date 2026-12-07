@@ -4,7 +4,7 @@ University of Debrecen, Introduction to Reinforcement Learning. Individual proje
 
 A robot in a 3D Unity warehouse learns, through reinforcement learning (PPO, Unity ML-Agents), to find an assigned package, collect it and deliver it to the assigned station while avoiding shelves, static obstacles and moving robots.
 
-> **Status: Stage 5 complete (task and rewards: random package/station/start each episode, collect → deliver, reward function with exploit tests, curriculum `level` 0–2, `Warehouse/*` TensorBoard statistics).** Nothing has been trained yet: training starts in Stage 7. This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
+> **Status: Stage 6 complete (parallel training: benchmark of areas per process and Unity processes; chosen setting 6 processes × 8 areas = 48 robots at ≈ 2 700 steps/s; independence test of 12 areas; training budget set).** Stage 5 added the task and rewards. Nothing has been trained yet: training starts in Stage 7. This README grows with each stage. Stage guides: [`docs/stages/`](docs/stages/).
 
 ![Warehouse area](docs/evidence/stage1/stage1-overview.png)
 
@@ -24,7 +24,15 @@ A robot in a 3D Unity warehouse learns, through reinforcement learning (PPO, Uni
 | `evaluation/` | Evaluation results (CSV) |
 | `docs/` | Setup, decisions, problems, rubric compliance, evidence |
 | `env/` | Pinned Python versions |
-| `tools/` | Helper scripts (added later) |
+| `tools/` | Helper scripts (Stage 6: `benchmark_parallel.py`, `summarize_benchmark.py`) |
+
+## Parallel training (Stage 6)
+Every training run uses 6 headless Unity processes with 8 warehouse areas each (48 robots, one shared policy). Measured: 2 727 steps/s, 7.2× a single area ([benchmark](docs/stages/stage-06-parallel-benchmark.md)).
+```bash
+conda activate mlagents
+mlagents-learn <config>.yaml --env builds/warehouse/WarehouseTraining.app \
+  --num-envs 6 --num-areas 8 --no-graphics --run-id <run-id> --seed <seed>
+```
 
 ## Setup
 See [`docs/setup.md`](docs/setup.md) for the verified versions and step-by-step installation.

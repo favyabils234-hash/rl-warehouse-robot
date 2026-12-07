@@ -2,13 +2,13 @@
 
 Status: **P** planned · **I** implemented · **T** tested · **E** evidence collected. Updated at the end of every stage.
 
-Last update: Stage 5 (2026-12-07).
+Last update: Stage 6 (2026-12-07).
 
 | # | Criterion | Implementation | Test | Evidence | P | I | T | E |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 3D environment | Warehouse: walls, floor markings, shelf racks, packages, zones, robot, pallets, patrol robots; Demo scene | Play mode with no errors; inspect from 4 angles | Screenshots, video | ✅ | ◐ | ◐ | ◐ |
 | 2 | Complexity | Two-phase task, 3 stations, 3 layouts + 1 held back, obstacles, moving robots, 5 levels | Per-level evaluation; held-back layout | Level table, evaluation CSVs | ✅ | ◐ | ◐ | ◐ |
-| 3 | Parallel environments | `AreaGridSpawner` via `--num-areas`; `--num-envs` with a build | Benchmark; per-area episode logs | Benchmark table, screenshots, logs | ✅ | ◐ | ◐ | ◐ |
+| 3 | Parallel environments | `AreaGridSpawner` via `--num-areas`; `--num-envs` with a build | Benchmark; per-area episode logs | Benchmark table, screenshots, logs | ✅ | ✅ | ✅ | ✅ |
 | 4 | Moving + random components | Patrol robots; random start, package, station, obstacles, layout | 500-episode reset test | Reset log, screenshot grid | ✅ | ◐ | ◐ | ◐ |
 | 5 | Sensors | 21-ray 360° `RayPerceptionSensor3D`, 5 tags, 2 stacked frames | Coverage test, observation size check | Ray screenshots, coverage table | ✅ | ✅ | ✅ | ✅ |
 | 6 | Continuous actions | 3 continuous / 0 discrete | Behaviour Parameters, logged actions | Inspector screenshot | ✅ | ✅ | ✅ | ◐ |
@@ -36,3 +36,4 @@ Last update: Stage 5 (2026-12-07).
 - **2 (Stage 5):** two-phase task works end to end: random package (12 slots) and station (3), collect then deliver, levels 0–2 (open room / racks). Scripted honest routes delivered 32/32 episodes; exploit tests in `docs/evidence/stage5/`.
 - **4 (Stage 5):** random start position and heading, package slot and station every episode; 2400-reset test: 0 bad resets, even spread, seed-reproducible. Obstacles, layouts and patrol robots still to come (Stages 8–9).
 - **8 (Stage 5):** 11 custom `Warehouse/*` statistics (success, pickup, collision, no-progress, timeout, out-of-bounds rates, wrong-station visits, path length, shaping reward, level, completion time) confirmed in TensorBoard event files of two trainer runs (`docs/evidence/stage5/tensorboard-*.txt`).
+- **3 (Stage 6):** parallel benchmark (36 trainer runs): one process levels off at ≈ 760 steps/s (Python message decoding, P9); several processes scale to 2 727 steps/s with 6 processes × 8 areas = 48 robots (7.2× one area, ≈ 6 of 12 cores, ≈ 2.5 GB), chosen for all training (D30). Independence test with 12 areas (12/12 PASS: different episode ends, tasks and lengths per area; no robot leaves its area); process snapshot of 6 Unity players; trainer log with 6 connections into one shared policy; official `TrainingAreaReplicator` compared (same speed; stacks areas vertically). Evidence in `docs/evidence/stage6/`.
