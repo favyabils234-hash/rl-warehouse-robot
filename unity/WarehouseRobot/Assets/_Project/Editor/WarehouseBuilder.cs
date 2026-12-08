@@ -32,7 +32,7 @@ public static class WarehouseBuilder
     public const string RobotPrefabPath = PrefabDir + "/Robot.prefab";
 
     // ---------- Tags and layers ----------
-    /// <summary>Tags the robot's ray sensor will be able to tell apart (Stage 4).</summary>
+    /// <summary>Tags the robot's ray sensor can tell apart (Stage 3).</summary>
     public static readonly string[] DetectableTags = { "Wall", "Shelf", "Obstacle", "Package" };
     /// <summary>Tag of the learning robot itself (not something its own sensor needs to detect).</summary>
     public const string RobotTag = "Robot";

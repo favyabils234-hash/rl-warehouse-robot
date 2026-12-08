@@ -50,7 +50,15 @@ See [`ppo-params.md`](ppo-params.md) for every value. The two variations each ch
 | E1 | learning rate 1e-4 | does a smaller step size learn more slowly or more stably? |
 | E2 | 3 hidden layers | does a bigger network help? |
 
-The results and the TensorBoard comparison are in the README.
+**Results (evaluation with racks + 4 pallets):**
+- E0 learns the task: 67.5 % success.
+- E1 and E2 learn the open room, then fail once the racks appear: 0 %.
+
+So, for this task, the default learning rate beats the course's 1e-4, and a bigger network does not help.
+
+**Final model (`E0_continued`):** E0 still got stuck behind racks in about 25 % of episodes, when the package was in the aisle behind a rack (problem P15). It was trained 3 M steps more at full difficulty, which raised success to **91.4 %** with 3.8 % timeouts. The demo video uses this model: the filmed robot delivers 8 of 8 packages.
+
+The full results table and the TensorBoard comparison are in the README.
 
 ## The 15 sample questions, answered with this project as the example
 1. **Building blocks of RL:** agent (the robot), environment (the warehouse), observation (rays + 5 numbers), action (3 speeds), reward (pickup, delivery, crash, time), policy (the neural network).

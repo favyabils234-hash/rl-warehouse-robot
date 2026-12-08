@@ -1,0 +1,4 @@
+X1_racks_from_start: the first E0 attempt, stopped by hand at about 0.9M steps (problem P13).
+Its configuration is config/experiments/E0_baseline.yaml as of commit 7043f2a (pallet curriculum only,
+racks present from the start). ML-Agents only writes configuration.yaml when a run ends normally,
+so it is not in this folder. Evaluation of its 500k checkpoint: evaluation/X1_racks_from_start_500k.txt (0 % success).

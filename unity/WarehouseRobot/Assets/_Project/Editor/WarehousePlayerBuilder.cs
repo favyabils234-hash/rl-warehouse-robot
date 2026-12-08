@@ -17,7 +17,7 @@ public static class WarehousePlayerBuilder
     [MenuItem("RL Warehouse/Build Training Player")]
     public static bool BuildTrainingPlayer()
     {
-        // Same player settings as the verified Stage 0b smoke build.
+        // Same player settings as the verified Stage 0 smoke build.
         PlayerSettings.companyName = "RLWarehouse";
         PlayerSettings.productName = "WarehouseRobot";
         PlayerSettings.runInBackground = true;
