@@ -58,7 +58,7 @@ For a **solo** project the course asks for: *"Preferably 3D with simple obstacle
 | Required | Status |
 |---|---|
 | Present the project at the last lesson | Prepare with `docs/defence-guide.md` (code walkthrough, design questions) |
-| Bring the code (laptop, other media or GitHub) | This repository (on the laptop; GitHub after you approve the push) |
+| Bring the code (laptop, other media or GitHub) | This repository, on the laptop and at https://github.com/favyabils234-hash/rl-warehouse-robot |
 | Answer theory questions | All 15 sample questions answered in `docs/defence-guide.md` |
 | Video proof of the trained agent, e-mailed to the lecturer | `evaluation/demo/demo.mp4` (108 s, 1280×720, standard H.264; plays in QuickTime; the trained robot delivers 8 of 8 packages). **You send the e-mail yourself.** |
 
@@ -76,7 +76,7 @@ For a **solo** project the course asks for: *"Preferably 3D with simple obstacle
 | 9 | Own YAML configuration | `config/experiments/E0_baseline.yaml`, course layout, every value explained | `docs/ppo-params.md`; `results/*/configuration.yaml` |
 | 10 | Hyperparameter experiments compared in TensorBoard | E0 baseline, E1 learning rate 1e-4, E2 3 layers (network size); same seed and curriculum | Comparison charts and evaluation table above |
 | 11 | Team size (smaller is better) | Individual project (team of 1); own code in the course structure; defence guide with code walkthrough and the 15 sample questions | `docs/defence-guide.md`, git history (one author) |
-| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (18 commits) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
+| 12 | GitHub (at least 3–5 commits per person) | Public GitHub repository with a commit per step and this README | https://github.com/favyabils234-hash/rl-warehouse-robot (`git log`) |
 
 ## Repository layout
 | Path | Contents |

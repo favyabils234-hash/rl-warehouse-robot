@@ -269,4 +269,4 @@ The tool was also run on the stopped first attempt (`X1_racks_from_start`, 500 k
 
 **Removed.** The old per-stage guides and the 12-row status tracker (moved to `docs/archive/`).
 
-**Not done (needs your permission).** Publishing to GitHub. The repository is local only; nothing has been pushed.
+**Published.** Public GitHub repository: https://github.com/favyabils234-hash/rl-warehouse-robot
