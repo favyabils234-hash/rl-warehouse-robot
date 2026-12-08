@@ -60,7 +60,7 @@ For a **solo** project the course asks for: *"Preferably 3D with simple obstacle
 | Present the project at the last lesson | Prepare with `docs/defence-guide.md` (code walkthrough, design questions) |
 | Bring the code (laptop, other media or GitHub) | This repository (on the laptop; GitHub after you approve the push) |
 | Answer theory questions | All 15 sample questions answered in `docs/defence-guide.md` |
-| Video proof of the trained agent, e-mailed to the lecturer | `evaluation/demo/demo.mp4` (108 s, 1280×720, H.264; plays in QuickTime; the trained robot delivers 8 of 8 packages). **You send the e-mail yourself.** |
+| Video proof of the trained agent, e-mailed to the lecturer | `evaluation/demo/demo.mp4` (108 s, 1280×720, standard H.264; plays in QuickTime; the trained robot delivers 8 of 8 packages). **You send the e-mail yourself.** |
 
 ## Grade 5 verification (rubric `rl.pdf`)
 | # | Rubric point (`rl.pdf`) | How this project meets it | Evidence (tested) |
@@ -76,7 +76,7 @@ For a **solo** project the course asks for: *"Preferably 3D with simple obstacle
 | 9 | Own YAML configuration | `config/experiments/E0_baseline.yaml`, course layout, every value explained | `docs/ppo-params.md`; `results/*/configuration.yaml` |
 | 10 | Hyperparameter experiments compared in TensorBoard | E0 baseline, E1 learning rate 1e-4, E2 3 layers (network size); same seed and curriculum | Comparison charts and evaluation table above |
 | 11 | Team size (smaller is better) | Individual project (team of 1); own code in the course structure; defence guide with code walkthrough and the 15 sample questions | `docs/defence-guide.md`, git history (one author) |
-| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (16 commits) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
+| 12 | GitHub (at least 3–5 commits per person) | Git repository with a commit per step (17 commits) and this README | `git log`. **Not yet on GitHub: publishing needs your permission** |
 
 ## Repository layout
 | Path | Contents |
@@ -104,7 +104,7 @@ tensorboard --logdir results
 mlagents-learn config/experiments/E0_continued.yaml --env builds/warehouse/WarehouseTraining.app --run-id E0_continued --initialize-from E0_baseline --num-envs 6 --no-graphics --seed 1
 # 4. Evaluate a model (and record a video with -evalVideo evaluation/demo/demo.mp4)
 Unity -batchmode -projectPath unity/WarehouseRobot -executeMethod EvaluateModel.RunBatch -evalModel results/E0_continued/WarehouseRobot.onnx -evalName E0_continued
-# 5. Make the recorded video playable everywhere (puts the MP4 index at the start)
-avconvert --preset Preset1280x720 --source evaluation/demo/demo.mp4 --output evaluation/demo/demo-fixed.mp4
+# 5. Re-encode the recorded video to standard H.264 so every player can open it
+avconvert --preset PresetAppleM4V720pHD --source evaluation/demo/demo-raw.mp4 --output evaluation/demo/demo.mp4
 ```
 You can also open `Scenes/Training.unity` in the Unity Editor and press Play with Behavior Type "Heuristic Only" to drive the robot with W/S, A/D, Q/E.
